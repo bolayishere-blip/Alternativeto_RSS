@@ -1,131 +1,6 @@
 {
-  "last_checked": "2026-11-28T10:37:14.753097+00:00",
+  "last_checked": "2026-11-29T06:21:46.864816+00:00",
   "seen": {
-    "https://alternativeto.net/software/loomkeep/about/|Loomkeep": {
-      "title": "Loomkeep",
-      "link": "https://alternativeto.net/software/loomkeep/about/",
-      "first_seen": "2026-10-29T20:57:20.804177+00:00"
-    },
-    "https://alternativeto.net/software/ark-launcher/about/|ARK-launcher": {
-      "title": "ARK-launcher",
-      "link": "https://alternativeto.net/software/ark-launcher/about/",
-      "first_seen": "2026-10-29T20:57:20.804199+00:00"
-    },
-    "https://alternativeto.net/software/volume-1/about/|Volume++": {
-      "title": "Volume++",
-      "link": "https://alternativeto.net/software/volume-1/about/",
-      "first_seen": "2026-10-29T20:57:20.804203+00:00"
-    },
-    "https://alternativeto.net/software/launcher314/about/|Launcher314": {
-      "title": "Launcher314",
-      "link": "https://alternativeto.net/software/launcher314/about/",
-      "first_seen": "2026-10-29T20:57:20.804206+00:00"
-    },
-    "https://alternativeto.net/software/waddle-world/about/|Waddle World": {
-      "title": "Waddle World",
-      "link": "https://alternativeto.net/software/waddle-world/about/",
-      "first_seen": "2026-10-29T20:57:20.804212+00:00"
-    },
-    "https://alternativeto.net/software/finanzas-hogar/about/|Finanzas Hogar": {
-      "title": "Finanzas Hogar",
-      "link": "https://alternativeto.net/software/finanzas-hogar/about/",
-      "first_seen": "2026-10-29T20:57:20.804214+00:00"
-    },
-    "https://alternativeto.net/software/sift-budget/about/|Sift Budget": {
-      "title": "Sift Budget",
-      "link": "https://alternativeto.net/software/sift-budget/about/",
-      "first_seen": "2026-10-29T20:57:20.804216+00:00"
-    },
-    "https://alternativeto.net/software/quotebook-quotes-and-posters/about/|Quotebook: Quotes & Posters": {
-      "title": "Quotebook: Quotes & Posters",
-      "link": "https://alternativeto.net/software/quotebook-quotes-and-posters/about/",
-      "first_seen": "2026-10-29T20:57:20.804221+00:00"
-    },
-    "https://alternativeto.net/software/lounge-sms-texting-and-vault/about/|Lounge": {
-      "title": "Lounge",
-      "link": "https://alternativeto.net/software/lounge-sms-texting-and-vault/about/",
-      "first_seen": "2026-10-29T20:57:20.804224+00:00"
-    },
-    "https://alternativeto.net/software/aetherly/about/|Aetherly": {
-      "title": "Aetherly",
-      "link": "https://alternativeto.net/software/aetherly/about/",
-      "first_seen": "2026-10-29T20:57:20.804226+00:00"
-    },
-    "https://alternativeto.net/software/denoise-app/about/|Denoise": {
-      "title": "Denoise",
-      "link": "https://alternativeto.net/software/denoise-app/about/",
-      "first_seen": "2026-10-29T20:57:20.804228+00:00"
-    },
-    "https://alternativeto.net/software/kairos-by-skohstripts/about/|Kairos by SKOHscripts": {
-      "title": "Kairos by SKOHscripts",
-      "link": "https://alternativeto.net/software/kairos-by-skohstripts/about/",
-      "first_seen": "2026-10-29T20:57:20.804230+00:00"
-    },
-    "https://alternativeto.net/software/plannertate/about/|PlannerTaTe": {
-      "title": "PlannerTaTe",
-      "link": "https://alternativeto.net/software/plannertate/about/",
-      "first_seen": "2026-10-29T20:57:20.804232+00:00"
-    },
-    "https://alternativeto.net/software/harness-by-autonomous/about/|Harness by Autonomous": {
-      "title": "Harness by Autonomous",
-      "link": "https://alternativeto.net/software/harness-by-autonomous/about/",
-      "first_seen": "2026-10-29T20:57:20.804233+00:00"
-    },
-    "https://alternativeto.net/software/financeflow/about/|FinanceFlow": {
-      "title": "FinanceFlow",
-      "link": "https://alternativeto.net/software/financeflow/about/",
-      "first_seen": "2026-10-29T20:57:20.804235+00:00"
-    },
-    "https://alternativeto.net/software/platine-duo/about/|Platine Duo": {
-      "title": "Platine Duo",
-      "link": "https://alternativeto.net/software/platine-duo/about/",
-      "first_seen": "2026-10-29T20:57:20.804237+00:00"
-    },
-    "https://alternativeto.net/software/buddy-ai-agent/about/|Buddy AI Agent": {
-      "title": "Buddy AI Agent",
-      "link": "https://alternativeto.net/software/buddy-ai-agent/about/",
-      "first_seen": "2026-10-29T20:57:20.804239+00:00"
-    },
-    "https://alternativeto.net/software/manxia/about/|Manxia": {
-      "title": "Manxia",
-      "link": "https://alternativeto.net/software/manxia/about/",
-      "first_seen": "2026-10-29T20:57:20.804244+00:00"
-    },
-    "https://alternativeto.net/software/house-matters/about/|House Matters": {
-      "title": "House Matters",
-      "link": "https://alternativeto.net/software/house-matters/about/",
-      "first_seen": "2026-10-29T20:57:20.804246+00:00"
-    },
-    "https://alternativeto.net/software/spool-mobile/about/|Spool Mobile": {
-      "title": "Spool Mobile",
-      "link": "https://alternativeto.net/software/spool-mobile/about/",
-      "first_seen": "2026-10-29T20:57:20.804248+00:00"
-    },
-    "https://alternativeto.net/software/moneyuphero/about/|MoneyUpHero": {
-      "title": "MoneyUpHero",
-      "link": "https://alternativeto.net/software/moneyuphero/about/",
-      "first_seen": "2026-10-29T20:57:20.804250+00:00"
-    },
-    "https://alternativeto.net/software/cardheaven/about/|CardHeaven": {
-      "title": "CardHeaven",
-      "link": "https://alternativeto.net/software/cardheaven/about/",
-      "first_seen": "2026-10-29T20:57:20.804251+00:00"
-    },
-    "https://alternativeto.net/software/foodisco/about/|Foodisco": {
-      "title": "Foodisco",
-      "link": "https://alternativeto.net/software/foodisco/about/",
-      "first_seen": "2026-10-29T20:57:20.804253+00:00"
-    },
-    "https://alternativeto.net/software/lazy-lighting/about/|Lazy Lighting": {
-      "title": "Lazy Lighting",
-      "link": "https://alternativeto.net/software/lazy-lighting/about/",
-      "first_seen": "2026-10-29T20:57:20.804255+00:00"
-    },
-    "https://alternativeto.net/software/honeyproxyutility/about/|HoneyProxyUtility": {
-      "title": "HoneyProxyUtility",
-      "link": "https://alternativeto.net/software/honeyproxyutility/about/",
-      "first_seen": "2026-10-29T20:57:20.804257+00:00"
-    },
     "https://alternativeto.net/software/kingside-chess-app/about/|Kingside Chess App": {
       "title": "Kingside Chess App",
       "link": "https://alternativeto.net/software/kingside-chess-app/about/",
@@ -1925,6 +1800,96 @@
       "title": "OnionDrop",
       "link": "https://alternativeto.net/software/oniondrop/about/",
       "first_seen": "2026-11-28T02:13:31.493313+00:00"
+    },
+    "https://alternativeto.net/software/bad-habit-tracker-freedom/about/|Bad Habit Tracker - Freedom": {
+      "title": "Bad Habit Tracker - Freedom",
+      "link": "https://alternativeto.net/software/bad-habit-tracker-freedom/about/",
+      "first_seen": "2026-11-29T06:21:36.453232+00:00"
+    },
+    "https://alternativeto.net/software/paperpilot-by-krushnavardhanreddy/about/|PaperPilot by KrushnaVardhanReddy": {
+      "title": "PaperPilot by KrushnaVardhanReddy",
+      "link": "https://alternativeto.net/software/paperpilot-by-krushnavardhanreddy/about/",
+      "first_seen": "2026-11-29T06:21:36.453249+00:00"
+    },
+    "https://alternativeto.net/software/upi-payment-alert/about/|UPI Payment Alert": {
+      "title": "UPI Payment Alert",
+      "link": "https://alternativeto.net/software/upi-payment-alert/about/",
+      "first_seen": "2026-11-29T06:21:36.453252+00:00"
+    },
+    "https://alternativeto.net/software/litefin/about/|Litefin": {
+      "title": "Litefin",
+      "link": "https://alternativeto.net/software/litefin/about/",
+      "first_seen": "2026-11-29T06:21:36.453254+00:00"
+    },
+    "https://alternativeto.net/software/bkey/about/|bkey": {
+      "title": "bkey",
+      "link": "https://alternativeto.net/software/bkey/about/",
+      "first_seen": "2026-11-29T06:21:36.453256+00:00"
+    },
+    "https://alternativeto.net/software/one-player/about/|One Player": {
+      "title": "One Player",
+      "link": "https://alternativeto.net/software/one-player/about/",
+      "first_seen": "2026-11-29T06:21:36.453258+00:00"
+    },
+    "https://alternativeto.net/software/devswitch/about/|DevSwitch": {
+      "title": "DevSwitch",
+      "link": "https://alternativeto.net/software/devswitch/about/",
+      "first_seen": "2026-11-29T06:21:36.453260+00:00"
+    },
+    "https://alternativeto.net/software/blurto/about/|Blurto": {
+      "title": "Blurto",
+      "link": "https://alternativeto.net/software/blurto/about/",
+      "first_seen": "2026-11-29T06:21:36.453264+00:00"
+    },
+    "https://alternativeto.net/software/calana/about/|Calana": {
+      "title": "Calana",
+      "link": "https://alternativeto.net/software/calana/about/",
+      "first_seen": "2026-11-29T06:21:36.453267+00:00"
+    },
+    "https://alternativeto.net/software/shift-app/about/|Shift App": {
+      "title": "Shift App",
+      "link": "https://alternativeto.net/software/shift-app/about/",
+      "first_seen": "2026-11-29T06:21:36.453269+00:00"
+    },
+    "https://alternativeto.net/software/prosto-browser/about/|Prosto Browser": {
+      "title": "Prosto Browser",
+      "link": "https://alternativeto.net/software/prosto-browser/about/",
+      "first_seen": "2026-11-29T06:21:36.453270+00:00"
+    },
+    "https://alternativeto.net/software/kurocat/about/|KuroCat": {
+      "title": "KuroCat",
+      "link": "https://alternativeto.net/software/kurocat/about/",
+      "first_seen": "2026-11-29T06:21:36.453272+00:00"
+    },
+    "https://alternativeto.net/software/notes-by-webforgelabs/about/|Notes by Webforgelabs": {
+      "title": "Notes by Webforgelabs",
+      "link": "https://alternativeto.net/software/notes-by-webforgelabs/about/",
+      "first_seen": "2026-11-29T06:21:36.453274+00:00"
+    },
+    "https://alternativeto.net/software/trydesk/about/|TryDesk": {
+      "title": "TryDesk",
+      "link": "https://alternativeto.net/software/trydesk/about/",
+      "first_seen": "2026-11-29T06:21:36.453275+00:00"
+    },
+    "https://alternativeto.net/software/office-werkstatt/about/|Office Werkstatt": {
+      "title": "Office Werkstatt",
+      "link": "https://alternativeto.net/software/office-werkstatt/about/",
+      "first_seen": "2026-11-29T06:21:36.453277+00:00"
+    },
+    "https://alternativeto.net/software/inkvoice-invoicing/about/|Inkvoice Invoicing": {
+      "title": "Inkvoice Invoicing",
+      "link": "https://alternativeto.net/software/inkvoice-invoicing/about/",
+      "first_seen": "2026-11-29T06:21:36.453279+00:00"
+    },
+    "https://alternativeto.net/software/cera/about/|Cera": {
+      "title": "Cera",
+      "link": "https://alternativeto.net/software/cera/about/",
+      "first_seen": "2026-11-29T06:21:36.453280+00:00"
+    },
+    "https://alternativeto.net/software/nova-ai/about/|Nova AI": {
+      "title": "Nova AI",
+      "link": "https://alternativeto.net/software/nova-ai/about/",
+      "first_seen": "2026-11-29T06:21:36.453282+00:00"
     }
   }
 }
