@@ -1,96 +1,6 @@
 {
-  "last_checked": "2026-11-30T14:24:50.657162+00:00",
+  "last_checked": "2026-12-01T04:53:02.221328+00:00",
   "seen": {
-    "https://alternativeto.net/software/mentell/about/|Mentell": {
-      "title": "Mentell",
-      "link": "https://alternativeto.net/software/mentell/about/",
-      "first_seen": "2026-10-31T18:42:45.409592+00:00"
-    },
-    "https://alternativeto.net/software/sara/about/|Sara": {
-      "title": "Sara",
-      "link": "https://alternativeto.net/software/sara/about/",
-      "first_seen": "2026-10-31T18:42:45.409610+00:00"
-    },
-    "https://alternativeto.net/software/chefra/about/|Chefra": {
-      "title": "Chefra",
-      "link": "https://alternativeto.net/software/chefra/about/",
-      "first_seen": "2026-10-31T18:42:45.409614+00:00"
-    },
-    "https://alternativeto.net/software/mybodyai/about/|MyBodyAI": {
-      "title": "MyBodyAI",
-      "link": "https://alternativeto.net/software/mybodyai/about/",
-      "first_seen": "2026-10-31T18:42:45.409616+00:00"
-    },
-    "https://alternativeto.net/software/nextchat/about/|NextChat": {
-      "title": "NextChat",
-      "link": "https://alternativeto.net/software/nextchat/about/",
-      "first_seen": "2026-10-31T18:42:45.409618+00:00"
-    },
-    "https://alternativeto.net/software/game-sniper/about/|Game Sniper": {
-      "title": "Game Sniper",
-      "link": "https://alternativeto.net/software/game-sniper/about/",
-      "first_seen": "2026-10-31T18:42:45.409620+00:00"
-    },
-    "https://alternativeto.net/software/vitral-scanner/about/|Vitral Scanner": {
-      "title": "Vitral Scanner",
-      "link": "https://alternativeto.net/software/vitral-scanner/about/",
-      "first_seen": "2026-10-31T18:42:45.409644+00:00"
-    },
-    "https://alternativeto.net/software/ah-ha-now/about/|Ah-Ha": {
-      "title": "Ah-Ha",
-      "link": "https://alternativeto.net/software/ah-ha-now/about/",
-      "first_seen": "2026-10-31T18:42:45.409650+00:00"
-    },
-    "https://alternativeto.net/software/antgrid/about/|Antgrid": {
-      "title": "Antgrid",
-      "link": "https://alternativeto.net/software/antgrid/about/",
-      "first_seen": "2026-10-31T18:42:45.409654+00:00"
-    },
-    "https://alternativeto.net/software/ossflow/about/|OSSFlow": {
-      "title": "OSSFlow",
-      "link": "https://alternativeto.net/software/ossflow/about/",
-      "first_seen": "2026-10-31T18:42:45.409657+00:00"
-    },
-    "https://alternativeto.net/software/personalplanner/about/|PersonalPlanner": {
-      "title": "PersonalPlanner",
-      "link": "https://alternativeto.net/software/personalplanner/about/",
-      "first_seen": "2026-10-31T18:42:45.409658+00:00"
-    },
-    "https://alternativeto.net/software/qurtix/about/|Qurtix": {
-      "title": "Qurtix",
-      "link": "https://alternativeto.net/software/qurtix/about/",
-      "first_seen": "2026-10-31T18:42:45.409661+00:00"
-    },
-    "https://alternativeto.net/software/twindesk/about/|TwinDesk": {
-      "title": "TwinDesk",
-      "link": "https://alternativeto.net/software/twindesk/about/",
-      "first_seen": "2026-10-31T18:42:45.409662+00:00"
-    },
-    "https://alternativeto.net/software/flash-quiz/about/|Flash Quiz": {
-      "title": "Flash Quiz",
-      "link": "https://alternativeto.net/software/flash-quiz/about/",
-      "first_seen": "2026-10-31T18:42:45.409664+00:00"
-    },
-    "https://alternativeto.net/software/priceboard/about/|Priceboard": {
-      "title": "Priceboard",
-      "link": "https://alternativeto.net/software/priceboard/about/",
-      "first_seen": "2026-10-31T18:42:45.409666+00:00"
-    },
-    "https://alternativeto.net/software/toneperfect/about/|TonePerfect": {
-      "title": "TonePerfect",
-      "link": "https://alternativeto.net/software/toneperfect/about/",
-      "first_seen": "2026-10-31T18:42:45.409668+00:00"
-    },
-    "https://alternativeto.net/software/mealstack/about/|MealStack": {
-      "title": "MealStack",
-      "link": "https://alternativeto.net/software/mealstack/about/",
-      "first_seen": "2026-10-31T18:42:45.409670+00:00"
-    },
-    "https://alternativeto.net/software/haven-panic-and-anxiety-help/about/|Haven: Panic & Anxiety Help": {
-      "title": "Haven: Panic & Anxiety Help",
-      "link": "https://alternativeto.net/software/haven-panic-and-anxiety-help/about/",
-      "first_seen": "2026-10-31T18:42:45.409672+00:00"
-    },
     "https://alternativeto.net/software/hekether/about/|Hekether": {
       "title": "Hekether",
       "link": "https://alternativeto.net/software/hekether/about/",
@@ -1950,6 +1860,111 @@
       "title": "KuroMusic",
       "link": "https://alternativeto.net/software/kuromusic/about/",
       "first_seen": "2026-11-30T14:24:40.009952+00:00"
+    },
+    "https://alternativeto.net/software/aws-quick/about/|AWS Quick": {
+      "title": "AWS Quick",
+      "link": "https://alternativeto.net/software/aws-quick/about/",
+      "first_seen": "2026-12-01T04:52:49.594819+00:00"
+    },
+    "https://alternativeto.net/software/holokyn/about/|Holokyn": {
+      "title": "Holokyn",
+      "link": "https://alternativeto.net/software/holokyn/about/",
+      "first_seen": "2026-12-01T04:52:49.594843+00:00"
+    },
+    "https://alternativeto.net/software/learnchess/about/|LearnChess": {
+      "title": "LearnChess",
+      "link": "https://alternativeto.net/software/learnchess/about/",
+      "first_seen": "2026-12-01T04:52:49.594845+00:00"
+    },
+    "https://alternativeto.net/software/wishdo/about/|Wishdo": {
+      "title": "Wishdo",
+      "link": "https://alternativeto.net/software/wishdo/about/",
+      "first_seen": "2026-12-01T04:52:49.594847+00:00"
+    },
+    "https://alternativeto.net/software/pondervo/about/|Pondervo": {
+      "title": "Pondervo",
+      "link": "https://alternativeto.net/software/pondervo/about/",
+      "first_seen": "2026-12-01T04:52:49.594849+00:00"
+    },
+    "https://alternativeto.net/software/openlan-scanner/about/|OpenLAN Scanner": {
+      "title": "OpenLAN Scanner",
+      "link": "https://alternativeto.net/software/openlan-scanner/about/",
+      "first_seen": "2026-12-01T04:52:49.594854+00:00"
+    },
+    "https://alternativeto.net/software/almondpass/about/|AlmondPass": {
+      "title": "AlmondPass",
+      "link": "https://alternativeto.net/software/almondpass/about/",
+      "first_seen": "2026-12-01T04:52:49.594856+00:00"
+    },
+    "https://alternativeto.net/software/anonymous-simple-stats/about/|Anonymous Simple Stats": {
+      "title": "Anonymous Simple Stats",
+      "link": "https://alternativeto.net/software/anonymous-simple-stats/about/",
+      "first_seen": "2026-12-01T04:52:49.594861+00:00"
+    },
+    "https://alternativeto.net/software/chenda/about/|Chenda": {
+      "title": "Chenda",
+      "link": "https://alternativeto.net/software/chenda/about/",
+      "first_seen": "2026-12-01T04:52:49.594863+00:00"
+    },
+    "https://alternativeto.net/software/prismly/about/|Prismly": {
+      "title": "Prismly",
+      "link": "https://alternativeto.net/software/prismly/about/",
+      "first_seen": "2026-12-01T04:52:49.594865+00:00"
+    },
+    "https://alternativeto.net/software/talkflag/about/|TalkFlag": {
+      "title": "TalkFlag",
+      "link": "https://alternativeto.net/software/talkflag/about/",
+      "first_seen": "2026-12-01T04:52:49.594867+00:00"
+    },
+    "https://alternativeto.net/software/gloox-ai-personal-trainer/about/|Gloox: AI Personal Trainer": {
+      "title": "Gloox: AI Personal Trainer",
+      "link": "https://alternativeto.net/software/gloox-ai-personal-trainer/about/",
+      "first_seen": "2026-12-01T04:52:49.594868+00:00"
+    },
+    "https://alternativeto.net/software/stereobox/about/|Stereobox": {
+      "title": "Stereobox",
+      "link": "https://alternativeto.net/software/stereobox/about/",
+      "first_seen": "2026-12-01T04:52:49.594869+00:00"
+    },
+    "https://alternativeto.net/software/neardawn/about/|Neardawn": {
+      "title": "Neardawn",
+      "link": "https://alternativeto.net/software/neardawn/about/",
+      "first_seen": "2026-12-01T04:52:49.594870+00:00"
+    },
+    "https://alternativeto.net/software/dozumo/about/|Dozumo": {
+      "title": "Dozumo",
+      "link": "https://alternativeto.net/software/dozumo/about/",
+      "first_seen": "2026-12-01T04:52:49.594872+00:00"
+    },
+    "https://alternativeto.net/software/ghostvola/about/|GhostVola": {
+      "title": "GhostVola",
+      "link": "https://alternativeto.net/software/ghostvola/about/",
+      "first_seen": "2026-12-01T04:52:49.594873+00:00"
+    },
+    "https://alternativeto.net/software/forknotes/about/|ForkNotes": {
+      "title": "ForkNotes",
+      "link": "https://alternativeto.net/software/forknotes/about/",
+      "first_seen": "2026-12-01T04:52:49.594874+00:00"
+    },
+    "https://alternativeto.net/software/breeze-amp-mp3-and-flac-player/about/|Breeze Amp: MP3 & FLAC Player": {
+      "title": "Breeze Amp: MP3 & FLAC Player",
+      "link": "https://alternativeto.net/software/breeze-amp-mp3-and-flac-player/about/",
+      "first_seen": "2026-12-01T04:52:49.594876+00:00"
+    },
+    "https://alternativeto.net/software/viaastro/about/|ViaAstro": {
+      "title": "ViaAstro",
+      "link": "https://alternativeto.net/software/viaastro/about/",
+      "first_seen": "2026-12-01T04:52:49.594878+00:00"
+    },
+    "https://alternativeto.net/software/vibemail/about/|VibeMail": {
+      "title": "VibeMail",
+      "link": "https://alternativeto.net/software/vibemail/about/",
+      "first_seen": "2026-12-01T04:52:49.594879+00:00"
+    },
+    "https://alternativeto.net/software/huddled/about/|Huddled": {
+      "title": "Huddled",
+      "link": "https://alternativeto.net/software/huddled/about/",
+      "first_seen": "2026-12-01T04:52:49.594880+00:00"
     }
   }
 }
