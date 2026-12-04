@@ -1,131 +1,6 @@
 {
-  "last_checked": "2026-12-01T23:32:20.321854+00:00",
+  "last_checked": "2026-12-04T10:07:49.867970+00:00",
   "seen": {
-    "https://alternativeto.net/software/hekether/about/|Hekether": {
-      "title": "Hekether",
-      "link": "https://alternativeto.net/software/hekether/about/",
-      "first_seen": "2026-11-03T08:38:10.592026+00:00"
-    },
-    "https://alternativeto.net/software/senpi-ai/about/|Senpi AI": {
-      "title": "Senpi AI",
-      "link": "https://alternativeto.net/software/senpi-ai/about/",
-      "first_seen": "2026-11-03T08:38:10.592051+00:00"
-    },
-    "https://alternativeto.net/software/conduit-by-gwitko/about/|Conduit by gwitko": {
-      "title": "Conduit by gwitko",
-      "link": "https://alternativeto.net/software/conduit-by-gwitko/about/",
-      "first_seen": "2026-11-03T08:38:10.592056+00:00"
-    },
-    "https://alternativeto.net/software/slowio/about/|Slowio": {
-      "title": "Slowio",
-      "link": "https://alternativeto.net/software/slowio/about/",
-      "first_seen": "2026-11-03T08:38:10.592061+00:00"
-    },
-    "https://alternativeto.net/software/onset-for-twitch/about/|ONSET for Twitch": {
-      "title": "ONSET for Twitch",
-      "link": "https://alternativeto.net/software/onset-for-twitch/about/",
-      "first_seen": "2026-11-03T08:38:10.592066+00:00"
-    },
-    "https://alternativeto.net/software/goodshare/about/|GoodShare": {
-      "title": "GoodShare",
-      "link": "https://alternativeto.net/software/goodshare/about/",
-      "first_seen": "2026-11-03T08:38:10.592070+00:00"
-    },
-    "https://alternativeto.net/software/flatbed/about/|Flatbed": {
-      "title": "Flatbed",
-      "link": "https://alternativeto.net/software/flatbed/about/",
-      "first_seen": "2026-11-03T08:38:10.592075+00:00"
-    },
-    "https://alternativeto.net/software/clickbook/about/|ClickBook": {
-      "title": "ClickBook",
-      "link": "https://alternativeto.net/software/clickbook/about/",
-      "first_seen": "2026-11-03T08:38:10.592083+00:00"
-    },
-    "https://alternativeto.net/software/nutrion/about/|Nutrion": {
-      "title": "Nutrion",
-      "link": "https://alternativeto.net/software/nutrion/about/",
-      "first_seen": "2026-11-03T08:38:10.592087+00:00"
-    },
-    "https://alternativeto.net/software/printfor-reset/about/|Printfor Reset": {
-      "title": "Printfor Reset",
-      "link": "https://alternativeto.net/software/printfor-reset/about/",
-      "first_seen": "2026-11-03T08:38:10.592092+00:00"
-    },
-    "https://alternativeto.net/software/mizune/about/|Mizune": {
-      "title": "Mizune",
-      "link": "https://alternativeto.net/software/mizune/about/",
-      "first_seen": "2026-11-03T08:38:10.592096+00:00"
-    },
-    "https://alternativeto.net/software/codex-dandd-character-sheets/about/|Codex — D&D character sheets": {
-      "title": "Codex — D&D character sheets",
-      "link": "https://alternativeto.net/software/codex-dandd-character-sheets/about/",
-      "first_seen": "2026-11-03T08:38:10.592100+00:00"
-    },
-    "https://alternativeto.net/software/veil-messenger/about/|Vardum": {
-      "title": "Vardum",
-      "link": "https://alternativeto.net/software/veil-messenger/about/",
-      "first_seen": "2026-11-03T08:38:10.592103+00:00"
-    },
-    "https://alternativeto.net/software/durar/about/|Durar": {
-      "title": "Durar",
-      "link": "https://alternativeto.net/software/durar/about/",
-      "first_seen": "2026-11-03T08:38:10.592108+00:00"
-    },
-    "https://alternativeto.net/software/maple-desk-library/about/|Maple Desk Library": {
-      "title": "Maple Desk Library",
-      "link": "https://alternativeto.net/software/maple-desk-library/about/",
-      "first_seen": "2026-11-03T08:38:10.592111+00:00"
-    },
-    "https://alternativeto.net/software/cascade-mtg/about/|Cascade MTG": {
-      "title": "Cascade MTG",
-      "link": "https://alternativeto.net/software/cascade-mtg/about/",
-      "first_seen": "2026-11-03T08:38:10.592114+00:00"
-    },
-    "https://alternativeto.net/software/snappulse/about/|SnapPulse": {
-      "title": "SnapPulse",
-      "link": "https://alternativeto.net/software/snappulse/about/",
-      "first_seen": "2026-11-03T08:38:10.592118+00:00"
-    },
-    "https://alternativeto.net/software/hg-poker-home-game-tracker/about/|HG Poker: Home Game Tracker": {
-      "title": "HG Poker: Home Game Tracker",
-      "link": "https://alternativeto.net/software/hg-poker-home-game-tracker/about/",
-      "first_seen": "2026-11-03T08:38:10.592128+00:00"
-    },
-    "https://alternativeto.net/software/awacino/about/|Awacino": {
-      "title": "Awacino",
-      "link": "https://alternativeto.net/software/awacino/about/",
-      "first_seen": "2026-11-03T08:38:10.592132+00:00"
-    },
-    "https://alternativeto.net/software/pyroblast/about/|Pyroblast": {
-      "title": "Pyroblast",
-      "link": "https://alternativeto.net/software/pyroblast/about/",
-      "first_seen": "2026-11-03T08:38:10.592136+00:00"
-    },
-    "https://alternativeto.net/software/canifol/about/|Canifol": {
-      "title": "Canifol",
-      "link": "https://alternativeto.net/software/canifol/about/",
-      "first_seen": "2026-11-03T08:38:10.592139+00:00"
-    },
-    "https://alternativeto.net/software/starbooru/about/|StarBooru": {
-      "title": "StarBooru",
-      "link": "https://alternativeto.net/software/starbooru/about/",
-      "first_seen": "2026-11-03T08:38:10.592142+00:00"
-    },
-    "https://alternativeto.net/software/gossip-by-vmd1/about/|Gossip by vmd1": {
-      "title": "Gossip by vmd1",
-      "link": "https://alternativeto.net/software/gossip-by-vmd1/about/",
-      "first_seen": "2026-11-03T08:38:10.592165+00:00"
-    },
-    "https://alternativeto.net/software/timety/about/|Timety": {
-      "title": "Timety",
-      "link": "https://alternativeto.net/software/timety/about/",
-      "first_seen": "2026-11-03T08:38:10.592168+00:00"
-    },
-    "https://alternativeto.net/software/raziel/about/|Raziel": {
-      "title": "Raziel",
-      "link": "https://alternativeto.net/software/raziel/about/",
-      "first_seen": "2026-11-03T08:38:10.592172+00:00"
-    },
     "https://alternativeto.net/software/core-cycle/about/|Core Cycle": {
       "title": "Core Cycle",
       "link": "https://alternativeto.net/software/core-cycle/about/",
@@ -2090,6 +1965,131 @@
       "title": "Chess Genie",
       "link": "https://alternativeto.net/software/chess-genie/about/",
       "first_seen": "2026-12-01T23:32:09.587808+00:00"
+    },
+    "https://alternativeto.net/software/sifter-finance/about/|Sifter Finance": {
+      "title": "Sifter Finance",
+      "link": "https://alternativeto.net/software/sifter-finance/about/",
+      "first_seen": "2026-12-04T10:07:37.079996+00:00"
+    },
+    "https://alternativeto.net/software/yzbb-your-zero-based-budget/about/|YZBB": {
+      "title": "YZBB",
+      "link": "https://alternativeto.net/software/yzbb-your-zero-based-budget/about/",
+      "first_seen": "2026-12-04T10:07:37.080014+00:00"
+    },
+    "https://alternativeto.net/software/rhumb/about/|Rhumb": {
+      "title": "Rhumb",
+      "link": "https://alternativeto.net/software/rhumb/about/",
+      "first_seen": "2026-12-04T10:07:37.080017+00:00"
+    },
+    "https://alternativeto.net/software/neko-keyboard/about/|Neko Keyboard": {
+      "title": "Neko Keyboard",
+      "link": "https://alternativeto.net/software/neko-keyboard/about/",
+      "first_seen": "2026-12-04T10:07:37.080019+00:00"
+    },
+    "https://alternativeto.net/software/neko-hub/about/|Neko Hub": {
+      "title": "Neko Hub",
+      "link": "https://alternativeto.net/software/neko-hub/about/",
+      "first_seen": "2026-12-04T10:07:37.080021+00:00"
+    },
+    "https://alternativeto.net/software/neko-note/about/|Neko Note": {
+      "title": "Neko Note",
+      "link": "https://alternativeto.net/software/neko-note/about/",
+      "first_seen": "2026-12-04T10:07:37.080024+00:00"
+    },
+    "https://alternativeto.net/software/nekomobile/about/|NekoMobile": {
+      "title": "NekoMobile",
+      "link": "https://alternativeto.net/software/nekomobile/about/",
+      "first_seen": "2026-12-04T10:07:37.080026+00:00"
+    },
+    "https://alternativeto.net/software/klipora-ai-by-simplefysakib/about/|Klipora AI": {
+      "title": "Klipora AI",
+      "link": "https://alternativeto.net/software/klipora-ai-by-simplefysakib/about/",
+      "first_seen": "2026-12-04T10:07:37.080031+00:00"
+    },
+    "https://alternativeto.net/software/actiqo/about/|ACTIQO": {
+      "title": "ACTIQO",
+      "link": "https://alternativeto.net/software/actiqo/about/",
+      "first_seen": "2026-12-04T10:07:37.080033+00:00"
+    },
+    "https://alternativeto.net/software/8080-ai/about/|8080.AI": {
+      "title": "8080.AI",
+      "link": "https://alternativeto.net/software/8080-ai/about/",
+      "first_seen": "2026-12-04T10:07:37.080035+00:00"
+    },
+    "https://alternativeto.net/software/familygoal/about/|FamilyGoal": {
+      "title": "FamilyGoal",
+      "link": "https://alternativeto.net/software/familygoal/about/",
+      "first_seen": "2026-12-04T10:07:37.080037+00:00"
+    },
+    "https://alternativeto.net/software/oneanswerai/about/|OneAnswerAI": {
+      "title": "OneAnswerAI",
+      "link": "https://alternativeto.net/software/oneanswerai/about/",
+      "first_seen": "2026-12-04T10:07:37.080039+00:00"
+    },
+    "https://alternativeto.net/software/restree/about/|ReStree": {
+      "title": "ReStree",
+      "link": "https://alternativeto.net/software/restree/about/",
+      "first_seen": "2026-12-04T10:07:37.080041+00:00"
+    },
+    "https://alternativeto.net/software/mindkshetra/about/|MindKshetra": {
+      "title": "MindKshetra",
+      "link": "https://alternativeto.net/software/mindkshetra/about/",
+      "first_seen": "2026-12-04T10:07:37.080047+00:00"
+    },
+    "https://alternativeto.net/software/paloop/about/|Paloop": {
+      "title": "Paloop",
+      "link": "https://alternativeto.net/software/paloop/about/",
+      "first_seen": "2026-12-04T10:07:37.080049+00:00"
+    },
+    "https://alternativeto.net/software/printago/about/|Printago": {
+      "title": "Printago",
+      "link": "https://alternativeto.net/software/printago/about/",
+      "first_seen": "2026-12-04T10:07:37.080050+00:00"
+    },
+    "https://alternativeto.net/software/slowpace/about/|SlowPace": {
+      "title": "SlowPace",
+      "link": "https://alternativeto.net/software/slowpace/about/",
+      "first_seen": "2026-12-04T10:07:37.080052+00:00"
+    },
+    "https://alternativeto.net/software/gammon42/about/|Gammon42": {
+      "title": "Gammon42",
+      "link": "https://alternativeto.net/software/gammon42/about/",
+      "first_seen": "2026-12-04T10:07:37.080054+00:00"
+    },
+    "https://alternativeto.net/software/3-million-words/about/|3 Million Words": {
+      "title": "3 Million Words",
+      "link": "https://alternativeto.net/software/3-million-words/about/",
+      "first_seen": "2026-12-04T10:07:37.080056+00:00"
+    },
+    "https://alternativeto.net/software/arrowloop/about/|ArrowLoop": {
+      "title": "ArrowLoop",
+      "link": "https://alternativeto.net/software/arrowloop/about/",
+      "first_seen": "2026-12-04T10:07:37.080058+00:00"
+    },
+    "https://alternativeto.net/software/rill-phone/about/|Rill Phone": {
+      "title": "Rill Phone",
+      "link": "https://alternativeto.net/software/rill-phone/about/",
+      "first_seen": "2026-12-04T10:07:37.080060+00:00"
+    },
+    "https://alternativeto.net/software/jbl-headphones/about/|JBL Headphones": {
+      "title": "JBL Headphones",
+      "link": "https://alternativeto.net/software/jbl-headphones/about/",
+      "first_seen": "2026-12-04T10:07:37.080064+00:00"
+    },
+    "https://alternativeto.net/software/flow-notes/about/|Flow Notes": {
+      "title": "Flow Notes",
+      "link": "https://alternativeto.net/software/flow-notes/about/",
+      "first_seen": "2026-12-04T10:07:37.080065+00:00"
+    },
+    "https://alternativeto.net/software/anker-soundcore/about/|Anker Soundcore": {
+      "title": "Anker Soundcore",
+      "link": "https://alternativeto.net/software/anker-soundcore/about/",
+      "first_seen": "2026-12-04T10:07:37.080068+00:00"
+    },
+    "https://alternativeto.net/software/scriptum-private-diary/about/|Scriptum Private Diary": {
+      "title": "Scriptum Private Diary",
+      "link": "https://alternativeto.net/software/scriptum-private-diary/about/",
+      "first_seen": "2026-12-04T10:07:37.080069+00:00"
     }
   }
 }
