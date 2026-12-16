@@ -178,8 +178,19 @@ def prune_old_items(state: dict, days: int = 30) -> int:
 
 
 def fetch_html(url: str) -> str:
-    session = requests.Session()
-    resp = session.get(url, impersonate="chrome", timeout=30)
+     for profile in ("chrome", "firefox"):
+         try:
+             session = requests.Session()
+            resp = session.get(url, impersonate=profile, timeout=30)
+             if resp.status_code == 200 and resp.text:
+                 return resp.text
+             print(f"Direct fetch ({profile}) returned status {resp.status_code}")
+         except Exception as e:
+             print(f"Direct fetch ({profile}) failed: {e}")
+     jina_url = f"https://r.jina.ai/{url}"
+     session = requests.Session()
+     resp = session.get(
+         jina_url, headers={"X-Return-Format": "html"}, timeout=45)
     resp.raise_for_status()
     return resp.text
 
@@ -322,7 +333,7 @@ def main() -> None:
     except Exception as e:
         error_msg = f"❌ <b>AlternativeTo RSS Error</b>: Failed to fetch AlternativeTo page.\nError: {e}"
         print(error_msg)
-        telegram_send(error_msg)
+        # telegram_send(error_msg)
         return
 
     items = parse_items(html)
@@ -334,7 +345,7 @@ def main() -> None:
             "CSS selectors might have changed, or access is blocked."
         )
         print(warning_msg)
-        telegram_send(warning_msg)
+        # telegram_send(warning_msg)
         return
 
     # Check for new items since the last run
