@@ -181,7 +181,7 @@ def fetch_html(url: str) -> str:
      for profile in ("chrome", "firefox"):
          try:
              session = requests.Session()
-            resp = session.get(url, impersonate=profile, timeout=30)
+             resp = session.get(url, impersonate=profile, timeout=30)
              if resp.status_code == 200 and resp.text:
                  return resp.text
              print(f"Direct fetch ({profile}) returned status {resp.status_code}")
@@ -191,8 +191,8 @@ def fetch_html(url: str) -> str:
      session = requests.Session()
      resp = session.get(
          jina_url, headers={"X-Return-Format": "html"}, timeout=45)
-    resp.raise_for_status()
-    return resp.text
+     resp.raise_for_status()
+     return resp.text
 
 
 def make_id(link: str, title: str) -> str:
