@@ -1,106 +1,6 @@
 {
-  "last_checked": "2026-12-16T15:35:58.407545+00:00",
+  "last_checked": "2026-12-16T22:59:43.126116+00:00",
   "seen": {
-    "https://alternativeto.net/software/hermes-ai-analyzer/about/|Hermes AI Analyzer": {
-      "title": "Hermes AI Analyzer",
-      "link": "https://alternativeto.net/software/hermes-ai-analyzer/about/",
-      "first_seen": "2026-11-16T19:46:13.211910+00:00"
-    },
-    "https://alternativeto.net/software/acutis-firewall/about/|Acutis Firewall": {
-      "title": "Acutis Firewall",
-      "link": "https://alternativeto.net/software/acutis-firewall/about/",
-      "first_seen": "2026-11-16T19:46:13.211929+00:00"
-    },
-    "https://alternativeto.net/software/morpheo/about/|Morpheo": {
-      "title": "Morpheo",
-      "link": "https://alternativeto.net/software/morpheo/about/",
-      "first_seen": "2026-11-16T19:46:13.211933+00:00"
-    },
-    "https://alternativeto.net/software/vigor-gym-tracker/about/|Vigor Gym Tracker": {
-      "title": "Vigor Gym Tracker",
-      "link": "https://alternativeto.net/software/vigor-gym-tracker/about/",
-      "first_seen": "2026-11-16T19:46:13.211935+00:00"
-    },
-    "https://alternativeto.net/software/bitspring/about/|BitSpring": {
-      "title": "BitSpring",
-      "link": "https://alternativeto.net/software/bitspring/about/",
-      "first_seen": "2026-11-16T19:46:13.211937+00:00"
-    },
-    "https://alternativeto.net/software/iteration-launcher/about/|Iteration Launcher": {
-      "title": "Iteration Launcher",
-      "link": "https://alternativeto.net/software/iteration-launcher/about/",
-      "first_seen": "2026-11-16T19:46:13.211939+00:00"
-    },
-    "https://alternativeto.net/software/brevia/about/|Brevia": {
-      "title": "Brevia",
-      "link": "https://alternativeto.net/software/brevia/about/",
-      "first_seen": "2026-11-16T19:46:13.211941+00:00"
-    },
-    "https://alternativeto.net/software/telltale-kube/about/|Telltale Kube": {
-      "title": "Telltale Kube",
-      "link": "https://alternativeto.net/software/telltale-kube/about/",
-      "first_seen": "2026-11-16T19:46:13.211946+00:00"
-    },
-    "https://alternativeto.net/software/maglev/about/|Maglev": {
-      "title": "Maglev",
-      "link": "https://alternativeto.net/software/maglev/about/",
-      "first_seen": "2026-11-16T19:46:13.211949+00:00"
-    },
-    "https://alternativeto.net/software/remark-by-anonaconda-code-lab/about/|Remark by Anonaconda Code Lab": {
-      "title": "Remark by Anonaconda Code Lab",
-      "link": "https://alternativeto.net/software/remark-by-anonaconda-code-lab/about/",
-      "first_seen": "2026-11-16T19:46:13.211951+00:00"
-    },
-    "https://alternativeto.net/software/5chan/about/|5chan": {
-      "title": "5chan",
-      "link": "https://alternativeto.net/software/5chan/about/",
-      "first_seen": "2026-11-16T19:46:13.211953+00:00"
-    },
-    "https://alternativeto.net/software/rosettamind/about/|RosettaMind": {
-      "title": "RosettaMind",
-      "link": "https://alternativeto.net/software/rosettamind/about/",
-      "first_seen": "2026-11-16T19:46:13.211955+00:00"
-    },
-    "https://alternativeto.net/software/nidio/about/|NIDIO": {
-      "title": "NIDIO",
-      "link": "https://alternativeto.net/software/nidio/about/",
-      "first_seen": "2026-11-16T19:46:13.211956+00:00"
-    },
-    "https://alternativeto.net/software/nodegoals/about/|nodegoals": {
-      "title": "nodegoals",
-      "link": "https://alternativeto.net/software/nodegoals/about/",
-      "first_seen": "2026-11-16T19:46:13.211958+00:00"
-    },
-    "https://alternativeto.net/software/tutorbee-by-lucidloom/about/|TutorBee": {
-      "title": "TutorBee",
-      "link": "https://alternativeto.net/software/tutorbee-by-lucidloom/about/",
-      "first_seen": "2026-11-16T19:46:13.211960+00:00"
-    },
-    "https://alternativeto.net/software/redact-by-anonaconda-code-lab/about/|Redact by Anonaconda Code Lab": {
-      "title": "Redact by Anonaconda Code Lab",
-      "link": "https://alternativeto.net/software/redact-by-anonaconda-code-lab/about/",
-      "first_seen": "2026-11-16T19:46:13.211961+00:00"
-    },
-    "https://alternativeto.net/software/tentaci-n-dating/about/|Tentación Dating": {
-      "title": "Tentación Dating",
-      "link": "https://alternativeto.net/software/tentaci-n-dating/about/",
-      "first_seen": "2026-11-16T19:46:13.211963+00:00"
-    },
-    "https://alternativeto.net/software/wibely/about/|Wibely": {
-      "title": "Wibely",
-      "link": "https://alternativeto.net/software/wibely/about/",
-      "first_seen": "2026-11-16T19:46:13.211968+00:00"
-    },
-    "https://alternativeto.net/software/4projects-free/about/|4projects": {
-      "title": "4projects",
-      "link": "https://alternativeto.net/software/4projects-free/about/",
-      "first_seen": "2026-11-16T19:46:13.211970+00:00"
-    },
-    "https://alternativeto.net/software/mynu-recipe-keeper-and-meal-log/about/|Mynu": {
-      "title": "Mynu",
-      "link": "https://alternativeto.net/software/mynu-recipe-keeper-and-meal-log/about/",
-      "first_seen": "2026-11-16T19:46:13.211972+00:00"
-    },
     "https://alternativeto.net/software/flytalk/about/|FlyTalk": {
       "title": "FlyTalk",
       "link": "https://alternativeto.net/software/flytalk/about/",
@@ -1840,6 +1740,131 @@
       "title": "Vora",
       "link": "https://alternativeto.net/software/vora/about/",
       "first_seen": "2026-12-16T04:29:05.315084+00:00"
+    },
+    "https://alternativeto.net/software/sweight/about/|sWeight": {
+      "title": "sWeight",
+      "link": "https://alternativeto.net/software/sweight/about/",
+      "first_seen": "2026-12-16T22:59:33.300011+00:00"
+    },
+    "https://alternativeto.net/software/street-whisperer/about/|Street Whisperer": {
+      "title": "Street Whisperer",
+      "link": "https://alternativeto.net/software/street-whisperer/about/",
+      "first_seen": "2026-12-16T22:59:33.300028+00:00"
+    },
+    "https://alternativeto.net/software/location-hunt/about/|LocationHunt": {
+      "title": "LocationHunt",
+      "link": "https://alternativeto.net/software/location-hunt/about/",
+      "first_seen": "2026-12-16T22:59:33.300031+00:00"
+    },
+    "https://alternativeto.net/software/re-scale/about/|Re:Scale": {
+      "title": "Re:Scale",
+      "link": "https://alternativeto.net/software/re-scale/about/",
+      "first_seen": "2026-12-16T22:59:33.300033+00:00"
+    },
+    "https://alternativeto.net/software/notix-ai-note-taker-and-summary/about/|Notix AI": {
+      "title": "Notix AI",
+      "link": "https://alternativeto.net/software/notix-ai-note-taker-and-summary/about/",
+      "first_seen": "2026-12-16T22:59:33.300035+00:00"
+    },
+    "https://alternativeto.net/software/discipline-/about/|Discipline+": {
+      "title": "Discipline+",
+      "link": "https://alternativeto.net/software/discipline-/about/",
+      "first_seen": "2026-12-16T22:59:33.300038+00:00"
+    },
+    "https://alternativeto.net/software/pixellab-studio/about/|pixellab studio": {
+      "title": "pixellab studio",
+      "link": "https://alternativeto.net/software/pixellab-studio/about/",
+      "first_seen": "2026-12-16T22:59:33.300039+00:00"
+    },
+    "https://alternativeto.net/software/exora-health/about/|exora health": {
+      "title": "exora health",
+      "link": "https://alternativeto.net/software/exora-health/about/",
+      "first_seen": "2026-12-16T22:59:33.300045+00:00"
+    },
+    "https://alternativeto.net/software/growently/about/|Growently": {
+      "title": "Growently",
+      "link": "https://alternativeto.net/software/growently/about/",
+      "first_seen": "2026-12-16T22:59:33.300047+00:00"
+    },
+    "https://alternativeto.net/software/google-flow-music/about/|Google Flow Music": {
+      "title": "Google Flow Music",
+      "link": "https://alternativeto.net/software/google-flow-music/about/",
+      "first_seen": "2026-12-16T22:59:33.300049+00:00"
+    },
+    "https://alternativeto.net/software/showsync/about/|ShowSync": {
+      "title": "ShowSync",
+      "link": "https://alternativeto.net/software/showsync/about/",
+      "first_seen": "2026-12-16T22:59:33.300051+00:00"
+    },
+    "https://alternativeto.net/software/flica/about/|Flica": {
+      "title": "Flica",
+      "link": "https://alternativeto.net/software/flica/about/",
+      "first_seen": "2026-12-16T22:59:33.300053+00:00"
+    },
+    "https://alternativeto.net/software/my-wish-radar/about/|My Wish Radar": {
+      "title": "My Wish Radar",
+      "link": "https://alternativeto.net/software/my-wish-radar/about/",
+      "first_seen": "2026-12-16T22:59:33.300055+00:00"
+    },
+    "https://alternativeto.net/software/expiria/about/|Expiria": {
+      "title": "Expiria",
+      "link": "https://alternativeto.net/software/expiria/about/",
+      "first_seen": "2026-12-16T22:59:33.300056+00:00"
+    },
+    "https://alternativeto.net/software/12-testers-closed-test-pro/about/|12 Testers - Closed Test Pro": {
+      "title": "12 Testers - Closed Test Pro",
+      "link": "https://alternativeto.net/software/12-testers-closed-test-pro/about/",
+      "first_seen": "2026-12-16T22:59:33.300058+00:00"
+    },
+    "https://alternativeto.net/software/vivida-gifts/about/|Vivida Gifts": {
+      "title": "Vivida Gifts",
+      "link": "https://alternativeto.net/software/vivida-gifts/about/",
+      "first_seen": "2026-12-16T22:59:33.300060+00:00"
+    },
+    "https://alternativeto.net/software/tyni-t9-keyboard/about/|Tyni T9 Keyboard": {
+      "title": "Tyni T9 Keyboard",
+      "link": "https://alternativeto.net/software/tyni-t9-keyboard/about/",
+      "first_seen": "2026-12-16T22:59:33.300061+00:00"
+    },
+    "https://alternativeto.net/software/agreevia/about/|AgreeVia": {
+      "title": "AgreeVia",
+      "link": "https://alternativeto.net/software/agreevia/about/",
+      "first_seen": "2026-12-16T22:59:33.300063+00:00"
+    },
+    "https://alternativeto.net/software/nelos/about/|Nelos": {
+      "title": "Nelos",
+      "link": "https://alternativeto.net/software/nelos/about/",
+      "first_seen": "2026-12-16T22:59:33.300065+00:00"
+    },
+    "https://alternativeto.net/software/shf-club/about/|SHF CLUB": {
+      "title": "SHF CLUB",
+      "link": "https://alternativeto.net/software/shf-club/about/",
+      "first_seen": "2026-12-16T22:59:33.300066+00:00"
+    },
+    "https://alternativeto.net/software/paravent/about/|Paravent": {
+      "title": "Paravent",
+      "link": "https://alternativeto.net/software/paravent/about/",
+      "first_seen": "2026-12-16T22:59:33.300068+00:00"
+    },
+    "https://alternativeto.net/software/houtvergelijker/about/|Houtvergelijker": {
+      "title": "Houtvergelijker",
+      "link": "https://alternativeto.net/software/houtvergelijker/about/",
+      "first_seen": "2026-12-16T22:59:33.300070+00:00"
+    },
+    "https://alternativeto.net/software/listoora/about/|Listoora": {
+      "title": "Listoora",
+      "link": "https://alternativeto.net/software/listoora/about/",
+      "first_seen": "2026-12-16T22:59:33.300072+00:00"
+    },
+    "https://alternativeto.net/software/muteroom/about/|MuteRoom": {
+      "title": "MuteRoom",
+      "link": "https://alternativeto.net/software/muteroom/about/",
+      "first_seen": "2026-12-16T22:59:33.300073+00:00"
+    },
+    "https://alternativeto.net/software/payme-pos/about/|PayMe POS": {
+      "title": "PayMe POS",
+      "link": "https://alternativeto.net/software/payme-pos/about/",
+      "first_seen": "2026-12-16T22:59:33.300075+00:00"
     }
   }
 }
