@@ -1,9 +1,9 @@
 import os
-import random
 import re
 import sqlite3
 import json
 from datetime import datetime, timezone, timedelta
+from html import escape
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -26,60 +26,6 @@ RSS_DESCRIPTION = os.getenv(
 )
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
-
-RANDOM_PHRASES = [
-    "အသစ်တွေ့တယ် 👀",
-    "App အသစ်လေး တွေ့ပြီ ✨",
-    "ဒါလေး ကြည့်ကြည့် 👀",
-    "အသစ်တက်လာတာ ရှိတယ်နော် 🚀",
-    "ဒီ App လေး စိတ်ဝင်စားဖို့ ကောင်းမယ် ထင်တယ် 🌟",
-    "Bug တွေ ရှင်းပြီးသား App သစ်လေး တက်လာတယ် 🛠️",
-    "ရှာနေတဲ့ App ဖြစ်မလား ကြည့်လိုက်ဦး 🔍",
-    "AlternativeTo မှာ အသစ်တက်လာပြီ 📢",
-    "ဒီနေ့အတွက် App အသစ်လေး 🎁",
-    "ဒါလေး သုံးကြည့်ရင် ကောင်းမလား 💭",
-    "အသစ်တွေ့တာလေး မျှဝေပေးမယ် 🤝",
-    "App အလန်းလေး တစ်ခု တွေ့ပြန်ပြီ 🔥",
-    "ဒါလေးက အသုံးဝင်မယ် ထင်တယ် 🛠️",
-    "Android အတွက် အသစ်လေး တွေ့တယ် 🤖",
-    "ဒီ App လေးကို စမ်းကြည့်ပါဦး 🧪",
-    "အသစ်ထွက်လာတာ ရှိတယ် 👀",
-    "စိတ်ဝင်စားစရာ App လေး တွေ့လို့ 🌈",
-    "ဒါလေးက Free ဖြစ်ပြီး အသစ်တက်လာတာ 💸",
-    "တွေ့တာနဲ့ ချက်ချင်း ပို့ပေးလိုက်တယ် ⚡",
-    "App အသစ်လေး တစ်ခု တွေ့ပြန်ပြီ 💎",
-    "ဒါလေးက အဆင်ပြေမလား ကြည့်ပါဦး ✅",
-    "Android အသစ်လေး တွေ့ပြန်ပြီ 📱",
-    "ဒီ App လေးက တကယ် အသုံးဝင်မယ် 🌟",
-    "အသစ်တွေ့တာလေး တစ်ခုရှိတယ် 🧐",
-    "ဒါလေး သုံးကြည့်ဖို့ အကြံပေးချင်တယ် 👍",
-    "AlternativeTo ကနေ အသစ်တွေ့တာ 📡",
-    "App အသစ်လေး တွေ့လို့ ပို့ပေးတာ 💌",
-    "ဒါလေးက အလန်းပဲ ဖြစ်မယ် 💥",
-    "အသစ်တက်လာတဲ့ App လေး တစ်ခု 🌙",
-    "ဒီ App လေးကို သတိထားကြည့်ပါ ⚠️",
-    "တွေ့တာနဲ့ ပို့ပေးလိုက်တာ 🏃‍♂️",
-    "Android free app အသစ်လေး တွေ့ပြီ 🍀",
-    "ဒါလေးက အသုံးဝင်မယ့် tool လေးပဲ ⚙️",
-    "App အသစ်လေး တွေ့လို့ မျှဝေတာ ☀️",
-    "ဒီ App လေး စမ်းသုံးကြည့်ပါဦး 🕹️",
-    "အသစ်တွေ့တာလေး တစ်ခုရှိတယ်နော် 🎈",
-    "ဒါလေးက တကယ် အဆင်ပြေမယ် 💯",
-    "AlternativeTo မှာ အသစ်တက်လာပြန်ပြီ 📣",
-    "App အသစ်လေး တစ်ခု တွေ့ပြန်ပြီ 🎇",
-    "ဒါလေးက စိတ်ဝင်စားဖို့ ကောင်းတယ် 🌀",
-    "Android အတွက် အသစ်လေး တွေ့တယ် 🔋",
-    "ဒီ App လေးက အသုံးတည့်မယ် ထင်တယ် 📌",
-    "အသစ်တွေ့တာလေး ပို့ပေးလိုက်တယ် 📮",
-    "ဒါလေးက အသစ်ပဲ၊ ကြည့်လိုက်ဦး 👁️",
-    "App အလန်းလေး တွေ့ပြန်ပြီ <b>🌠</b>",
-    "ဒါလေးက အသုံးဝင်မယ့် အရာပဲ 💎",
-    "Android free app အသစ်တွေ့ပြီ <b>🍃</b>",
-    "ဒီ App လေးက တကယ် အမိုက်စားပဲ 😎",
-    "အသစ်တွေ့တာလေး ရှိတယ် 🍬",
-    "ဒါလေးက အဆင်ပြေမလား စမ်းကြည့်ပါ 🎯",
-    "AlternativeTo ကနေ အသစ်တွေ့ပြန်ပြီ 📡"
-]
 
 ROOT = Path(__file__).resolve().parent
 DIST_DIR = ROOT / "dist"
@@ -199,8 +145,155 @@ def make_id(link: str, title: str) -> str:
     return re.sub(r"\s+", " ", f"{link}|{title}").strip()
 
 
+def _pick_text(val) -> str:
+    if isinstance(val, str):
+        return val.strip()
+    if isinstance(val, dict):
+        for key in ("name", "title", "label", "text", "value"):
+            v = val.get(key)
+            if isinstance(v, str) and v.strip():
+                return v.strip()
+    if isinstance(val, list):
+        parts = [_pick_text(item) for item in val]
+        parts = [p for p in parts if p]
+        if parts:
+            return ", ".join(dict.fromkeys(parts))
+    return ""
+
+
+def _extract_next_data_meta(
+    parser: LexborHTMLParser,
+) -> tuple[dict[str, tuple[str, str]], dict[str, tuple[str, str]]]:
+    by_url_name: dict[str, tuple[str, str]] = {}
+    by_name: dict[str, tuple[str, str]] = {}
+
+    script = parser.css_first("script#__NEXT_DATA__")
+    if not script:
+        return by_url_name, by_name
+
+    raw = script.text(strip=True)
+    if not raw:
+        return by_url_name, by_name
+
+    try:
+        data = json.loads(raw)
+    except Exception:
+        return by_url_name, by_name
+
+    def walk(node) -> None:
+        if isinstance(node, dict):
+            url_name = _pick_text(node.get("urlName"))
+            name = _pick_text(node.get("name"))
+            if url_name or name:
+                cost = _pick_text(node.get("licenseCost"))
+                model = _pick_text(node.get("licenseModel"))
+                lic_fallback = _pick_text(node.get("license"))
+                lic_parts = []
+                for part in (cost, model):
+                    if part and part.lower() not in [p.lower() for p in lic_parts]:
+                        lic_parts.append(part)
+                license_val = " / ".join(lic_parts) if lic_parts else lic_fallback
+
+                country_val = (
+                    _pick_text(node.get("origin"))
+                    or _pick_text(node.get("countries"))
+                    or _pick_text(node.get("country"))
+                )
+
+                if license_val or country_val:
+                    meta = (license_val, country_val)
+                    if url_name:
+                        by_url_name.setdefault(url_name.lower(), meta)
+                    if name:
+                        by_name.setdefault(name.lower(), meta)
+
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+
+    walk(data)
+    return by_url_name, by_name
+
+
+def _extract_url_name(href: str, link: str) -> str:
+    path = (href or link).split("?", 1)[0].strip("/")
+    if not path:
+        return ""
+    parts = path.split("/")
+    if "software" in parts:
+        idx = parts.index("software")
+        if idx + 1 < len(parts):
+            return parts[idx + 1]
+    return parts[-1]
+
+
+def _extract_license_from_card(card) -> str:
+    keywords = ("Open Source", "Freemium", "Commercial", "Free", "Paid", "Pro")
+    for sel in (
+        "[class*='license']",
+        "[class*='cost']",
+        "[data-testid*='license']",
+        "[data-testid*='cost']",
+    ):
+        for node in card.css(sel):
+            txt = re.sub(r"\s+", " ", node.text(strip=True)).strip()
+            if txt:
+                cleaned = re.sub(r"(?i)^cost\s*/?\s*license\s*:?\s*", "", txt).strip()
+                if cleaned:
+                    return cleaned
+
+    for node in card.css("span, div, li, a, strong, b"):
+        txt = re.sub(r"\s+", " ", node.text(strip=True)).strip()
+        if not txt or len(txt) > 60:
+            continue
+        m = re.search(r"(?i)(?:cost\s*/?\s*license|license|cost)\s*:?\s*(.+)", txt)
+        if m:
+            val = m.group(1).strip()
+            if val:
+                return val
+        for kw in keywords:
+            if re.fullmatch(rf"(?i){re.escape(kw)}", txt):
+                return kw
+
+    full_text = re.sub(r"\s+", " ", card.text(separator=" ", strip=True))
+    found = []
+    for kw in keywords:
+        if re.search(rf"(?i)\b{re.escape(kw)}\b", full_text):
+            found.append(kw)
+    return " / ".join(found)
+
+
+def _extract_country_from_card(card) -> str:
+    for img in card.css('img[alt$="flag"], img[alt$="Flag"], img[src*="flag"]'):
+        parent_txt = ""
+        if img.parent:
+            parent_txt = re.sub(r"\s+", " ", img.parent.text(strip=True)).strip()
+            parent_txt = re.sub(r"(?i)^origin\s*:?\s*", "", parent_txt).strip()
+        if parent_txt and parent_txt.lower() not in ("flag", "origin"):
+            return parent_txt
+        alt = (img.attributes.get("alt") or "").strip()
+        if alt:
+            cleaned_alt = re.sub(r"(?i)\s*flag$", "", alt).strip()
+            if cleaned_alt:
+                return cleaned_alt
+
+    for node in card.css("span, div, li, p"):
+        txt = re.sub(r"\s+", " ", node.text(strip=True)).strip()
+        if not txt or len(txt) > 80:
+            continue
+        m = re.search(r"(?i)^origin\s*:?\s*(.+)$", txt)
+        if m:
+            val = m.group(1).strip()
+            if val:
+                return val
+    return ""
+
+
 def parse_items(html: str):
     parser = LexborHTMLParser(html)
+    next_by_url, next_by_name = _extract_next_data_meta(parser)
     items = []
 
     selectors = ["article", ".item", ".app", ".browse__item", ".gridItem"]
@@ -220,6 +313,15 @@ def parse_items(html: str):
             desc_node = card.css_first("p, .description, .browse__item-description")
             desc = desc_node.text(strip=True) if desc_node else ""
 
+            url_name = _extract_url_name(href, link)
+            meta = (
+                next_by_url.get(url_name.lower())
+                or next_by_name.get(title.lower())
+                or ("", "")
+            )
+            license_val = meta[0] or _extract_license_from_card(card)
+            country_val = meta[1] or _extract_country_from_card(card)
+
             # အညွှန်းစာတိုတွေကို သန့်ရှင်းအောင်လုပ်မယ်
             items.append(
                 {
@@ -227,6 +329,8 @@ def parse_items(html: str):
                     "title": title,
                     "link": link,
                     "desc": desc,
+                    "license": license_val,
+                    "country": country_val,
                 }
             )
 
@@ -373,8 +477,26 @@ def main() -> None:
             print("Cold start detected. Saved items to JSON without sending Telegram alerts.")
         else:
             for item in new_items[:10]:
-                random_text = random.choice(RANDOM_PHRASES)
-                message = f"<b>{random_text}</b>\n\n<b>{item['title']}</b>\n\n{item['link']}"
+                title = escape(item["title"])
+                desc = escape(item["desc"]) if item.get("desc") else ""
+                license_str = escape(item["license"]) if item.get("license") else ""
+                country_str = escape(item["country"]) if item.get("country") else ""
+                link = item["link"]
+
+                parts = [f"<b>{title}</b>"]
+                if desc:
+                    parts.append(desc)
+
+                meta = []
+                if license_str:
+                    meta.append(f"💰 {license_str}")
+                if country_str:
+                    meta.append(f"🌍 {country_str}")
+                if meta:
+                    parts.append(" | ".join(meta))
+
+                parts.append(link)
+                message = "\n\n".join(parts)
                 telegram_send(message)
 
     # Update last_checked timestamp and save the data
