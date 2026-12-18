@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-17T21:04:14.850381+00:00",
+  "last_checked": "2026-12-18T06:27:08.719281+00:00",
   "seen": {
     "https://alternativeto.net/software/galivio/about/|GALIVIO": {
       "title": "GALIVIO",
@@ -1745,6 +1745,131 @@
       "title": "PayMe POS",
       "link": "https://alternativeto.net/software/payme-pos/about/",
       "first_seen": "2026-12-16T22:59:33.300075+00:00"
+    },
+    "https://alternativeto.net/software/cadence-family-activity-hub/about/|Cadence Family Hub": {
+      "title": "Cadence Family Hub",
+      "link": "https://alternativeto.net/software/cadence-family-activity-hub/about/",
+      "first_seen": "2026-12-18T06:26:57.980060+00:00"
+    },
+    "https://alternativeto.net/software/kora-home-ai/about/|Kora Home AI": {
+      "title": "Kora Home AI",
+      "link": "https://alternativeto.net/software/kora-home-ai/about/",
+      "first_seen": "2026-12-18T06:26:57.980086+00:00"
+    },
+    "https://alternativeto.net/software/model-release-app/about/|Model Release App": {
+      "title": "Model Release App",
+      "link": "https://alternativeto.net/software/model-release-app/about/",
+      "first_seen": "2026-12-18T06:26:57.980088+00:00"
+    },
+    "https://alternativeto.net/software/okyla/about/|Okyla": {
+      "title": "Okyla",
+      "link": "https://alternativeto.net/software/okyla/about/",
+      "first_seen": "2026-12-18T06:26:57.980090+00:00"
+    },
+    "https://alternativeto.net/software/hedgecam-2/about/|HedgeCam 2": {
+      "title": "HedgeCam 2",
+      "link": "https://alternativeto.net/software/hedgecam-2/about/",
+      "first_seen": "2026-12-18T06:26:57.980092+00:00"
+    },
+    "https://alternativeto.net/software/wender/about/|Wender": {
+      "title": "Wender",
+      "link": "https://alternativeto.net/software/wender/about/",
+      "first_seen": "2026-12-18T06:26:57.980094+00:00"
+    },
+    "https://alternativeto.net/software/bonbon/about/|Bonbon": {
+      "title": "Bonbon",
+      "link": "https://alternativeto.net/software/bonbon/about/",
+      "first_seen": "2026-12-18T06:26:57.980096+00:00"
+    },
+    "https://alternativeto.net/software/stackeddd/about/|Stackeddd": {
+      "title": "Stackeddd",
+      "link": "https://alternativeto.net/software/stackeddd/about/",
+      "first_seen": "2026-12-18T06:26:57.980102+00:00"
+    },
+    "https://alternativeto.net/software/gymriff/about/|GymRiff": {
+      "title": "GymRiff",
+      "link": "https://alternativeto.net/software/gymriff/about/",
+      "first_seen": "2026-12-18T06:26:57.980105+00:00"
+    },
+    "https://alternativeto.net/software/jayaos/about/|JayaOS": {
+      "title": "JayaOS",
+      "link": "https://alternativeto.net/software/jayaos/about/",
+      "first_seen": "2026-12-18T06:26:57.980109+00:00"
+    },
+    "https://alternativeto.net/software/benchpad/about/|Benchpad": {
+      "title": "Benchpad",
+      "link": "https://alternativeto.net/software/benchpad/about/",
+      "first_seen": "2026-12-18T06:26:57.980111+00:00"
+    },
+    "https://alternativeto.net/software/the-legal-social/about/|The Legal Social": {
+      "title": "The Legal Social",
+      "link": "https://alternativeto.net/software/the-legal-social/about/",
+      "first_seen": "2026-12-18T06:26:57.980112+00:00"
+    },
+    "https://alternativeto.net/software/muvano/about/|Muvano": {
+      "title": "Muvano",
+      "link": "https://alternativeto.net/software/muvano/about/",
+      "first_seen": "2026-12-18T06:26:57.980114+00:00"
+    },
+    "https://alternativeto.net/software/blurcut-censor-and-video-editor/about/|BlurCut: Censor & Video Editor": {
+      "title": "BlurCut: Censor & Video Editor",
+      "link": "https://alternativeto.net/software/blurcut-censor-and-video-editor/about/",
+      "first_seen": "2026-12-18T06:26:57.980115+00:00"
+    },
+    "https://alternativeto.net/software/vidlr-video-downloader/about/|Vidlr: Video Downloader": {
+      "title": "Vidlr: Video Downloader",
+      "link": "https://alternativeto.net/software/vidlr-video-downloader/about/",
+      "first_seen": "2026-12-18T06:26:57.980117+00:00"
+    },
+    "https://alternativeto.net/software/media-shredder-secure-delete/about/|Media Shredder: Secure Delete": {
+      "title": "Media Shredder: Secure Delete",
+      "link": "https://alternativeto.net/software/media-shredder-secure-delete/about/",
+      "first_seen": "2026-12-18T06:26:57.980118+00:00"
+    },
+    "https://alternativeto.net/software/ballistic-calculator/about/|Ballistic Calculator": {
+      "title": "Ballistic Calculator",
+      "link": "https://alternativeto.net/software/ballistic-calculator/about/",
+      "first_seen": "2026-12-18T06:26:57.980120+00:00"
+    },
+    "https://alternativeto.net/software/optimate/about/|Optimate": {
+      "title": "Optimate",
+      "link": "https://alternativeto.net/software/optimate/about/",
+      "first_seen": "2026-12-18T06:26:57.980122+00:00"
+    },
+    "https://alternativeto.net/software/watermarkly/about/|Watermarkly": {
+      "title": "Watermarkly",
+      "link": "https://alternativeto.net/software/watermarkly/about/",
+      "first_seen": "2026-12-18T06:26:57.980124+00:00"
+    },
+    "https://alternativeto.net/software/vprava-gym-workout-tracker/about/|VPRAVA": {
+      "title": "VPRAVA",
+      "link": "https://alternativeto.net/software/vprava-gym-workout-tracker/about/",
+      "first_seen": "2026-12-18T06:26:57.980125+00:00"
+    },
+    "https://alternativeto.net/software/pdfreflow/about/|PDFreflow": {
+      "title": "PDFreflow",
+      "link": "https://alternativeto.net/software/pdfreflow/about/",
+      "first_seen": "2026-12-18T06:26:57.980127+00:00"
+    },
+    "https://alternativeto.net/software/dmoffice/about/|dmOffice": {
+      "title": "dmOffice",
+      "link": "https://alternativeto.net/software/dmoffice/about/",
+      "first_seen": "2026-12-18T06:26:57.980128+00:00"
+    },
+    "https://alternativeto.net/software/bragcrew/about/|BragCrew": {
+      "title": "BragCrew",
+      "link": "https://alternativeto.net/software/bragcrew/about/",
+      "first_seen": "2026-12-18T06:26:57.980129+00:00"
+    },
+    "https://alternativeto.net/software/holdbox/about/|Holdbox": {
+      "title": "Holdbox",
+      "link": "https://alternativeto.net/software/holdbox/about/",
+      "first_seen": "2026-12-18T06:26:57.980132+00:00"
+    },
+    "https://alternativeto.net/software/pazmix/about/|Pazmix": {
+      "title": "Pazmix",
+      "link": "https://alternativeto.net/software/pazmix/about/",
+      "first_seen": "2026-12-18T06:26:57.980134+00:00"
     }
   }
 }
