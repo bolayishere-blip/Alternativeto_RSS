@@ -453,30 +453,22 @@ def main() -> None:
         return
 
     # Check for new items since the last run
-    new_items = []
-    for item in items:
-        if item["id"] not in state["seen"]:
-            # Record first seen time
-            state["seen"][item["id"]] = {
-                "title": item["title"],
-                "link": item["link"],
-                "first_seen": datetime.now(timezone.utc).isoformat()
-            }
-            new_items.append(item)
-
-    # Prune items older than 30 days to keep file size small
-    prune_old_items(state, days=30)
-
-    # Build RSS feed with the correct publication dates and index page
-    build_rss(items, state)
-    build_index(len(new_items), len(items))
+    new_items = [item for item in items if item["id"] not in state["seen"]]
 
     # Send alerts if there are new items and it's not a cold start
+    sent_count = 0
     if new_items:
         if is_cold_start:
+            now_iso = datetime.now(timezone.utc).isoformat()
+            for item in new_items:
+                state["seen"][item["id"]] = {
+                    "title": item["title"],
+                    "link": item["link"],
+                    "first_seen": now_iso
+                }
             print("Cold start detected. Saved items to JSON without sending Telegram alerts.")
         else:
-            for item in new_items[:10]:
+            for item in new_items:
                 title = escape(item["title"])
                 desc = escape(item["desc"]) if item.get("desc") else ""
                 license_str = escape(item["license"]) if item.get("license") else ""
@@ -497,13 +489,29 @@ def main() -> None:
 
                 parts.append(link)
                 message = "\n\n".join(parts)
-                telegram_send(message)
+                try:
+                    telegram_send(message)
+                    state["seen"][item["id"]] = {
+                        "title": item["title"],
+                        "link": item["link"],
+                        "first_seen": datetime.now(timezone.utc).isoformat()
+                    }
+                    sent_count += 1
+                except Exception as e:
+                    print(f"Failed to send Telegram alert for {item['title']}: {e}")
+
+    # Prune items older than 30 days to keep file size small
+    prune_old_items(state, days=30)
+
+    # Build RSS feed with the correct publication dates and index page
+    build_rss(items, state)
+    build_index(len(new_items), len(items))
 
     # Update last_checked timestamp and save the data
     state["last_checked"] = datetime.now(timezone.utc).isoformat()
     save_data(state)
 
-    print(f"done: {len(items)} items, {len(new_items)} new")
+    print(f"done: {len(items)} items, {len(new_items)} new, {sent_count} sent")
 
 
 if __name__ == "__main__":
