@@ -1,121 +1,6 @@
 {
-  "last_checked": "2026-12-21T11:00:38.362086+00:00",
+  "last_checked": "2026-12-22T14:31:03.827938+00:00",
   "seen": {
-    "https://alternativeto.net/software/spleven/about/|Spleven": {
-      "title": "Spleven",
-      "link": "https://alternativeto.net/software/spleven/about/",
-      "first_seen": "2026-11-21T23:27:17.687740+00:00"
-    },
-    "https://alternativeto.net/software/journey-for-health/about/|Journey for Health": {
-      "title": "Journey for Health",
-      "link": "https://alternativeto.net/software/journey-for-health/about/",
-      "first_seen": "2026-11-21T23:27:17.687759+00:00"
-    },
-    "https://alternativeto.net/software/hundredfold-home/about/|Hundredfold Home": {
-      "title": "Hundredfold Home",
-      "link": "https://alternativeto.net/software/hundredfold-home/about/",
-      "first_seen": "2026-11-21T23:27:17.687762+00:00"
-    },
-    "https://alternativeto.net/software/malplus/about/|MalPlus": {
-      "title": "MalPlus",
-      "link": "https://alternativeto.net/software/malplus/about/",
-      "first_seen": "2026-11-21T23:27:17.687764+00:00"
-    },
-    "https://alternativeto.net/software/cipher/about/|Cipher": {
-      "title": "Cipher",
-      "link": "https://alternativeto.net/software/cipher/about/",
-      "first_seen": "2026-11-21T23:27:17.687766+00:00"
-    },
-    "https://alternativeto.net/software/parley-chat/about/|Parley Chat": {
-      "title": "Parley Chat",
-      "link": "https://alternativeto.net/software/parley-chat/about/",
-      "first_seen": "2026-11-21T23:27:17.687768+00:00"
-    },
-    "https://alternativeto.net/software/anything-by-callcraft-studio/about/|Anything by CallCraft Studio": {
-      "title": "Anything by CallCraft Studio",
-      "link": "https://alternativeto.net/software/anything-by-callcraft-studio/about/",
-      "first_seen": "2026-11-21T23:27:17.687772+00:00"
-    },
-    "https://alternativeto.net/software/hotarunet/about/|HotaruNet": {
-      "title": "HotaruNet",
-      "link": "https://alternativeto.net/software/hotarunet/about/",
-      "first_seen": "2026-11-21T23:27:17.687776+00:00"
-    },
-    "https://alternativeto.net/software/seira/about/|Seira": {
-      "title": "Seira",
-      "link": "https://alternativeto.net/software/seira/about/",
-      "first_seen": "2026-11-21T23:27:17.687778+00:00"
-    },
-    "https://alternativeto.net/software/cyrava/about/|CYRAVA": {
-      "title": "CYRAVA",
-      "link": "https://alternativeto.net/software/cyrava/about/",
-      "first_seen": "2026-11-21T23:27:17.687780+00:00"
-    },
-    "https://alternativeto.net/software/gamedeck/about/|GameDeck": {
-      "title": "GameDeck",
-      "link": "https://alternativeto.net/software/gamedeck/about/",
-      "first_seen": "2026-11-21T23:27:17.687781+00:00"
-    },
-    "https://alternativeto.net/software/musiclify/about/|Musiclify": {
-      "title": "Musiclify",
-      "link": "https://alternativeto.net/software/musiclify/about/",
-      "first_seen": "2026-11-21T23:27:17.687783+00:00"
-    },
-    "https://alternativeto.net/software/indar/about/|Indar": {
-      "title": "Indar",
-      "link": "https://alternativeto.net/software/indar/about/",
-      "first_seen": "2026-11-21T23:27:17.687785+00:00"
-    },
-    "https://alternativeto.net/software/baypilot/about/|BayPilot": {
-      "title": "BayPilot",
-      "link": "https://alternativeto.net/software/baypilot/about/",
-      "first_seen": "2026-11-21T23:27:17.687786+00:00"
-    },
-    "https://alternativeto.net/software/placevera/about/|placevera": {
-      "title": "placevera",
-      "link": "https://alternativeto.net/software/placevera/about/",
-      "first_seen": "2026-11-21T23:27:17.687788+00:00"
-    },
-    "https://alternativeto.net/software/tagwerk/about/|tagwerk": {
-      "title": "tagwerk",
-      "link": "https://alternativeto.net/software/tagwerk/about/",
-      "first_seen": "2026-11-21T23:27:17.687789+00:00"
-    },
-    "https://alternativeto.net/software/mistyway/about/|MistyWay": {
-      "title": "MistyWay",
-      "link": "https://alternativeto.net/software/mistyway/about/",
-      "first_seen": "2026-11-21T23:27:17.687790+00:00"
-    },
-    "https://alternativeto.net/software/wealthyogi/about/|WealthYogi": {
-      "title": "WealthYogi",
-      "link": "https://alternativeto.net/software/wealthyogi/about/",
-      "first_seen": "2026-11-21T23:27:17.687792+00:00"
-    },
-    "https://alternativeto.net/software/birdamp/about/|Birdamp": {
-      "title": "Birdamp",
-      "link": "https://alternativeto.net/software/birdamp/about/",
-      "first_seen": "2026-11-21T23:27:17.687794+00:00"
-    },
-    "https://alternativeto.net/software/back-to-black-pay-planner/about/|Back to Black: Pay Planner": {
-      "title": "Back to Black: Pay Planner",
-      "link": "https://alternativeto.net/software/back-to-black-pay-planner/about/",
-      "first_seen": "2026-11-21T23:27:17.687796+00:00"
-    },
-    "https://alternativeto.net/software/coodrop/about/|Coodrop": {
-      "title": "Coodrop",
-      "link": "https://alternativeto.net/software/coodrop/about/",
-      "first_seen": "2026-11-21T23:27:17.687797+00:00"
-    },
-    "https://alternativeto.net/software/netblade/about/|NetBlade": {
-      "title": "NetBlade",
-      "link": "https://alternativeto.net/software/netblade/about/",
-      "first_seen": "2026-11-21T23:27:17.687798+00:00"
-    },
-    "https://alternativeto.net/software/ventilate/about/|Ventilate": {
-      "title": "Ventilate",
-      "link": "https://alternativeto.net/software/ventilate/about/",
-      "first_seen": "2026-11-21T23:27:17.687800+00:00"
-    },
     "https://alternativeto.net/software/kate-music-player/about/|Kate Music Player": {
       "title": "Kate Music Player",
       "link": "https://alternativeto.net/software/kate-music-player/about/",
@@ -1855,6 +1740,106 @@
       "title": "Picacho",
       "link": "https://alternativeto.net/software/picacho/about/",
       "first_seen": "2026-12-20T17:40:11.820632+00:00"
+    },
+    "https://alternativeto.net/software/tacit-keyboard/about/|Tacit Keyboard": {
+      "title": "Tacit Keyboard",
+      "link": "https://alternativeto.net/software/tacit-keyboard/about/",
+      "first_seen": "2026-12-22T14:30:35.603000+00:00"
+    },
+    "https://alternativeto.net/software/wavvy-tv-plus/about/|Wavvy TV Plus": {
+      "title": "Wavvy TV Plus",
+      "link": "https://alternativeto.net/software/wavvy-tv-plus/about/",
+      "first_seen": "2026-12-22T14:30:37.391955+00:00"
+    },
+    "https://alternativeto.net/software/goalword/about/|Goalword": {
+      "title": "Goalword",
+      "link": "https://alternativeto.net/software/goalword/about/",
+      "first_seen": "2026-12-22T14:30:37.993074+00:00"
+    },
+    "https://alternativeto.net/software/vault-hollandia/about/|Vault Hollandia": {
+      "title": "Vault Hollandia",
+      "link": "https://alternativeto.net/software/vault-hollandia/about/",
+      "first_seen": "2026-12-22T14:30:38.602393+00:00"
+    },
+    "https://alternativeto.net/software/point-point/about/|Point + Point": {
+      "title": "Point + Point",
+      "link": "https://alternativeto.net/software/point-point/about/",
+      "first_seen": "2026-12-22T14:30:39.257157+00:00"
+    },
+    "https://alternativeto.net/software/sunomv/about/|SunoMV": {
+      "title": "SunoMV",
+      "link": "https://alternativeto.net/software/sunomv/about/",
+      "first_seen": "2026-12-22T14:30:43.249323+00:00"
+    },
+    "https://alternativeto.net/software/power-couple-shared-finances/about/|Power Couple - Shared Finances": {
+      "title": "Power Couple - Shared Finances",
+      "link": "https://alternativeto.net/software/power-couple-shared-finances/about/",
+      "first_seen": "2026-12-22T14:30:45.041901+00:00"
+    },
+    "https://alternativeto.net/software/shellssh--ssh-client-terminal-and-sftp/about/|ShellSSH": {
+      "title": "ShellSSH",
+      "link": "https://alternativeto.net/software/shellssh--ssh-client-terminal-and-sftp/about/",
+      "first_seen": "2026-12-22T14:30:45.673130+00:00"
+    },
+    "https://alternativeto.net/software/wardterm/about/|Wardterm": {
+      "title": "Wardterm",
+      "link": "https://alternativeto.net/software/wardterm/about/",
+      "first_seen": "2026-12-22T14:30:46.319773+00:00"
+    },
+    "https://alternativeto.net/software/ampchor/about/|Ampchor": {
+      "title": "Ampchor",
+      "link": "https://alternativeto.net/software/ampchor/about/",
+      "first_seen": "2026-12-22T14:30:47.204706+00:00"
+    },
+    "https://alternativeto.net/software/mxterm-pro/about/|MXterm Pro": {
+      "title": "MXterm Pro",
+      "link": "https://alternativeto.net/software/mxterm-pro/about/",
+      "first_seen": "2026-12-22T14:30:51.174189+00:00"
+    },
+    "https://alternativeto.net/software/coucou/about/|Coucou": {
+      "title": "Coucou",
+      "link": "https://alternativeto.net/software/coucou/about/",
+      "first_seen": "2026-12-22T14:30:51.979438+00:00"
+    },
+    "https://alternativeto.net/software/floatdeck/about/|FloatDeck": {
+      "title": "FloatDeck",
+      "link": "https://alternativeto.net/software/floatdeck/about/",
+      "first_seen": "2026-12-22T14:30:52.770449+00:00"
+    },
+    "https://alternativeto.net/software/neruppu/about/|Neruppu": {
+      "title": "Neruppu",
+      "link": "https://alternativeto.net/software/neruppu/about/",
+      "first_seen": "2026-12-22T14:30:53.581010+00:00"
+    },
+    "https://alternativeto.net/software/homedroid/about/|Homedroid": {
+      "title": "Homedroid",
+      "link": "https://alternativeto.net/software/homedroid/about/",
+      "first_seen": "2026-12-22T14:30:54.226477+00:00"
+    },
+    "https://alternativeto.net/software/freedive-1/about/|Freedive": {
+      "title": "Freedive",
+      "link": "https://alternativeto.net/software/freedive-1/about/",
+      "first_seen": "2026-12-22T14:30:58.175385+00:00"
+    },
+    "https://alternativeto.net/software/kunvia/about/|Kunvia": {
+      "title": "Kunvia",
+      "link": "https://alternativeto.net/software/kunvia/about/",
+      "first_seen": "2026-12-22T14:30:58.790005+00:00"
+    },
+    "https://alternativeto.net/software/calendar0/about/|calendar0": {
+      "title": "calendar0",
+      "link": "https://alternativeto.net/software/calendar0/about/",
+      "first_seen": "2026-12-22T14:30:59.591420+00:00"
+    },
+    "https://alternativeto.net/software/uooda/about/|Uooda": {
+      "title": "Uooda",
+      "link": "https://alternativeto.net/software/uooda/about/",
+      "first_seen": "2026-12-22T14:31:00.279151+00:00"
+    },
+    "https://alternativeto.net/software/average-gains-workout-tracker/about/|Average Gains": {
+      "title": "Average Gains",
+      "link": "https://alternativeto.net/software/average-gains-workout-tracker/about/",
+      "first_seen": "2026-12-22T14:31:01.098735+00:00"
     }
   }
 }
