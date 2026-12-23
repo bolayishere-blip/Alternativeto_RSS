@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-22T20:46:35.306134+00:00",
+  "last_checked": "2026-12-23T01:13:29.808720+00:00",
   "seen": {
     "https://alternativeto.net/software/kate-music-player/about/|Kate Music Player": {
       "title": "Kate Music Player",
@@ -1940,6 +1940,31 @@
       "title": "Sarilo",
       "link": "https://alternativeto.net/software/sarilo/about/",
       "first_seen": "2026-12-22T20:46:31.847127+00:00"
+    },
+    "https://alternativeto.net/software/mimfold/about/|Mimfold": {
+      "title": "Mimfold",
+      "link": "https://alternativeto.net/software/mimfold/about/",
+      "first_seen": "2026-12-23T01:13:24.170750+00:00"
+    },
+    "https://alternativeto.net/software/sunride/about/|sunride": {
+      "title": "sunride",
+      "link": "https://alternativeto.net/software/sunride/about/",
+      "first_seen": "2026-12-23T01:13:24.761208+00:00"
+    },
+    "https://alternativeto.net/software/wedra/about/|Wedra": {
+      "title": "Wedra",
+      "link": "https://alternativeto.net/software/wedra/about/",
+      "first_seen": "2026-12-23T01:13:25.272707+00:00"
+    },
+    "https://alternativeto.net/software/leagueorbit-pool/about/|LeagueOrbit Pool": {
+      "title": "LeagueOrbit Pool",
+      "link": "https://alternativeto.net/software/leagueorbit-pool/about/",
+      "first_seen": "2026-12-23T01:13:25.950790+00:00"
+    },
+    "https://alternativeto.net/software/cueverse/about/|CueVerse": {
+      "title": "CueVerse",
+      "link": "https://alternativeto.net/software/cueverse/about/",
+      "first_seen": "2026-12-23T01:13:29.807670+00:00"
     }
   }
 }
