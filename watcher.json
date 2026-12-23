@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-23T01:13:29.808720+00:00",
+  "last_checked": "2026-12-23T07:45:08.422777+00:00",
   "seen": {
     "https://alternativeto.net/software/kate-music-player/about/|Kate Music Player": {
       "title": "Kate Music Player",
@@ -1965,6 +1965,11 @@
       "title": "CueVerse",
       "link": "https://alternativeto.net/software/cueverse/about/",
       "first_seen": "2026-12-23T01:13:29.807670+00:00"
+    },
+    "https://alternativeto.net/software/memeblasts/about/|MemeBlasts": {
+      "title": "MemeBlasts",
+      "link": "https://alternativeto.net/software/memeblasts/about/",
+      "first_seen": "2026-12-23T07:45:08.421542+00:00"
     }
   }
 }
