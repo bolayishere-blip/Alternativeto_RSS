@@ -7,7 +7,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urljoin
 
-from curl_cffi import requests
+from curl_cffi import CurlMime, requests
 from dotenv import load_dotenv
 from feedgen.feed import FeedGenerator
 from selectolax.lexbor import LexborHTMLParser
@@ -406,6 +406,106 @@ def build_index(new_count: int, total_count: int) -> None:
     INDEX_PATH.write_text(html, encoding="utf-8")
 
 
+def extract_og_image(html: str, page_url: str) -> str:
+    parser = LexborHTMLParser(html)
+    selectors = (
+        'meta[property="og:image"]',
+        'meta[property="og:image:secure_url"]',
+        'meta[name="og:image"]',
+        'meta[name="twitter:image"]',
+        'meta[property="twitter:image"]',
+        'meta[name="twitter:image:src"]',
+    )
+    for sel in selectors:
+        node = parser.css_first(sel)
+        if not node:
+            continue
+        content = (node.attributes.get("content") or "").strip()
+        if content and not content.startswith("data:"):
+            return urljoin(page_url, content)
+    return ""
+
+
+def fetch_preview_image_url(page_url: str) -> str:
+    try:
+        html = fetch_html(page_url)
+        return extract_og_image(html, page_url)
+    except Exception as e:
+        print(f"Failed to fetch preview image for {page_url}: {e}")
+        return ""
+
+
+def download_image_bytes(image_url: str) -> tuple[bytes | None, str, str]:
+    max_bytes = 10 * 1024 * 1024  # Telegram sendPhoto limit
+    for profile in ("chrome", "firefox"):
+        try:
+            session = requests.Session()
+            resp = session.get(image_url, impersonate=profile, timeout=30)
+            if resp.status_code != 200 or not resp.content:
+                print(f"Image download ({profile}) returned status {resp.status_code}")
+                continue
+            if len(resp.content) > max_bytes:
+                print(f"Image exceeds 10 MB Telegram limit ({len(resp.content)} bytes)")
+                return None, "", ""
+            raw_ct = (resp.headers.get("content-type") or "").split(";", 1)[0].strip().lower()
+            if not raw_ct.startswith("image/"):
+                raw_ct = "image/jpeg"
+            ext_map = {
+                "image/png": ".png",
+                "image/webp": ".webp",
+                "image/jpeg": ".jpg",
+                "image/jpg": ".jpg",
+            }
+            ext = ext_map.get(raw_ct, ".jpg")
+            return resp.content, raw_ct, f"preview{ext}"
+        except Exception as e:
+            print(f"Image download ({profile}) failed: {e}")
+    return None, "", ""
+
+
+def telegram_send_photo(photo_url: str, caption: str) -> None:
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+        return
+
+    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendPhoto"
+    session = requests.Session()
+
+    # 1. Try letting Telegram fetch the image URL directly
+    payload = {
+        "chat_id": TELEGRAM_CHAT_ID,
+        "photo": photo_url,
+        "caption": caption,
+        "parse_mode": "HTML",
+    }
+    resp = session.post(url, json=payload, timeout=30)
+    if resp.status_code == 200:
+        return
+    print(f"sendPhoto by URL returned {resp.status_code}: {resp.text}")
+
+    # 2. Fallback: download via curl_cffi and upload using CurlMime
+    img_bytes, content_type, filename = download_image_bytes(photo_url)
+    if not img_bytes:
+        raise RuntimeError(f"Could not send photo by URL ({resp.status_code}) or download image bytes")
+
+    mp = CurlMime()
+    try:
+        mp.addpart(
+            name="photo",
+            content_type=content_type,
+            filename=filename,
+            data=img_bytes,
+        )
+        form_data = {
+            "chat_id": str(TELEGRAM_CHAT_ID),
+            "caption": caption,
+            "parse_mode": "HTML",
+        }
+        upload_resp = session.post(url, data=form_data, multipart=mp, timeout=30)
+        upload_resp.raise_for_status()
+    finally:
+        mp.close()
+
+
 def telegram_send(text: str) -> None:
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         return
@@ -470,27 +570,18 @@ def main() -> None:
         else:
             for item in new_items:
                 title = escape(item["title"])
-                desc = escape(item["desc"]) if item.get("desc") else ""
-                license_str = escape(item["license"]) if item.get("license") else ""
-                country_str = escape(item["country"]) if item.get("country") else ""
                 link = item["link"]
-
-                parts = [f"<b>{title}</b>"]
-                if desc:
-                    parts.append(desc)
-
-                meta = []
-                if license_str:
-                    meta.append(f"💰 {license_str}")
-                if country_str:
-                    meta.append(f"🌍 {country_str}")
-                if meta:
-                    parts.append(" | ".join(meta))
-
-                parts.append(link)
-                message = "\n\n".join(parts)
+                message = f"<b>{title}</b>\n\n{link}"
+                photo_url = fetch_preview_image_url(link)
                 try:
-                    telegram_send(message)
+                    if photo_url:
+                        try:
+                            telegram_send_photo(photo_url, message)
+                        except Exception as e:
+                            print(f"sendPhoto failed for {item['title']} ({e}), falling back to sendMessage")
+                            telegram_send(message)
+                    else:
+                        telegram_send(message)
                     state["seen"][item["id"]] = {
                         "title": item["title"],
                         "link": item["link"],
