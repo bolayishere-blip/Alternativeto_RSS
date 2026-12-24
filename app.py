@@ -507,7 +507,15 @@ def download_image_bytes(image_url: str) -> tuple[bytes | None, str, str]:
     return None, "", ""
 
 
-def telegram_send_photo(photo_url: str, caption: str) -> None:
+def build_direct_link_markup(link: str) -> dict:
+    return {
+        "inline_keyboard": [
+            [{"text": "Direct Link", "url": link}]
+        ]
+    }
+
+
+def telegram_send_photo(photo_url: str, caption: str, reply_markup: dict | None = None) -> None:
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         return
 
@@ -521,6 +529,8 @@ def telegram_send_photo(photo_url: str, caption: str) -> None:
         "caption": caption,
         "parse_mode": "HTML",
     }
+    if reply_markup:
+        payload["reply_markup"] = reply_markup
     resp = session.post(url, json=payload, timeout=30)
     if resp.status_code == 200:
         return
@@ -544,13 +554,15 @@ def telegram_send_photo(photo_url: str, caption: str) -> None:
             "caption": caption,
             "parse_mode": "HTML",
         }
+        if reply_markup:
+            form_data["reply_markup"] = json.dumps(reply_markup)
         upload_resp = session.post(url, data=form_data, multipart=mp, timeout=30)
         upload_resp.raise_for_status()
     finally:
         mp.close()
 
 
-def telegram_send(text: str) -> None:
+def telegram_send(text: str, reply_markup: dict | None = None) -> None:
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         return
 
@@ -561,6 +573,8 @@ def telegram_send(text: str) -> None:
         "parse_mode": "HTML",
         "disable_web_page_preview": False,
     }
+    if reply_markup:
+        payload["reply_markup"] = reply_markup
     session = requests.Session()
     resp = session.post(url, json=payload, timeout=30)
     resp.raise_for_status()
@@ -586,14 +600,15 @@ def send_test_alert() -> None:
     print(f"Photo URL: {photo_url or 'none'}")
     print(f"Message:\n{message}")
 
+    reply_markup = build_direct_link_markup(link)
     if photo_url:
         try:
-            telegram_send_photo(photo_url, message)
+            telegram_send_photo(photo_url, message, reply_markup=reply_markup)
         except Exception as e:
             print(f"Test sendPhoto failed ({e}), falling back to sendMessage")
-            telegram_send(message)
+            telegram_send(message, reply_markup=reply_markup)
     else:
-        telegram_send(message)
+        telegram_send(message, reply_markup=reply_markup)
     print("Test alert sent successfully.")
 
 
@@ -661,14 +676,15 @@ def main() -> None:
                     desc = card_desc
                 message = format_telegram_message(item["title"], link, desc)
                 try:
+                    reply_markup = build_direct_link_markup(link)
                     if photo_url:
                         try:
-                            telegram_send_photo(photo_url, message)
+                            telegram_send_photo(photo_url, message, reply_markup=reply_markup)
                         except Exception as e:
                             print(f"sendPhoto failed for {item['title']} ({e}), falling back to sendMessage")
-                            telegram_send(message)
+                            telegram_send(message, reply_markup=reply_markup)
                     else:
-                        telegram_send(message)
+                        telegram_send(message, reply_markup=reply_markup)
                     state["seen"][item["id"]] = {
                         "title": item["title"],
                         "link": item["link"],
