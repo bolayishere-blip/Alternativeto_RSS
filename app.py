@@ -725,7 +725,7 @@ def process_fdroid_repo(repo_cfg: dict, state: dict, posted_set: set[str]) -> tu
         desc = re.sub(r"\s+", " ", desc).strip()
         link = repo_cfg["page_url_template"].format(pkg=pkg)
 
-        message = format_telegram_message(title, link, desc)
+        message = f"{format_telegram_message(title, link, desc)}\n\n<i>{escape(label)}</i>"
         reply_markup = build_direct_link_markup(link)
         try:
             # Clean and minimal for F-Droid / IzzyOnDroid (no zoomed square icons)
