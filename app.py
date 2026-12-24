@@ -43,7 +43,9 @@ def load_data() -> dict:
     """Loads state from JSON, migrating from SQLite if JSON doesn't exist but SQLite does."""
     state = {
         "last_checked": None,
-        "seen": {}
+        "seen": {},
+        "posted_ids": [],
+        "fdroid_state": {},
     }
 
     # 1. If JSON already exists, load from it
@@ -53,6 +55,8 @@ def load_data() -> dict:
                 loaded = json.load(f)
                 state["last_checked"] = loaded.get("last_checked")
                 state["seen"] = loaded.get("seen", {})
+                state["posted_ids"] = loaded.get("posted_ids", [])
+                state["fdroid_state"] = loaded.get("fdroid_state", {})
                 return state
         except Exception as e:
             print(f"Error loading JSON, falling back: {e}")
@@ -572,7 +576,11 @@ def telegram_send_photo(photo_url: str, caption: str, reply_markup: dict | None 
         mp.close()
 
 
-def telegram_send(text: str, reply_markup: dict | None = None) -> None:
+def telegram_send(
+    text: str,
+    reply_markup: dict | None = None,
+    disable_web_page_preview: bool = False,
+) -> None:
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         return
 
@@ -581,13 +589,157 @@ def telegram_send(text: str, reply_markup: dict | None = None) -> None:
         "chat_id": TELEGRAM_CHAT_ID,
         "text": text,
         "parse_mode": "HTML",
-        "disable_web_page_preview": False,
+        "disable_web_page_preview": disable_web_page_preview,
     }
     if reply_markup:
         payload["reply_markup"] = reply_markup
     session = requests.Session()
     resp = session.post(url, json=payload, timeout=30)
     resp.raise_for_status()
+
+
+
+FDROID_REPOS = [
+    {
+        "key": "fdroid",
+        "label": "F-Droid",
+        "entry_url": "https://f-droid.org/repo/entry.json",
+        "repo_base": "https://f-droid.org/repo",
+        "page_url_template": "https://f-droid.org/en/packages/{pkg}/",
+    },
+    {
+        "key": "izzyondroid",
+        "label": "IzzyOnDroid",
+        "entry_url": "https://apt.izzysoft.de/fdroid/repo/entry.json",
+        "repo_base": "https://apt.izzysoft.de/fdroid/repo",
+        "page_url_template": "https://apt.izzysoft.de/fdroid/index/apk/{pkg}",
+    },
+]
+
+
+def _pick_localized(val) -> str:
+    if isinstance(val, dict):
+        if isinstance(val.get("en-US"), str) and val.get("en-US").strip():
+            return val["en-US"].strip()
+        for k, v in val.items():
+            if k.startswith("en") and isinstance(v, str) and v.strip():
+                return v.strip()
+        for v in val.values():
+            if isinstance(v, str) and v.strip():
+                return v.strip()
+        return ""
+    return val.strip() if isinstance(val, str) else ""
+
+
+def _fetch_json(url: str, timeout: int = 25) -> dict:
+    session = requests.Session()
+    resp = session.get(url, timeout=timeout)
+    resp.raise_for_status()
+    return resp.json()
+
+
+def process_fdroid_repo(repo_cfg: dict, state: dict, posted_set: set[str]) -> tuple[int, int]:
+    """Fetches strictly newly added Android free apps from an F-Droid v2 repo via incremental diff JSON.
+    Returns (new_count, sent_count). Never re-sends already-posted apps.
+    """
+    key = repo_cfg["key"]
+    label = repo_cfg["label"]
+    fd_state = state.setdefault("fdroid_state", {})
+    repo_state = fd_state.setdefault(key, {"last_added_ms": None, "seen_pkgs": []})
+    last_added_ms = repo_state.get("last_added_ms")
+    seen_pkgs = set(repo_state.get("seen_pkgs", []))
+
+    try:
+        entry = _fetch_json(repo_cfg["entry_url"], timeout=20)
+    except Exception as e:
+        print(f"[{label}] Failed to fetch entry.json: {e}")
+        return 0, 0
+
+    diffs = entry.get("diffs") or {}
+    if not diffs:
+        print(f"[{label}] No incremental diffs available in entry.json.")
+        return 0, 0
+
+    # Pick the newest (smallest) diff file relative to current index timestamp
+    diff_items = sorted(diffs.items(), key=lambda kv: int(kv[0]))
+    base_ts_str, diff_info = diff_items[-1]
+    base_ts = int(base_ts_str)
+    diff_name = diff_info.get("name", "")
+    diff_size = int(diff_info.get("size") or 0)
+    if not diff_name or diff_size > 15_000_000:
+        print(f"[{label}] Skipping diff {diff_name} (size={diff_size}).")
+        return 0, 0
+
+    diff_url = f"{repo_cfg['repo_base'].rstrip('/')}/{diff_name.lstrip('/')}"
+    try:
+        diff = _fetch_json(diff_url, timeout=30)
+    except Exception as e:
+        print(f"[{label}] Failed to fetch diff {diff_url}: {e}")
+        return 0, 0
+
+    packages = diff.get("packages") or {}
+    candidates = []
+    max_added_seen = last_added_ms or 0
+
+    for pkg, pdata in packages.items():
+        if not isinstance(pdata, dict):
+            continue
+        meta = pdata.get("metadata") or {}
+        if not isinstance(meta, dict):
+            continue
+        added = meta.get("added")
+        if not isinstance(added, (int, float)):
+            continue
+        added_ms = int(added)
+        if added_ms > max_added_seen:
+            max_added_seen = added_ms
+        # Only truly newly added apps (not updates to older apps)
+        if added_ms < base_ts:
+            continue
+        candidates.append((added_ms, pkg, meta))
+
+    candidates.sort(key=lambda x: x[0])
+
+    # Cold start: record watermark and mark existing recent apps seen without spamming Telegram
+    if last_added_ms is None:
+        for _, pkg, _ in candidates:
+            seen_pkgs.add(pkg)
+            posted_set.add(f"{key}:{pkg}")
+        repo_state["last_added_ms"] = max_added_seen if max_added_seen > 0 else base_ts
+        repo_state["seen_pkgs"] = sorted(seen_pkgs)[-5000:]
+        print(f"[{label}] Cold start: initialized watermark at {repo_state['last_added_ms']} ({len(candidates)} baseline apps skipped).")
+        return 0, 0
+
+    new_apps = [
+        (added_ms, pkg, meta)
+        for added_ms, pkg, meta in candidates
+        if added_ms > last_added_ms and pkg not in seen_pkgs and f"{key}:{pkg}" not in posted_set
+    ]
+
+    sent_count = 0
+    for added_ms, pkg, meta in new_apps:
+        title = _pick_localized(meta.get("name")) or pkg
+        summary = _pick_localized(meta.get("summary"))
+        description = _pick_localized(meta.get("description"))
+        desc = summary or re.sub(r"<[^>]+>", " ", description)
+        desc = re.sub(r"\s+", " ", desc).strip()
+        link = repo_cfg["page_url_template"].format(pkg=pkg)
+
+        message = format_telegram_message(title, link, desc)
+        reply_markup = build_direct_link_markup(link)
+        try:
+            # Clean and minimal for F-Droid / IzzyOnDroid (no zoomed square icons)
+            telegram_send(message, reply_markup=reply_markup, disable_web_page_preview=True)
+            seen_pkgs.add(pkg)
+            posted_set.add(f"{key}:{pkg}")
+            sent_count += 1
+        except Exception as e:
+            print(f"[{label}] Failed to send Telegram alert for {title} ({pkg}): {e}")
+
+    repo_state["last_added_ms"] = max(last_added_ms, max_added_seen)
+    repo_state["seen_pkgs"] = sorted(seen_pkgs)[-5000:]
+    print(f"[{label}] checked {len(candidates)} recent adds, {len(new_apps)} new, {sent_count} sent.")
+    return len(new_apps), sent_count
 
 
 def send_test_alert() -> None:
@@ -667,8 +819,16 @@ def main() -> None:
         ][:10]
         print(f"Filtered out {filtered_out} non-Free items (kept {len(items)} Free items): {excluded_sample}")
 
+    # Build permanent dedup set so already-posted items are never re-sent (even after 30-day pruning)
+    posted_set = set(state.get("posted_ids", []))
+    for existing_id in state["seen"].keys():
+        posted_set.add(existing_id)
+
     # Check for new items since the last run
-    new_items = [item for item in items if item["id"] not in state["seen"]]
+    new_items = [
+        item for item in items
+        if item["id"] not in state["seen"] and item["id"] not in posted_set
+    ]
 
     # Send alerts if there are new items and it's not a cold start
     sent_count = 0
@@ -681,6 +841,7 @@ def main() -> None:
                     "link": item["link"],
                     "first_seen": now_iso
                 }
+                posted_set.add(item["id"])
             print("Cold start detected. Saved items to JSON without sending Telegram alerts.")
         else:
             for item in new_items:
@@ -711,9 +872,24 @@ def main() -> None:
                         "link": item["link"],
                         "first_seen": datetime.now(timezone.utc).isoformat()
                     }
+                    posted_set.add(item["id"])
                     sent_count += 1
                 except Exception as e:
                     print(f"Failed to send Telegram alert for {item['title']}: {e}")
+
+    # Also check F-Droid & IzzyOnDroid for newly added free Android apps
+    extra_new = 0
+    extra_sent = 0
+    for repo_cfg in FDROID_REPOS:
+        try:
+            n_new, n_sent = process_fdroid_repo(repo_cfg, state, posted_set)
+            extra_new += n_new
+            extra_sent += n_sent
+        except Exception as e:
+            print(f"[{repo_cfg['label']}] Unexpected error: {e}")
+
+    # Persist permanent dedup IDs (cap at last 10,000 entries to keep JSON compact)
+    state["posted_ids"] = sorted(posted_set)[-10000:]
 
     # Prune items older than 30 days to keep file size small
     prune_old_items(state, days=30)
@@ -726,7 +902,7 @@ def main() -> None:
     state["last_checked"] = datetime.now(timezone.utc).isoformat()
     save_data(state)
 
-    print(f"done: {len(items)} items, {len(new_items)} new, {sent_count} sent")
+    print(f"done: AlternativeTo={len(items)} free ({len(new_items)} new, {sent_count} sent) | F-Droid/IzzyOnDroid=({extra_new} new, {extra_sent} sent)")
 
 
 if __name__ == "__main__":
