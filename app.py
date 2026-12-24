@@ -426,13 +426,57 @@ def extract_og_image(html: str, page_url: str) -> str:
     return ""
 
 
-def fetch_preview_image_url(page_url: str) -> str:
+def extract_meta_description(html: str) -> str:
+    parser = LexborHTMLParser(html)
+    selectors = (
+        'meta[property="og:description"]',
+        'meta[name="description"]',
+        'meta[name="twitter:description"]',
+        'meta[property="twitter:description"]',
+    )
+    for sel in selectors:
+        node = parser.css_first(sel)
+        if not node:
+            continue
+        content = re.sub(r"\s+", " ", (node.attributes.get("content") or "")).strip()
+        if content:
+            return content
+    return ""
+
+
+def fetch_page_preview_and_description(page_url: str) -> tuple[str, str]:
     try:
         html = fetch_html(page_url)
-        return extract_og_image(html, page_url)
+        return extract_og_image(html, page_url), extract_meta_description(html)
     except Exception as e:
-        print(f"Failed to fetch preview image for {page_url}: {e}")
-        return ""
+        print(f"Failed to fetch preview details for {page_url}: {e}")
+        return "", ""
+
+
+def fetch_preview_image_url(page_url: str) -> str:
+    photo_url, _ = fetch_page_preview_and_description(page_url)
+    return photo_url
+
+
+def format_telegram_message(title: str, link: str, desc: str = "", max_len: int = 1000) -> str:
+    clean_title = re.sub(r"\s+", " ", (title or "")).strip()
+    clean_desc = re.sub(r"\s+", " ", (desc or "")).strip()
+    header = f'<b><a href="{escape(link, quote=True)}">{escape(clean_title)}</a></b>'
+
+    if not clean_desc:
+        return header
+
+    available = max_len - len(clean_title) - 2
+    if available <= 1:
+        return header
+
+    if len(clean_desc) > available:
+        trimmed = clean_desc[: available - 1].rstrip()
+        if " " in trimmed:
+            trimmed = trimmed.rsplit(" ", 1)[0].rstrip(" ,.;:-")
+        clean_desc = f"{trimmed}…"
+
+    return f"{header}\n\n<blockquote expandable>{escape(clean_desc, quote=False)}</blockquote>"
 
 
 def download_image_bytes(image_url: str) -> tuple[bytes | None, str, str]:
@@ -569,10 +613,18 @@ def main() -> None:
             print("Cold start detected. Saved items to JSON without sending Telegram alerts.")
         else:
             for item in new_items:
-                title = escape(item["title"])
                 link = item["link"]
-                message = f"<b>{title}</b>\n\n{link}"
-                photo_url = fetch_preview_image_url(link)
+                photo_url, page_desc = fetch_page_preview_and_description(link)
+                card_desc = (item.get("desc") or "").strip()
+                if page_desc and (
+                    not card_desc
+                    or card_desc.endswith(("...", "…"))
+                    or len(page_desc) > len(card_desc)
+                ):
+                    desc = page_desc
+                else:
+                    desc = card_desc
+                message = format_telegram_message(item["title"], link, desc)
                 try:
                     if photo_url:
                         try:
