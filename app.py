@@ -566,7 +566,42 @@ def telegram_send(text: str) -> None:
     resp.raise_for_status()
 
 
+def send_test_alert() -> None:
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+        raise RuntimeError("TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is missing")
+
+    state = load_data()
+    seen_items = list(state.get("seen", {}).values())
+    if not seen_items:
+        raise RuntimeError("No items found in watcher.json to send a test alert")
+
+    # Pick the most recently seen item
+    latest = max(seen_items, key=lambda x: x.get("first_seen", ""))
+    title = latest.get("title", "AlternativeTo App")
+    link = latest.get("link", BASE_URL)
+    photo_url, page_desc = fetch_page_preview_and_description(link)
+    message = format_telegram_message(title, link, page_desc)
+
+    print(f"Sending test alert for: {title} ({link})")
+    print(f"Photo URL: {photo_url or 'none'}")
+    print(f"Message:\n{message}")
+
+    if photo_url:
+        try:
+            telegram_send_photo(photo_url, message)
+        except Exception as e:
+            print(f"Test sendPhoto failed ({e}), falling back to sendMessage")
+            telegram_send(message)
+    else:
+        telegram_send(message)
+    print("Test alert sent successfully.")
+
+
 def main() -> None:
+    if os.getenv("TEST_SEND") == "1":
+        send_test_alert()
+        return
+
     if not TARGET_URL:
         raise RuntimeError("TARGET_URL is missing")
 
