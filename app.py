@@ -291,6 +291,15 @@ def _extract_country_from_card(card) -> str:
     return ""
 
 
+def is_free_license(license_val: str) -> bool:
+    text = re.sub(r"\s+", " ", (license_val or "")).strip().lower()
+    if not text:
+        return False
+    if re.search(r"\b(freemium|paid|commercial|trial|subscription|pay\s*once)\b", text):
+        return False
+    return bool(re.search(r"\bfree\b", text))
+
+
 def parse_items(html: str):
     parser = LexborHTMLParser(html)
     next_by_url, next_by_name = _extract_next_data_meta(parser)
@@ -634,10 +643,10 @@ def main() -> None:
         # telegram_send(error_msg)
         return
 
-    items = parse_items(html)
+    all_items = parse_items(html)
 
     # ⚠️ CSS Selector/Parsing Flaw Detection
-    if len(items) == 0:
+    if len(all_items) == 0:
         warning_msg = (
             "⚠️ <b>AlternativeTo RSS Warning</b>: No items were parsed from AlternativeTo page!\n"
             "CSS selectors might have changed, or access is blocked."
@@ -645,6 +654,17 @@ def main() -> None:
         print(warning_msg)
         # telegram_send(warning_msg)
         return
+
+    # Keep only items explicitly tagged Free (exclude Freemium, Paid, Commercial, Trial, etc.)
+    items = [item for item in all_items if is_free_license(item.get("license", ""))]
+    filtered_out = len(all_items) - len(items)
+    if filtered_out > 0:
+        excluded_sample = [
+            f"{it['title']} ({it.get('license') or 'unknown'})"
+            for it in all_items
+            if not is_free_license(it.get("license", ""))
+        ][:10]
+        print(f"Filtered out {filtered_out} non-Free items (kept {len(items)} Free items): {excluded_sample}")
 
     # Check for new items since the last run
     new_items = [item for item in items if item["id"] not in state["seen"]]
