@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-24T01:45:32.931524+00:00",
+  "last_checked": "2026-12-24T08:38:57.420793+00:00",
   "seen": {
     "https://alternativeto.net/software/kate-music-player/about/|Kate Music Player": {
       "title": "Kate Music Player",
@@ -1970,6 +1970,76 @@
       "title": "MemeBlasts",
       "link": "https://alternativeto.net/software/memeblasts/about/",
       "first_seen": "2026-12-23T07:45:08.421542+00:00"
+    },
+    "https://alternativeto.net/software/dynageocoder/about/|DynaGeocoder": {
+      "title": "DynaGeocoder",
+      "link": "https://alternativeto.net/software/dynageocoder/about/",
+      "first_seen": "2026-12-24T08:38:10.097381+00:00"
+    },
+    "https://alternativeto.net/software/exxpanse-player/about/|exXpanse Player": {
+      "title": "exXpanse Player",
+      "link": "https://alternativeto.net/software/exxpanse-player/about/",
+      "first_seen": "2026-12-24T08:38:13.890998+00:00"
+    },
+    "https://alternativeto.net/software/wabi/about/|Wabi": {
+      "title": "Wabi",
+      "link": "https://alternativeto.net/software/wabi/about/",
+      "first_seen": "2026-12-24T08:38:15.682793+00:00"
+    },
+    "https://alternativeto.net/software/hark-pro/about/|Hark Pro": {
+      "title": "Hark Pro",
+      "link": "https://alternativeto.net/software/hark-pro/about/",
+      "first_seen": "2026-12-24T08:38:17.270183+00:00"
+    },
+    "https://alternativeto.net/software/k8shealth/about/|k8shealth": {
+      "title": "k8shealth",
+      "link": "https://alternativeto.net/software/k8shealth/about/",
+      "first_seen": "2026-12-24T08:38:20.955826+00:00"
+    },
+    "https://alternativeto.net/software/chuanmao-vpn/about/|Chuanmao VPN": {
+      "title": "Chuanmao VPN",
+      "link": "https://alternativeto.net/software/chuanmao-vpn/about/",
+      "first_seen": "2026-12-24T08:38:22.424792+00:00"
+    },
+    "https://alternativeto.net/software/gangster-bay/about/|Gangster Bay": {
+      "title": "Gangster Bay",
+      "link": "https://alternativeto.net/software/gangster-bay/about/",
+      "first_seen": "2026-12-24T08:38:39.785264+00:00"
+    },
+    "https://alternativeto.net/software/chess-master-play-and-learn/about/|Chess Master": {
+      "title": "Chess Master",
+      "link": "https://alternativeto.net/software/chess-master-play-and-learn/about/",
+      "first_seen": "2026-12-24T08:38:40.885684+00:00"
+    },
+    "https://alternativeto.net/software/intimate-sync/about/|Intimate Sync": {
+      "title": "Intimate Sync",
+      "link": "https://alternativeto.net/software/intimate-sync/about/",
+      "first_seen": "2026-12-24T08:38:42.859961+00:00"
+    },
+    "https://alternativeto.net/software/silonotes/about/|SILONotes": {
+      "title": "SILONotes",
+      "link": "https://alternativeto.net/software/silonotes/about/",
+      "first_seen": "2026-12-24T08:38:46.657101+00:00"
+    },
+    "https://alternativeto.net/software/staffrunner/about/|StaffRunner": {
+      "title": "StaffRunner",
+      "link": "https://alternativeto.net/software/staffrunner/about/",
+      "first_seen": "2026-12-24T08:38:48.187825+00:00"
+    },
+    "https://alternativeto.net/software/pdf-anything/about/|PDF Anything": {
+      "title": "PDF Anything",
+      "link": "https://alternativeto.net/software/pdf-anything/about/",
+      "first_seen": "2026-12-24T08:38:51.843739+00:00"
+    },
+    "https://alternativeto.net/software/xpdf-sign-convert-ocr-fax/about/|xPDF: Sign, Convert, OCR, Fax": {
+      "title": "xPDF: Sign, Convert, OCR, Fax",
+      "link": "https://alternativeto.net/software/xpdf-sign-convert-ocr-fax/about/",
+      "first_seen": "2026-12-24T08:38:55.847555+00:00"
+    },
+    "https://alternativeto.net/software/zenvy/about/|Zenvy": {
+      "title": "Zenvy",
+      "link": "https://alternativeto.net/software/zenvy/about/",
+      "first_seen": "2026-12-24T08:38:57.419878+00:00"
     }
   }
 }
