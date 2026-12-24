@@ -295,9 +295,10 @@ def is_free_license(license_val: str) -> bool:
     text = re.sub(r"\s+", " ", (license_val or "")).strip().lower()
     if not text:
         return False
-    if re.search(r"\b(freemium|paid|commercial|trial|subscription|pay\s*once)\b", text):
+    # Handle concatenated AlternativeTo card text like "FreeProprietaryOrigin..."
+    if re.search(r"(freemium|paid|commercial|trial|subscription|pay\s*once|usage-based)", text):
         return False
-    return bool(re.search(r"\bfree\b", text))
+    return text.startswith("free")
 
 
 def parse_items(html: str):
