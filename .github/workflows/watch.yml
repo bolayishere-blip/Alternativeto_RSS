@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: '*/30 * * * *'
   workflow_dispatch:
+    inputs:
+      test_send:
+        description: 'Send a single test Telegram alert using the latest seen item'
+        required: false
+        default: false
+        type: boolean
   push:
     branches:
       - main
@@ -37,6 +43,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TEST_SEND: ${{ inputs.test_send == true && '1' || '0' }}
 
       - name: Commit and Push Database changes
         run: |
