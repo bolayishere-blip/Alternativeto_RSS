@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-25T08:51:38.215783+00:00",
+  "last_checked": "2026-12-25T21:30:39.588662+00:00",
   "seen": {
     "https://alternativeto.net/software/sun/about/|SUN": {
       "title": "SUN",
@@ -1915,6 +1915,51 @@
       "title": "Zenvy",
       "link": "https://alternativeto.net/software/zenvy/about/",
       "first_seen": "2026-12-24T08:38:57.419878+00:00"
+    },
+    "https://alternativeto.net/software/ombrine/about/|Ombrine": {
+      "title": "Ombrine",
+      "link": "https://alternativeto.net/software/ombrine/about/",
+      "first_seen": "2026-12-25T21:30:03.043042+00:00"
+    },
+    "https://alternativeto.net/software/umtuba/about/|UMTUBA": {
+      "title": "UMTUBA",
+      "link": "https://alternativeto.net/software/umtuba/about/",
+      "first_seen": "2026-12-25T21:30:07.880849+00:00"
+    },
+    "https://alternativeto.net/software/earnfm/about/|EarnFM": {
+      "title": "EarnFM",
+      "link": "https://alternativeto.net/software/earnfm/about/",
+      "first_seen": "2026-12-25T21:30:12.110387+00:00"
+    },
+    "https://alternativeto.net/software/vedalia/about/|Vedalia": {
+      "title": "Vedalia",
+      "link": "https://alternativeto.net/software/vedalia/about/",
+      "first_seen": "2026-12-25T21:30:14.397244+00:00"
+    },
+    "https://alternativeto.net/software/vetro-media-library/about/|Vetro Media Library": {
+      "title": "Vetro Media Library",
+      "link": "https://alternativeto.net/software/vetro-media-library/about/",
+      "first_seen": "2026-12-25T21:30:22.757760+00:00"
+    },
+    "https://alternativeto.net/software/skreenup/about/|Skreenup": {
+      "title": "Skreenup",
+      "link": "https://alternativeto.net/software/skreenup/about/",
+      "first_seen": "2026-12-25T21:30:25.118774+00:00"
+    },
+    "https://alternativeto.net/software/mika/about/|Mika": {
+      "title": "Mika",
+      "link": "https://alternativeto.net/software/mika/about/",
+      "first_seen": "2026-12-25T21:30:29.137849+00:00"
+    },
+    "https://alternativeto.net/software/shootsolo/about/|Shootsolo": {
+      "title": "Shootsolo",
+      "link": "https://alternativeto.net/software/shootsolo/about/",
+      "first_seen": "2026-12-25T21:30:33.295896+00:00"
+    },
+    "https://alternativeto.net/software/caducify/about/|Caducify": {
+      "title": "Caducify",
+      "link": "https://alternativeto.net/software/caducify/about/",
+      "first_seen": "2026-12-25T21:30:37.206631+00:00"
     }
   },
   "posted_ids": [
@@ -1986,6 +2031,7 @@
     "https://alternativeto.net/software/breeze-amp-mp3-and-flac-player/about/|Breeze Amp: MP3 & FLAC Player",
     "https://alternativeto.net/software/buck-coin-identifier/about/|Buck Coin Identifier",
     "https://alternativeto.net/software/cadence-family-activity-hub/about/|Cadence Family Hub",
+    "https://alternativeto.net/software/caducify/about/|Caducify",
     "https://alternativeto.net/software/calana/about/|Calana",
     "https://alternativeto.net/software/calendar0/about/|calendar0",
     "https://alternativeto.net/software/capcraft-forge/about/|CapCraft Forge",
@@ -2025,6 +2071,7 @@
     "https://alternativeto.net/software/dosya-cloud-storage/about/|Dosya Cloud Storage",
     "https://alternativeto.net/software/dozumo/about/|Dozumo",
     "https://alternativeto.net/software/dynageocoder/about/|DynaGeocoder",
+    "https://alternativeto.net/software/earnfm/about/|EarnFM",
     "https://alternativeto.net/software/english-notion--vocabulary-ai/about/|English Notion",
     "https://alternativeto.net/software/exora-health/about/|exora health",
     "https://alternativeto.net/software/expiria/about/|Expiria",
@@ -2124,6 +2171,7 @@
     "https://alternativeto.net/software/memeblasts/about/|MemeBlasts",
     "https://alternativeto.net/software/memotrove/about/|MemoTrove",
     "https://alternativeto.net/software/microloop/about/|MicroLoop",
+    "https://alternativeto.net/software/mika/about/|Mika",
     "https://alternativeto.net/software/milecheck/about/|MileCheck",
     "https://alternativeto.net/software/mimfold/about/|Mimfold",
     "https://alternativeto.net/software/mindkshetra/about/|MindKshetra",
@@ -2165,6 +2213,7 @@
     "https://alternativeto.net/software/offmymind/about/|OffMyMind",
     "https://alternativeto.net/software/okyla/about/|Okyla",
     "https://alternativeto.net/software/olace/about/|Olace",
+    "https://alternativeto.net/software/ombrine/about/|Ombrine",
     "https://alternativeto.net/software/omniscreen/about/|OmniScreen",
     "https://alternativeto.net/software/omnishizuku/about/|OmniShizuku",
     "https://alternativeto.net/software/one-player/about/|One Player",
@@ -2238,9 +2287,11 @@
     "https://alternativeto.net/software/shf-club/about/|SHF CLUB",
     "https://alternativeto.net/software/shift-app/about/|Shift App",
     "https://alternativeto.net/software/shizuku-1/about/|Shizuku+",
+    "https://alternativeto.net/software/shootsolo/about/|Shootsolo",
     "https://alternativeto.net/software/showsync/about/|ShowSync",
     "https://alternativeto.net/software/sifter-finance/about/|Sifter Finance",
     "https://alternativeto.net/software/silonotes/about/|SILONotes",
+    "https://alternativeto.net/software/skreenup/about/|Skreenup",
     "https://alternativeto.net/software/slowpace/about/|SlowPace",
     "https://alternativeto.net/software/solotrainer-free-for-personal-trainer/about/|SoloTrainer",
     "https://alternativeto.net/software/speaktick/about/|SpeakTick",
@@ -2284,6 +2335,7 @@
     "https://alternativeto.net/software/ultra-audio-description-maker/about/|Ultra Audio Description Maker",
     "https://alternativeto.net/software/umbera/about/|Umbera",
     "https://alternativeto.net/software/umpub/about/|umpub",
+    "https://alternativeto.net/software/umtuba/about/|UMTUBA",
     "https://alternativeto.net/software/unimetype/about/|UnimeType",
     "https://alternativeto.net/software/uooda/about/|Uooda",
     "https://alternativeto.net/software/upi-payment-alert/about/|UPI Payment Alert",
@@ -2291,7 +2343,9 @@
     "https://alternativeto.net/software/usbcd/about/|USBCD",
     "https://alternativeto.net/software/vanza-invoice-and-estimate-maker/about/|Vanza Docs",
     "https://alternativeto.net/software/vault-hollandia/about/|Vault Hollandia",
+    "https://alternativeto.net/software/vedalia/about/|Vedalia",
     "https://alternativeto.net/software/verse-instead/about/|Verse Instead",
+    "https://alternativeto.net/software/vetro-media-library/about/|Vetro Media Library",
     "https://alternativeto.net/software/viaastro/about/|ViaAstro",
     "https://alternativeto.net/software/vibemail/about/|VibeMail",
     "https://alternativeto.net/software/vibes-n-feels-emotion-map/about/|Vibes'n'Feels",
@@ -2351,7 +2405,7 @@
       ]
     },
     "izzyondroid": {
-      "last_added_ms": 1790791098000,
+      "last_added_ms": 1798219549000,
       "seen_pkgs": []
     }
   }
