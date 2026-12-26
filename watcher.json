@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-26T19:38:33.062419+00:00",
+  "last_checked": "2026-12-26T23:31:00.906791+00:00",
   "seen": {
     "https://alternativeto.net/software/blume-coffee-brew-timer/about/|Blume Coffee Brew Timer": {
       "title": "Blume Coffee Brew Timer",
@@ -2403,28 +2403,181 @@
       "published": "2026-12-26T19:38:30.651628+00:00",
       "desc": "Meet Comfi, your science-backed skincare helper. Find what works for your skin, avoid ingredients that cause you trouble, build a routine you can stick to, and stop overpaying for beauty products.",
       "source": "AlternativeTo"
+    },
+    "rss:fdroid:app.fourmytravels": {
+      "title": "4 My Travels",
+      "link": "https://f-droid.org/en/packages/app.fourmytravels/",
+      "desc": "Travel expense tracker: encrypted, offline, no account, no ads",
+      "source": "F-Droid",
+      "first_seen": "2026-12-26T15:39:53.811000+00:00",
+      "published": "2026-12-26T15:39:53.811000+00:00"
+    },
+    "rss:fdroid:app.klipino": {
+      "title": "Klipino",
+      "link": "https://f-droid.org/en/packages/app.klipino/",
+      "desc": "Offline clipboard history for text and images, with Shizuku for recording",
+      "source": "F-Droid",
+      "first_seen": "2026-12-26T15:39:53.811000+00:00",
+      "published": "2026-12-26T15:39:53.811000+00:00"
+    },
+    "rss:fdroid:app.stringlings.fdroid": {
+      "title": "Stringlings",
+      "link": "https://f-droid.org/en/packages/app.stringlings.fdroid/",
+      "desc": "Practice help for beginner violin: fingerings, playback, recordings and a tuner",
+      "source": "F-Droid",
+      "first_seen": "2026-12-26T15:39:53.811000+00:00",
+      "published": "2026-12-26T15:39:53.811000+00:00"
+    },
+    "rss:fdroid:cc.poppi.scripta": {
+      "title": "Scripta",
+      "link": "https://f-droid.org/en/packages/cc.poppi.scripta/",
+      "desc": "Local-first Markdown notes with optional self-hosted sync",
+      "source": "F-Droid",
+      "first_seen": "2026-12-26T15:39:53.811000+00:00",
+      "published": "2026-12-26T15:39:53.811000+00:00"
+    },
+    "rss:fdroid:com.aipos.chargewatt": {
+      "title": "ChargeWatt",
+      "link": "https://f-droid.org/en/packages/com.aipos.chargewatt/",
+      "desc": "Real-time charging wattage meter, session logger, and charger comparator",
+      "source": "F-Droid",
+      "first_seen": "2026-12-26T15:39:53.811000+00:00",
+      "published": "2026-12-26T15:39:53.811000+00:00"
+    },
+    "rss:fdroid:com.feathertranskript.app": {
+      "title": "FeatherTranskript",
+      "link": "https://f-droid.org/en/packages/com.feathertranskript.app/",
+      "desc": "Private on-device audio transcription with Whisper",
+      "source": "F-Droid",
+      "first_seen": "2026-12-26T15:39:53.811000+00:00",
+      "published": "2026-12-26T15:39:53.811000+00:00"
+    },
+    "rss:fdroid:com.flyboybyte.focusfence": {
+      "title": "Focus Fence",
+      "link": "https://f-droid.org/en/packages/com.flyboybyte.focusfence/",
+      "desc": "Block porn. Stay accountable. Filter, on-device checks, trusted partners.",
+      "source": "F-Droid",
+      "first_seen": "2026-12-26T15:39:53.811000+00:00",
+      "published": "2026-12-26T15:39:53.811000+00:00"
+    },
+    "rss:fdroid:com.lukestudio.fileencryptor2": {
+      "title": "S File Encryptor",
+      "link": "https://f-droid.org/en/packages/com.lukestudio.fileencryptor2/",
+      "desc": "Encrypt and decrypt files locally with a password",
+      "source": "F-Droid",
+      "first_seen": "2026-12-26T15:39:53.811000+00:00",
+      "published": "2026-12-26T15:39:53.811000+00:00"
+    },
+    "rss:fdroid:com.robertplant.scottishtides": {
+      "title": "Scottish Tides",
+      "link": "https://f-droid.org/en/packages/com.robertplant.scottishtides/",
+      "desc": "Offline tide predictions for Scottish ports",
+      "source": "F-Droid",
+      "first_seen": "2026-12-26T15:39:53.811000+00:00",
+      "published": "2026-12-26T15:39:53.811000+00:00"
+    },
+    "rss:fdroid:com.sepidehmiller.drivetime": {
+      "title": "DriveTime - Driving Log for young drivers",
+      "link": "https://f-droid.org/en/packages/com.sepidehmiller.drivetime/",
+      "desc": "Keep a log of driving excursions to acquire the hours needed for your license.",
+      "source": "F-Droid",
+      "first_seen": "2026-12-26T15:39:53.811000+00:00",
+      "published": "2026-12-26T15:39:53.811000+00:00"
+    },
+    "rss:fdroid:com.sidhant.brixy": {
+      "title": "Brixy: Block Jam Puzzle",
+      "link": "https://f-droid.org/en/packages/com.sidhant.brixy/",
+      "desc": "Slide, match, and clear colorful blocks in this relaxing puzzle!",
+      "source": "F-Droid",
+      "first_seen": "2026-12-26T15:39:53.811000+00:00",
+      "published": "2026-12-26T15:39:53.811000+00:00"
+    },
+    "rss:fdroid:de.thenfold.android": {
+      "title": "Thenfold",
+      "link": "https://f-droid.org/en/packages/de.thenfold.android/",
+      "desc": "Offline journal with photos, version history and reflections",
+      "source": "F-Droid",
+      "first_seen": "2026-12-26T15:39:53.811000+00:00",
+      "published": "2026-12-26T15:39:53.811000+00:00"
+    },
+    "rss:fdroid:dev.daniel.jigsaw": {
+      "title": "Album Jigsaw Puzzle",
+      "link": "https://f-droid.org/en/packages/dev.daniel.jigsaw/",
+      "desc": "Jigsaw puzzles from your own photos, on your phone or on Immich",
+      "source": "F-Droid",
+      "first_seen": "2026-12-26T15:39:53.811000+00:00",
+      "published": "2026-12-26T15:39:53.811000+00:00"
+    },
+    "rss:fdroid:dev.sumanth.spd": {
+      "title": "Spotify Playlist Downloader",
+      "link": "https://f-droid.org/en/packages/dev.sumanth.spd/",
+      "desc": "Download Spotify playlists and save tagged audio tracks locally.",
+      "source": "F-Droid",
+      "first_seen": "2026-12-26T15:39:53.811000+00:00",
+      "published": "2026-12-26T15:39:53.811000+00:00"
+    },
+    "rss:fdroid:io.github.marvinbaudach.reprise": {
+      "title": "Reprise",
+      "link": "https://f-droid.org/en/packages/io.github.marvinbaudach.reprise/",
+      "desc": "Play and browse your own music library. No ads, no tracking, no account.",
+      "source": "F-Droid",
+      "first_seen": "2026-12-26T15:39:53.811000+00:00",
+      "published": "2026-12-26T15:39:53.811000+00:00"
+    },
+    "rss:fdroid:org.pasteque.client": {
+      "title": "Pasteque",
+      "link": "https://f-droid.org/en/packages/org.pasteque.client/",
+      "desc": "Cash register for a Pasteque server: sell, take payments, print and sync tickets",
+      "source": "F-Droid",
+      "first_seen": "2026-12-26T15:39:53.811000+00:00",
+      "published": "2026-12-26T15:39:53.811000+00:00"
+    },
+    "rss:fdroid:rocks.pkb.plektra": {
+      "title": "Plektra",
+      "link": "https://f-droid.org/en/packages/rocks.pkb.plektra/",
+      "desc": "Open-source Android keyboard for devices with physical keys.",
+      "source": "F-Droid",
+      "first_seen": "2026-12-26T15:39:53.811000+00:00",
+      "published": "2026-12-26T15:39:53.811000+00:00"
     }
   },
   "posted_ids": [
+    "fdroid:app.fourmytravels",
+    "fdroid:app.klipino",
+    "fdroid:app.stringlings.fdroid",
     "fdroid:app.texto.sms",
+    "fdroid:cc.poppi.scripta",
+    "fdroid:com.aipos.chargewatt",
     "fdroid:com.deelabs.untisplus",
     "fdroid:com.devparadise.nook",
+    "fdroid:com.feathertranskript.app",
+    "fdroid:com.flyboybyte.focusfence",
     "fdroid:com.geotagcamera.geotagginglocationonphoto",
     "fdroid:com.github.eylenburg.simpleymd",
     "fdroid:com.imgedt.app",
+    "fdroid:com.lukestudio.fileencryptor2",
     "fdroid:com.mpx.player",
     "fdroid:com.mudlej.mjgallery",
+    "fdroid:com.robertplant.scottishtides",
+    "fdroid:com.sepidehmiller.drivetime",
+    "fdroid:com.sidhant.brixy",
     "fdroid:com.sidhant.chequeen",
     "fdroid:com.sidhant.dailyword",
     "fdroid:com.sidhant.monohop",
     "fdroid:com.squishey.stoolsentry",
     "fdroid:com.superdavelab.countersink",
     "fdroid:com.webuntis.dashboard",
+    "fdroid:de.thenfold.android",
+    "fdroid:dev.daniel.jigsaw",
+    "fdroid:dev.sumanth.spd",
+    "fdroid:io.github.marvinbaudach.reprise",
     "fdroid:nl.pe1mew.zangbundel.app",
     "fdroid:no.navi.app",
     "fdroid:org.chromium.chrome.fdroid",
     "fdroid:org.mensaplan.app",
     "fdroid:org.muslimtechnician.muajjin",
+    "fdroid:org.pasteque.client",
+    "fdroid:rocks.pkb.plektra",
     "fdroid:run.txtshr.txtshr",
     "fdroid:xyz.waozi.shovey",
     "https://alternativeto.net/software/12-testers-closed-test-pro/about/|12 Testers - Closed Test Pro",
@@ -2846,27 +2999,44 @@
   ],
   "fdroid_state": {
     "fdroid": {
-      "last_added_ms": 1798043881378,
+      "last_added_ms": 1798299593811,
       "seen_pkgs": [
+        "app.fourmytravels",
+        "app.klipino",
+        "app.stringlings.fdroid",
         "app.texto.sms",
+        "cc.poppi.scripta",
+        "com.aipos.chargewatt",
         "com.deelabs.untisplus",
         "com.devparadise.nook",
+        "com.feathertranskript.app",
+        "com.flyboybyte.focusfence",
         "com.geotagcamera.geotagginglocationonphoto",
         "com.github.eylenburg.simpleymd",
         "com.imgedt.app",
+        "com.lukestudio.fileencryptor2",
         "com.mpx.player",
         "com.mudlej.mjgallery",
+        "com.robertplant.scottishtides",
+        "com.sepidehmiller.drivetime",
+        "com.sidhant.brixy",
         "com.sidhant.chequeen",
         "com.sidhant.dailyword",
         "com.sidhant.monohop",
         "com.squishey.stoolsentry",
         "com.superdavelab.countersink",
         "com.webuntis.dashboard",
+        "de.thenfold.android",
+        "dev.daniel.jigsaw",
+        "dev.sumanth.spd",
+        "io.github.marvinbaudach.reprise",
         "nl.pe1mew.zangbundel.app",
         "no.navi.app",
         "org.chromium.chrome.fdroid",
         "org.mensaplan.app",
         "org.muslimtechnician.muajjin",
+        "org.pasteque.client",
+        "rocks.pkb.plektra",
         "run.txtshr.txtshr",
         "xyz.waozi.shovey"
       ]
