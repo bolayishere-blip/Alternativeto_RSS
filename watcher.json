@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-26T15:13:28.907742+00:00",
+  "last_checked": "2026-12-26T15:29:29.830919+00:00",
   "seen": {
     "https://alternativeto.net/software/blume-coffee-brew-timer/about/|Blume Coffee Brew Timer": {
       "title": "Blume Coffee Brew Timer",
@@ -1794,47 +1794,65 @@
     "https://alternativeto.net/software/ombrine/about/|Ombrine": {
       "title": "Ombrine",
       "link": "https://alternativeto.net/software/ombrine/about/",
-      "first_seen": "2026-12-25T21:30:03.043042+00:00"
+      "first_seen": "2026-12-25T21:30:03.043042+00:00",
+      "desc": "A Go-based browser with its own web engines, built-in ad and tracker blocking, per-site JavaScript controls, and a terminal browsing mode.",
+      "source": "AlternativeTo"
     },
     "https://alternativeto.net/software/umtuba/about/|UMTUBA": {
       "title": "UMTUBA",
       "link": "https://alternativeto.net/software/umtuba/about/",
-      "first_seen": "2026-12-25T21:30:07.880849+00:00"
+      "first_seen": "2026-12-25T21:30:07.880849+00:00",
+      "desc": "UMTUBA is a free learning platform: 66 step-by-step skill courses with certificates of completion, school lessons for the curricula of more than 20 countries, 14 languages to learn, Quran memorization and educational games. Web and Android.",
+      "source": "AlternativeTo"
     },
     "https://alternativeto.net/software/earnfm/about/|EarnFM": {
       "title": "EarnFM",
       "link": "https://alternativeto.net/software/earnfm/about/",
-      "first_seen": "2026-12-25T21:30:12.110387+00:00"
+      "first_seen": "2026-12-25T21:30:12.110387+00:00",
+      "desc": "Introducing EarnFM, a ground-breaking app that enables you to utilize your internet connection in ways you never thought possible!",
+      "source": "AlternativeTo"
     },
     "https://alternativeto.net/software/vedalia/about/|Vedalia": {
       "title": "Vedalia",
       "link": "https://alternativeto.net/software/vedalia/about/",
-      "first_seen": "2026-12-25T21:30:14.397244+00:00"
+      "first_seen": "2026-12-25T21:30:14.397244+00:00",
+      "desc": "Vedalia (Ladybird): an unofficial Android port of the Ladybird web browser. A hobby project.",
+      "source": "AlternativeTo"
     },
     "https://alternativeto.net/software/vetro-media-library/about/|Vetro Media Library": {
       "title": "Vetro Media Library",
       "link": "https://alternativeto.net/software/vetro-media-library/about/",
-      "first_seen": "2026-12-25T21:30:22.757760+00:00"
+      "first_seen": "2026-12-25T21:30:22.757760+00:00",
+      "desc": "Track anime, films, series, manga and audiobooks on Android, with built-in playback, reading, ratings, episode alerts and saved progress.",
+      "source": "AlternativeTo"
     },
     "https://alternativeto.net/software/skreenup/about/|Skreenup": {
       "title": "Skreenup",
       "link": "https://alternativeto.net/software/skreenup/about/",
-      "first_seen": "2026-12-25T21:30:25.118774+00:00"
+      "first_seen": "2026-12-25T21:30:25.118774+00:00",
+      "desc": "Create screenshot mockups on Android with device frames, custom backgrounds, adjustable shadows and image export for store listings.",
+      "source": "AlternativeTo"
     },
     "https://alternativeto.net/software/mika/about/|Mika": {
       "title": "Mika",
       "link": "https://alternativeto.net/software/mika/about/",
-      "first_seen": "2026-12-25T21:30:29.137849+00:00"
+      "first_seen": "2026-12-25T21:30:29.137849+00:00",
+      "desc": "An open-source Android assistant that operates apps on a separate screen, browses the web, and responds to spoken or typed requests.",
+      "source": "AlternativeTo"
     },
     "https://alternativeto.net/software/shootsolo/about/|Shootsolo": {
       "title": "Shootsolo",
       "link": "https://alternativeto.net/software/shootsolo/about/",
-      "first_seen": "2026-12-25T21:30:33.295896+00:00"
+      "first_seen": "2026-12-25T21:30:33.295896+00:00",
+      "desc": "Free camera app that helps solo creators film faster, with hands-free recording, a teleprompter, studio lights and portrait + landscape in one take.",
+      "source": "AlternativeTo"
     },
     "https://alternativeto.net/software/caducify/about/|Caducify": {
       "title": "Caducify",
       "link": "https://alternativeto.net/software/caducify/about/",
-      "first_seen": "2026-12-25T21:30:37.206631+00:00"
+      "first_seen": "2026-12-25T21:30:37.206631+00:00",
+      "desc": "Caducify is a free Android app with no ads that helps you throw away less food. It tracks the expiry dates of what is in your fridge and pantry and warns you before something goes off, so you use up what expires first.",
+      "source": "AlternativeTo"
     }
   },
   "posted_ids": [
