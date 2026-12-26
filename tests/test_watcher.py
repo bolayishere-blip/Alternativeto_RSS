@@ -51,6 +51,37 @@ class WatcherTests(unittest.TestCase):
         self.assertNotIn("{{", html)
         self.assertIn("Latest &lt;free&gt; apps", html)
 
+    def test_main_preserves_and_republishes_feed_when_alternativeto_is_unavailable(self):
+        previous_check = "2026-12-25T00:00:00+00:00"
+        state = {
+            "last_checked": previous_check,
+            "seen": {
+                "legacy-id": {
+                    "title": "Previously Seen App",
+                    "link": "https://example.com/app",
+                    "first_seen": previous_check,
+                    "source": "AlternativeTo",
+                }
+            },
+            "posted_ids": [],
+            "fdroid_state": {},
+        }
+        with patch.dict("os.environ", {"TEST_SEND": "0"}), \
+             patch.object(app, "TARGET_URL", "https://example.com/list"), \
+             patch.object(app, "ensure_dirs"), \
+             patch.object(app, "load_data", return_value=state), \
+             patch.object(app, "fetch_html", side_effect=RuntimeError("upstream 401")), \
+             patch.object(app, "FDROID_REPOS", []), \
+             patch.object(app, "build_rss") as build_rss, \
+             patch.object(app, "build_index") as build_index, \
+             patch.object(app, "save_data") as save_data:
+            app.main()
+        build_rss.assert_called_once_with([], state)
+        build_index.assert_called_once()
+        save_data.assert_called_once_with(state)
+        self.assertEqual(state["last_checked"], previous_check)
+        self.assertEqual(state["seen"]["legacy-id"]["title"], "Previously Seen App")
+
     def test_fdroid_recently_tracked_packages_are_backfilled_to_rss(self):
         repo_cfg = app.FDROID_REPOS[0]
         added_ms = 1798200000000

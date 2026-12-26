@@ -884,25 +884,30 @@ def main() -> None:
     # If last_checked is None, or state["seen"] is empty, it's a cold start
     is_cold_start = state["last_checked"] is None
 
+    fetch_succeeded = False
+    html = None
     try:
         html = fetch_html(TARGET_URL)
+        fetch_succeeded = True
     except Exception as e:
         error_msg = f"❌ <b>AlternativeTo RSS Error</b>: Failed to fetch AlternativeTo page.\nError: {e}"
         print(error_msg)
-        # telegram_send(error_msg)
-        return
+        print("Keeping the last known feed data and continuing with other sources.")
 
-    all_items = parse_items(html)
+    all_items = []
+    if html:
+        try:
+            all_items = parse_items(html)
+        except Exception as e:
+            print(f"AlternativeTo parsing failed: {e}")
 
-    # ⚠️ CSS Selector/Parsing Flaw Detection
-    if len(all_items) == 0:
+    # Parsing/fetch failures must not publish an empty Pages artifact.
+    if not all_items:
         warning_msg = (
             "⚠️ <b>AlternativeTo RSS Warning</b>: No items were parsed from AlternativeTo page!\n"
-            "CSS selectors might have changed, or access is blocked."
+            "Keeping previously stored items and continuing with the remaining sources."
         )
         print(warning_msg)
-        # telegram_send(warning_msg)
-        return
 
     # Keep only items explicitly tagged Free (exclude Freemium, Paid, Commercial, Trial, etc.)
     items = [item for item in all_items if is_free_license(item.get("license", ""))]
@@ -1000,8 +1005,10 @@ def main() -> None:
     build_rss(items, state)
     build_index(len(new_items) + extra_new, min(100, len(state["seen"])))
 
-    # Update last_checked timestamp and save the data
-    state["last_checked"] = datetime.now(timezone.utc).isoformat()
+    # Advance AlternativeTo's successful-check marker only when parsing returned data.
+    # If the upstream site is unavailable, preserve the prior marker and feed state.
+    if fetch_succeeded and all_items:
+        state["last_checked"] = datetime.now(timezone.utc).isoformat()
     save_data(state)
 
     print(f"done: AlternativeTo={len(items)} free ({len(new_items)} new, {sent_count} sent) | F-Droid/IzzyOnDroid=({extra_new} new, {extra_sent} sent)")
