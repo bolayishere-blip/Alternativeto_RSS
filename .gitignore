@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.py[cod]
+watcher.db
+watcher.db.bak
+watcher.json.tmp
+dist/

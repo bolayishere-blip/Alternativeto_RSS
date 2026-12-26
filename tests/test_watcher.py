@@ -1,0 +1,97 @@
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest.mock import patch
+import xml.etree.ElementTree as ET
+
+import app
+
+
+class WatcherTests(unittest.TestCase):
+    def test_save_data_writes_valid_json_atomically(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "watcher.json"
+            with patch.object(app, "JSON_PATH", path):
+                app.save_data({"last_checked": "now", "seen": {"x": {"title": "X"}}})
+            self.assertEqual(__import__("json").loads(path.read_text())["seen"]["x"]["title"], "X")
+            self.assertFalse(path.with_suffix(".json.tmp").exists())
+
+    def test_free_license_filter(self):
+        self.assertTrue(app.is_free_license("Free"))
+        self.assertFalse(app.is_free_license("Freemium"))
+        self.assertFalse(app.is_free_license("Commercial"))
+        self.assertFalse(app.is_free_license("Paid"))
+
+    def test_fdroid_watermark_retries_earliest_failed_package(self):
+        self.assertEqual(app._next_fdroid_watermark(1000, 2000, [1500, 1700]), 1499)
+        self.assertEqual(app._next_fdroid_watermark(1000, 2000, []), 2000)
+
+    def test_prune_old_items_handles_timezone_and_keeps_bad_legacy_dates(self):
+        now = datetime.now(timezone.utc)
+        state = {"seen": {
+            "old": {"first_seen": (now - timedelta(days=45)).isoformat()},
+            "new": {"first_seen": now.isoformat()},
+            "legacy": {"first_seen": "not-a-date"},
+        }}
+        removed = app.prune_old_items(state, days=30)
+        self.assertEqual(removed, 1)
+        self.assertEqual(set(state["seen"]), {"new", "legacy"})
+
+    def test_index_contains_working_feed_link_and_valid_css_braces(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            index_path = Path(tmp) / "index.html"
+            with patch.object(app, "INDEX_PATH", index_path), \
+                 patch.object(app, "RSS_TITLE", "Apps & Tools"), \
+                 patch.object(app, "RSS_DESCRIPTION", "Latest <free> apps"):
+                app.build_index(2, 20)
+            html = index_path.read_text(encoding="utf-8")
+        self.assertIn('href="./feed.xml"', html)
+        self.assertIn("<title>Apps &amp; Tools</title>", html)
+        self.assertNotIn("{{", html)
+        self.assertIn("Latest &lt;free&gt; apps", html)
+
+    def test_unified_rss_includes_alternative_to_and_fdroid_sources(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rss_path = Path(tmp) / "feed.xml"
+            alt_id = "https://alternativeto.net/software/example/|Example"
+            now = datetime.now(timezone.utc).isoformat()
+            state = {"seen": {
+                "rss:fdroid:fdroid:org.example": {
+                    "title": "F-Droid App",
+                    "link": "https://f-droid.org/packages/org.example/",
+                    "desc": "Open source app",
+                    "source": "F-Droid",
+                    "first_seen": now,
+                    "published": now,
+                },
+                alt_id: {
+                    "title": "Example",
+                    "link": "https://alternativeto.net/software/example/",
+                    "desc": "Alternative app",
+                    "first_seen": now,
+                    "published": now,
+                },
+            }}
+            alt = [{
+                "id": alt_id,
+                "title": "Example",
+                "link": "https://alternativeto.net/software/example/",
+                "desc": "Alternative app",
+            }]
+            with patch.object(app, "RSS_PATH", rss_path):
+                app.build_rss(alt, state)
+            xml = ET.parse(rss_path)
+            titles = [node.text for node in xml.findall(".//item/title")]
+        self.assertIn("Example", titles)
+        self.assertIn("F-Droid App", titles)
+
+    def test_telegram_message_escapes_untrusted_html(self):
+        msg = app.format_telegram_message("A < B", "https://example.com/?a=1&b=2", "<script>x</script>")
+        self.assertNotIn("<script>", msg)
+        self.assertIn("&lt;script&gt;", msg)
+        self.assertIn("&amp;", msg)
+
+
+if __name__ == "__main__":
+    unittest.main()

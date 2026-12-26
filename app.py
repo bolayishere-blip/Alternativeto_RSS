@@ -2,6 +2,7 @@ import os
 import re
 import sqlite3
 import json
+import hashlib
 from datetime import datetime, timezone, timedelta
 from html import escape
 from pathlib import Path
@@ -98,34 +99,45 @@ def load_data() -> dict:
     return state
 
 
+
 def save_data(state: dict) -> None:
-    """Saves state to JSON file with nice formatting for readability and git diffs."""
+    """Atomically persist watcher state; fail the run rather than deploy stale state."""
+    temp_path = JSON_PATH.with_suffix(".json.tmp")
     try:
-        with open(JSON_PATH, "w", encoding="utf-8") as f:
+        with open(temp_path, "w", encoding="utf-8") as f:
             json.dump(state, f, indent=2, ensure_ascii=False)
-    except Exception as e:
-        print(f"Error saving JSON state: {e}")
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temp_path, JSON_PATH)
+    except Exception:
+        try:
+            temp_path.unlink(missing_ok=True)
+        except Exception:
+            pass
+        raise
 
 
 def prune_old_items(state: dict, days: int = 30) -> int:
-    """Prunes items older than `days` from the state. Returns the count of pruned items."""
+    """Prune old records while comparing timezone-aware dates safely."""
     now = datetime.now(timezone.utc)
-    limit_date = (now - timedelta(days=days)).isoformat()
-
+    limit_date = now - timedelta(days=days)
     initial_count = len(state["seen"])
-
-    # Filter the seen items dictionary to keep only items newer than the limit_date
-    state["seen"] = {
-        item_id: info
-        for item_id, info in state["seen"].items()
-        if info.get("first_seen", "") >= limit_date
-    }
-
-    pruned_count = initial_count - len(state["seen"])
-    if pruned_count > 0:
-        print(f"Pruned {pruned_count} items older than {days} days from database.")
+    kept = {}
+    for item_id, info in state["seen"].items():
+        raw = info.get("first_seen", "")
+        try:
+            parsed = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            if parsed >= limit_date:
+                kept[item_id] = info
+        except (TypeError, ValueError):
+            kept[item_id] = info
+    state["seen"] = kept
+    pruned_count = initial_count - len(kept)
+    if pruned_count:
+        print(f"Pruned {pruned_count} items older than {days} days from state.")
     return pruned_count
-
 
 def fetch_html(url: str) -> str:
      for profile in ("chrome", "firefox"):
@@ -354,7 +366,30 @@ def parse_items(html: str):
     return list(uniq.values())
 
 
+
 def build_rss(items: list[dict], state: dict) -> None:
+    """Publish one unified feed using recent AlternativeTo and F-Droid state."""
+    for item in items:
+        info = state["seen"].get(item["id"])
+        if info is None:
+            continue
+        info.update({
+            "title": item["title"],
+            "link": item["link"],
+            "desc": item.get("desc", ""),
+            "source": "AlternativeTo",
+        })
+
+    entries = [
+        (item_id, info)
+        for item_id, info in state.get("seen", {}).items()
+        if info.get("title") and info.get("link")
+    ]
+    entries.sort(
+        key=lambda pair: pair[1].get("published") or pair[1].get("first_seen") or "",
+        reverse=True,
+    )
+
     fg = FeedGenerator()
     fg.title(RSS_TITLE)
     fg.link(href=RSS_LINK, rel="self")
@@ -364,29 +399,24 @@ def build_rss(items: list[dict], state: dict) -> None:
     fg.id(RSS_LINK)
     fg.lastBuildDate(datetime.now(timezone.utc))
 
-    for item in items[:100]:
+    for item_id, item in entries[:100]:
         fe = fg.add_entry()
-        fe.id(item["id"])
+        fe.id(item_id)
         fe.title(item["title"])
         fe.link(href=item["link"])
-        if item["desc"]:
-            fe.description(item["desc"])
-
-        # Use stored first_seen date to keep the feed's dates accurate
-        item_state = state["seen"].get(item["id"], {})
-        first_seen_str = item_state.get("first_seen")
-        if first_seen_str:
-            try:
-                # fromisoformat handles 'Z' or offset if standard, 
-                # but let's parse robustly
-                if first_seen_str.endswith("+00:00"):
-                    first_seen_str = first_seen_str.replace("+00:00", "Z")
-                pub_date = datetime.fromisoformat(first_seen_str.replace("Z", "+00:00"))
-            except ValueError:
-                pub_date = datetime.now(timezone.utc)
-        else:
+        desc = (item.get("desc") or "").strip()
+        source = item.get("source")
+        if source:
+            desc = "\n\n".join(part for part in (desc, f"Source: {source}") if part)
+        if desc:
+            fe.description(desc)
+        raw_date = item.get("published") or item.get("first_seen")
+        try:
+            pub_date = datetime.fromisoformat(str(raw_date).replace("Z", "+00:00"))
+            if pub_date.tzinfo is None:
+                pub_date = pub_date.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
             pub_date = datetime.now(timezone.utc)
-
         fe.pubDate(pub_date)
 
     fg.rss_file(str(RSS_PATH), pretty=True)
@@ -394,31 +424,32 @@ def build_rss(items: list[dict], state: dict) -> None:
 
 def build_index(new_count: int, total_count: int) -> None:
     rss_url = "./feed.xml"
+    safe_title = escape(RSS_TITLE)
+    safe_description = escape(RSS_DESCRIPTION)
     html = f"""<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{RSS_TITLE}</title>
+    <title>{safe_title}</title>
     <style>
-      body {{{{ font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; line-height: 1.6; }}}}
-      code, a {{{{ word-break: break-word; }}}}
-      .card {{{{ padding: 16px; border: 1px solid #ddd; border-radius: 12px; }}}}
+      body {{ font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; line-height: 1.6; }}
+      code, a {{ word-break: break-word; }}
+      .card {{ padding: 16px; border: 1px solid #ddd; border-radius: 12px; }}
     </style>
   </head>
   <body>
     <div class="card">
-      <h1>{RSS_TITLE}</h1>
-      <p>{RSS_DESCRIPTION}</p>
+      <h1>{safe_title}</h1>
+      <p>{safe_description}</p>
       <p>စုစုပေါင်း item: <strong>{total_count}</strong></p>
       <p>အသစ်တွေ့: <strong>{new_count}</strong></p>
-      <p><a href="{{rss_url}}">RSS feed ကိုဖွင့်မယ်</a></p>
+      <p><a href="{rss_url}">RSS feed ကိုဖွင့်မယ်</a></p>
     </div>
   </body>
 </html>
 """
     INDEX_PATH.write_text(html, encoding="utf-8")
-
 
 def extract_og_image(html: str, page_url: str) -> str:
     parser = LexborHTMLParser(html)
@@ -631,12 +662,61 @@ def _pick_localized(val) -> str:
     return val.strip() if isinstance(val, str) else ""
 
 
-def _fetch_json(url: str, timeout: int = 25) -> dict:
+
+def _fetch_json(
+    url: str,
+    timeout: int = 25,
+    expected_sha256: str | None = None,
+) -> dict:
     session = requests.Session()
     resp = session.get(url, timeout=timeout)
     resp.raise_for_status()
+    if expected_sha256:
+        expected = str(expected_sha256).lower().removeprefix("sha256:")
+        actual = hashlib.sha256(resp.content).hexdigest()
+        if actual != expected:
+            raise ValueError(f"SHA-256 mismatch for {url}")
     return resp.json()
 
+
+
+def _next_fdroid_watermark(
+    last_added_ms: int,
+    max_added_seen: int,
+    failed_added_ms: list[int],
+) -> int:
+    if failed_added_ms:
+        return max(last_added_ms, min(failed_added_ms) - 1)
+    return max(last_added_ms, max_added_seen)
+
+
+def _store_fdroid_rss_item(
+    state: dict,
+    key: str,
+    label: str,
+    pkg: str,
+    meta: dict,
+    added_ms: int,
+) -> None:
+    title = _pick_localized(meta.get("name")) or pkg
+    summary = _pick_localized(meta.get("summary"))
+    description = _pick_localized(meta.get("description"))
+    desc = summary or re.sub(r"<[^>]+>", " ", description)
+    desc = re.sub(r"\s+", " ", desc).strip()
+    published = datetime.fromtimestamp(added_ms / 1000, timezone.utc).isoformat()
+    link = next(
+        (cfg["page_url_template"].format(pkg=pkg)
+         for cfg in FDROID_REPOS if cfg["key"] == key),
+        f"https://f-droid.org/packages/{pkg}/",
+    )
+    state["seen"][f"rss:{key}:{pkg}"] = {
+        "title": title,
+        "link": link,
+        "desc": desc,
+        "source": label,
+        "first_seen": published,
+        "published": published,
+    }
 
 def process_fdroid_repo(repo_cfg: dict, state: dict, posted_set: set[str]) -> tuple[int, int]:
     """Fetches strictly newly added Android free apps from an F-Droid v2 repo via incremental diff JSON.
@@ -672,7 +752,7 @@ def process_fdroid_repo(repo_cfg: dict, state: dict, posted_set: set[str]) -> tu
 
     diff_url = f"{repo_cfg['repo_base'].rstrip('/')}/{diff_name.lstrip('/')}"
     try:
-        diff = _fetch_json(diff_url, timeout=30)
+        diff = _fetch_json(diff_url, timeout=30, expected_sha256=diff_info.get("sha256"))
     except Exception as e:
         print(f"[{label}] Failed to fetch diff {diff_url}: {e}")
         return 0, 0
@@ -702,9 +782,10 @@ def process_fdroid_repo(repo_cfg: dict, state: dict, posted_set: set[str]) -> tu
 
     # Cold start: record watermark and mark existing recent apps seen without spamming Telegram
     if last_added_ms is None:
-        for _, pkg, _ in candidates:
+        for added_ms, pkg, meta in candidates:
             seen_pkgs.add(pkg)
             posted_set.add(f"{key}:{pkg}")
+            _store_fdroid_rss_item(state, key, label, pkg, meta, added_ms)
         repo_state["last_added_ms"] = max_added_seen if max_added_seen > 0 else base_ts
         repo_state["seen_pkgs"] = sorted(seen_pkgs)[-5000:]
         print(f"[{label}] Cold start: initialized watermark at {repo_state['last_added_ms']} ({len(candidates)} baseline apps skipped).")
@@ -717,7 +798,9 @@ def process_fdroid_repo(repo_cfg: dict, state: dict, posted_set: set[str]) -> tu
     ]
 
     sent_count = 0
+    failed_added_ms = []
     for added_ms, pkg, meta in new_apps:
+        _store_fdroid_rss_item(state, key, label, pkg, meta, added_ms)
         title = _pick_localized(meta.get("name")) or pkg
         summary = _pick_localized(meta.get("summary"))
         description = _pick_localized(meta.get("description"))
@@ -734,9 +817,12 @@ def process_fdroid_repo(repo_cfg: dict, state: dict, posted_set: set[str]) -> tu
             posted_set.add(f"{key}:{pkg}")
             sent_count += 1
         except Exception as e:
+            failed_added_ms.append(added_ms)
             print(f"[{label}] Failed to send Telegram alert for {title} ({pkg}): {e}")
 
-    repo_state["last_added_ms"] = max(last_added_ms, max_added_seen)
+    repo_state["last_added_ms"] = _next_fdroid_watermark(
+        int(last_added_ms), int(max_added_seen), failed_added_ms
+    )
     repo_state["seen_pkgs"] = sorted(seen_pkgs)[-5000:]
     print(f"[{label}] checked {len(candidates)} recent adds, {len(new_apps)} new, {sent_count} sent.")
     return len(new_apps), sent_count
@@ -786,7 +872,7 @@ def main() -> None:
     state = load_data()
 
     # If last_checked is None, or state["seen"] is empty, it's a cold start
-    is_cold_start = (state["last_checked"] is None or len(state["seen"]) == 0)
+    is_cold_start = state["last_checked"] is None
 
     try:
         html = fetch_html(TARGET_URL)
@@ -819,7 +905,7 @@ def main() -> None:
         ][:10]
         print(f"Filtered out {filtered_out} non-Free items (kept {len(items)} Free items): {excluded_sample}")
 
-    # Build permanent dedup set so already-posted items are never re-sent (even after 30-day pruning)
+    # Build the bounded dedup set so recent items are not re-sent after pruning
     posted_set = set(state.get("posted_ids", []))
     for existing_id in state["seen"].keys():
         posted_set.add(existing_id)
@@ -839,7 +925,10 @@ def main() -> None:
                 state["seen"][item["id"]] = {
                     "title": item["title"],
                     "link": item["link"],
-                    "first_seen": now_iso
+                    "first_seen": now_iso,
+                    "published": now_iso,
+                    "desc": item.get("desc", ""),
+                    "source": "AlternativeTo",
                 }
                 posted_set.add(item["id"])
             print("Cold start detected. Saved items to JSON without sending Telegram alerts.")
@@ -870,7 +959,10 @@ def main() -> None:
                     state["seen"][item["id"]] = {
                         "title": item["title"],
                         "link": item["link"],
-                        "first_seen": datetime.now(timezone.utc).isoformat()
+                        "first_seen": datetime.now(timezone.utc).isoformat(),
+                        "published": datetime.now(timezone.utc).isoformat(),
+                        "desc": item.get("desc", ""),
+                        "source": "AlternativeTo",
                     }
                     posted_set.add(item["id"])
                     sent_count += 1
@@ -896,7 +988,7 @@ def main() -> None:
 
     # Build RSS feed with the correct publication dates and index page
     build_rss(items, state)
-    build_index(len(new_items), len(items))
+    build_index(len(new_items) + extra_new, min(100, len(state["seen"])))
 
     # Update last_checked timestamp and save the data
     state["last_checked"] = datetime.now(timezone.utc).isoformat()
