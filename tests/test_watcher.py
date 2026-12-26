@@ -51,6 +51,35 @@ class WatcherTests(unittest.TestCase):
         self.assertNotIn("{{", html)
         self.assertIn("Latest &lt;free&gt; apps", html)
 
+    def test_fdroid_recently_tracked_packages_are_backfilled_to_rss(self):
+        repo_cfg = app.FDROID_REPOS[0]
+        added_ms = 1798200000000
+        entry = {"diffs": {str(added_ms): {"name": "diff.json", "size": 100}}}
+        diff = {"packages": {
+            "org.example.tracked": {
+                "metadata": {
+                    "added": added_ms,
+                    "name": {"en-US": "Tracked App"},
+                    "summary": {"en-US": "A useful open-source app"},
+                }
+            }
+        }}
+        state = {
+            "seen": {},
+            "fdroid_state": {
+                "fdroid": {
+                    "last_added_ms": added_ms - 1,
+                    "seen_pkgs": ["org.example.tracked"],
+                }
+            },
+        }
+        with patch.object(app, "_fetch_json", side_effect=[entry, diff]):
+            new_count, sent_count = app.process_fdroid_repo(repo_cfg, state, set())
+        self.assertEqual((new_count, sent_count), (0, 0))
+        record = state["seen"]["rss:fdroid:org.example.tracked"]
+        self.assertEqual(record["title"], "Tracked App")
+        self.assertEqual(record["source"], "F-Droid")
+
     def test_unified_rss_includes_alternative_to_and_fdroid_sources(self):
         with tempfile.TemporaryDirectory() as tmp:
             rss_path = Path(tmp) / "feed.xml"
@@ -85,6 +114,7 @@ class WatcherTests(unittest.TestCase):
             titles = [node.text for node in xml.findall(".//item/title")]
         self.assertIn("Example", titles)
         self.assertIn("F-Droid App", titles)
+        self.assertEqual(state["seen"][alt_id]["source"], "AlternativeTo")
 
     def test_telegram_message_escapes_untrusted_html(self):
         msg = app.format_telegram_message("A < B", "https://example.com/?a=1&b=2", "<script>x</script>")

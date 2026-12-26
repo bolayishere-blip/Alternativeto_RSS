@@ -380,6 +380,10 @@ def build_rss(items: list[dict], state: dict) -> None:
             "source": "AlternativeTo",
         })
 
+    for info in state.get("seen", {}).values():
+        # Legacy seen records were all AlternativeTo items before multi-source RSS existed.
+        info.setdefault("source", "AlternativeTo")
+
     entries = [
         (item_id, info)
         for item_id, info in state.get("seen", {}).items()
@@ -779,6 +783,12 @@ def process_fdroid_repo(repo_cfg: dict, state: dict, posted_set: set[str]) -> tu
         candidates.append((added_ms, pkg, meta))
 
     candidates.sort(key=lambda x: x[0])
+
+    # Backfill RSS metadata for recent additions already tracked by the previous watcher.
+    # This does not send alerts or change the notification deduplication state.
+    for added_ms, pkg, meta in candidates:
+        if pkg in seen_pkgs or f"{key}:{pkg}" in posted_set:
+            _store_fdroid_rss_item(state, key, label, pkg, meta, added_ms)
 
     # Cold start: record watermark and mark existing recent apps seen without spamming Telegram
     if last_added_ms is None:
