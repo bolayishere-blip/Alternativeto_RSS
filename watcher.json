@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-26T15:34:51.698591+00:00",
+  "last_checked": "2026-12-26T19:38:33.062419+00:00",
   "seen": {
     "https://alternativeto.net/software/blume-coffee-brew-timer/about/|Blume Coffee Brew Timer": {
       "title": "Blume Coffee Brew Timer",
@@ -2379,6 +2379,30 @@
       "source": "F-Droid",
       "first_seen": "2026-12-23T16:38:01.378000+00:00",
       "published": "2026-12-23T16:38:01.378000+00:00"
+    },
+    "https://alternativeto.net/software/emberslate/about/|emberslate": {
+      "title": "emberslate",
+      "link": "https://alternativeto.net/software/emberslate/about/",
+      "first_seen": "2026-12-26T19:38:16.779646+00:00",
+      "published": "2026-12-26T19:38:16.779667+00:00",
+      "desc": "emberslate is a TV show and movie tracker for Android. Mark single episodes, seasons or whole series as watched, keep a watchlist, and see what comes out next in a release calendar with reminders in your own time zone.",
+      "source": "AlternativeTo"
+    },
+    "https://alternativeto.net/software/aare/about/|AARE": {
+      "title": "AARE",
+      "link": "https://alternativeto.net/software/aare/about/",
+      "first_seen": "2026-12-26T19:38:23.221722+00:00",
+      "published": "2026-12-26T19:38:23.221736+00:00",
+      "desc": "Android Auto, without Google. AARE is an open-source replacement for the phone side of Android Auto. Plug your phone into the car, or connect wirelessly, and get your navigation, music, messages and voice assistant on the car's screen, with the apps you choose.",
+      "source": "AlternativeTo"
+    },
+    "https://alternativeto.net/software/comfiskin/about/|ComfiSkin": {
+      "title": "ComfiSkin",
+      "link": "https://alternativeto.net/software/comfiskin/about/",
+      "first_seen": "2026-12-26T19:38:30.651611+00:00",
+      "published": "2026-12-26T19:38:30.651628+00:00",
+      "desc": "Meet Comfi, your science-backed skincare helper. Find what works for your skin, avoid ingredients that cause you trouble, build a routine you can stick to, and stop overpaying for beauty products.",
+      "source": "AlternativeTo"
     }
   },
   "posted_ids": [
@@ -2407,6 +2431,7 @@
     "https://alternativeto.net/software/3-million-words/about/|3 Million Words",
     "https://alternativeto.net/software/8080-ai/about/|8080.AI",
     "https://alternativeto.net/software/a-la-carte-recipes-and-cooking/about/|A La Carte",
+    "https://alternativeto.net/software/aare/about/|AARE",
     "https://alternativeto.net/software/abxylute/about/|Abxylute",
     "https://alternativeto.net/software/accessibility-controller/about/|Accessibility Controller",
     "https://alternativeto.net/software/actiqo/about/|ACTIQO",
@@ -2465,6 +2490,7 @@
     "https://alternativeto.net/software/coado/about/|Coado",
     "https://alternativeto.net/software/cobia/about/|Cobia",
     "https://alternativeto.net/software/codeyzer-screen/about/|Codeyzer Screen",
+    "https://alternativeto.net/software/comfiskin/about/|ComfiSkin",
     "https://alternativeto.net/software/cookspert/about/|Cookspert",
     "https://alternativeto.net/software/coreel/about/|coReel",
     "https://alternativeto.net/software/coucou/about/|Coucou",
@@ -2491,6 +2517,7 @@
     "https://alternativeto.net/software/dozumo/about/|Dozumo",
     "https://alternativeto.net/software/dynageocoder/about/|DynaGeocoder",
     "https://alternativeto.net/software/earnfm/about/|EarnFM",
+    "https://alternativeto.net/software/emberslate/about/|emberslate",
     "https://alternativeto.net/software/english-notion--vocabulary-ai/about/|English Notion",
     "https://alternativeto.net/software/exora-health/about/|exora health",
     "https://alternativeto.net/software/expiria/about/|Expiria",
@@ -2794,7 +2821,28 @@
     "https://alternativeto.net/software/y2k-chat/about/|Y2K Chat",
     "https://alternativeto.net/software/yzbb-your-zero-based-budget/about/|YZBB",
     "https://alternativeto.net/software/zenvy/about/|Zenvy",
-    "https://alternativeto.net/software/zeus-field-service/about/|Zeus Field Service"
+    "https://alternativeto.net/software/zeus-field-service/about/|Zeus Field Service",
+    "rss:fdroid:app.texto.sms",
+    "rss:fdroid:com.deelabs.untisplus",
+    "rss:fdroid:com.devparadise.nook",
+    "rss:fdroid:com.geotagcamera.geotagginglocationonphoto",
+    "rss:fdroid:com.github.eylenburg.simpleymd",
+    "rss:fdroid:com.imgedt.app",
+    "rss:fdroid:com.mpx.player",
+    "rss:fdroid:com.mudlej.mjgallery",
+    "rss:fdroid:com.sidhant.chequeen",
+    "rss:fdroid:com.sidhant.dailyword",
+    "rss:fdroid:com.sidhant.monohop",
+    "rss:fdroid:com.squishey.stoolsentry",
+    "rss:fdroid:com.superdavelab.countersink",
+    "rss:fdroid:com.webuntis.dashboard",
+    "rss:fdroid:nl.pe1mew.zangbundel.app",
+    "rss:fdroid:no.navi.app",
+    "rss:fdroid:org.chromium.chrome.fdroid",
+    "rss:fdroid:org.mensaplan.app",
+    "rss:fdroid:org.muslimtechnician.muajjin",
+    "rss:fdroid:run.txtshr.txtshr",
+    "rss:fdroid:xyz.waozi.shovey"
   ],
   "fdroid_state": {
     "fdroid": {
