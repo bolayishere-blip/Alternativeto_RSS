@@ -822,7 +822,7 @@ def process_fdroid_repo(repo_cfg: dict, state: dict, posted_set: set[str]) -> tu
         reply_markup = build_direct_link_markup(link)
         try:
             # Clean and minimal for F-Droid / IzzyOnDroid (no zoomed square icons)
-            telegram_send(message, reply_markup=reply_markup, disable_web_page_preview=True)
+            telegram_send(message, reply_markup=reply_markup, disable_web_page_preview=False)
             seen_pkgs.add(pkg)
             posted_set.add(f"{key}:{pkg}")
             sent_count += 1

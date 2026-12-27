@@ -147,6 +147,37 @@ class WatcherTests(unittest.TestCase):
         self.assertIn("F-Droid App", titles)
         self.assertEqual(state["seen"][alt_id]["source"], "AlternativeTo")
 
+    def test_fdroid_alert_enables_link_preview_when_no_photo_is_sent(self):
+        repo_cfg = app.FDROID_REPOS[0]
+        added_ms = 1798200000000
+        entry = {"diffs": {str(added_ms): {"name": "diff.json", "size": 100}}}
+        diff = {"packages": {
+            "org.example.preview": {
+                "metadata": {
+                    "added": added_ms,
+                    "name": {"en-US": "Preview App"},
+                    "summary": {"en-US": "An app without an image"},
+                }
+            }
+        }}
+        state = {
+            "seen": {},
+            "fdroid_state": {
+                "fdroid": {"last_added_ms": added_ms - 1, "seen_pkgs": []}
+            },
+        }
+        with patch.object(app, "_fetch_json", side_effect=[entry, diff]), \
+             patch.object(app, "telegram_send") as send_message:
+            new_count, sent_count = app.process_fdroid_repo(repo_cfg, state, set())
+
+        self.assertEqual((new_count, sent_count), (1, 1))
+        send_message.assert_called_once()
+        self.assertFalse(send_message.call_args.kwargs["disable_web_page_preview"])
+        self.assertEqual(
+            send_message.call_args.kwargs["reply_markup"]["inline_keyboard"][0][0]["url"],
+            "https://f-droid.org/en/packages/org.example.preview/",
+        )
+
     def test_telegram_message_escapes_untrusted_html(self):
         msg = app.format_telegram_message("A < B", "https://example.com/?a=1&b=2", "<script>x</script>")
         self.assertNotIn("<script>", msg)
