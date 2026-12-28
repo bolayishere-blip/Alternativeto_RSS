@@ -1,156 +1,6 @@
 {
-  "last_checked": "2026-12-27T22:07:38.314192+00:00",
+  "last_checked": "2026-12-28T02:19:48.682956+00:00",
   "seen": {
-    "https://alternativeto.net/software/blume-coffee-brew-timer/about/|Blume Coffee Brew Timer": {
-      "title": "Blume Coffee Brew Timer",
-      "link": "https://alternativeto.net/software/blume-coffee-brew-timer/about/",
-      "first_seen": "2026-11-28T02:13:31.493257+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/beanwise/about/|Beanwise": {
-      "title": "Beanwise",
-      "link": "https://alternativeto.net/software/beanwise/about/",
-      "first_seen": "2026-11-28T02:13:31.493276+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/coado/about/|Coado": {
-      "title": "Coado",
-      "link": "https://alternativeto.net/software/coado/about/",
-      "first_seen": "2026-11-28T02:13:31.493278+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/banners-of-asgard/about/|Banners of Asgard": {
-      "title": "Banners of Asgard",
-      "link": "https://alternativeto.net/software/banners-of-asgard/about/",
-      "first_seen": "2026-11-28T02:13:31.493280+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/upnext-brief/about/|UpNext Brief": {
-      "title": "UpNext Brief",
-      "link": "https://alternativeto.net/software/upnext-brief/about/",
-      "first_seen": "2026-11-28T02:13:31.493281+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/luma-radio-and-podcasts/about/|LUMA Radio & Podcasts": {
-      "title": "LUMA Radio & Podcasts",
-      "link": "https://alternativeto.net/software/luma-radio-and-podcasts/about/",
-      "first_seen": "2026-11-28T02:13:31.493283+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/just-radio/about/|Just Radio": {
-      "title": "Just Radio",
-      "link": "https://alternativeto.net/software/just-radio/about/",
-      "first_seen": "2026-11-28T02:13:31.493284+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/planlo/about/|Planlo": {
-      "title": "Planlo",
-      "link": "https://alternativeto.net/software/planlo/about/",
-      "first_seen": "2026-11-28T02:13:31.493290+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/pocketchomp/about/|PocketChomp": {
-      "title": "PocketChomp",
-      "link": "https://alternativeto.net/software/pocketchomp/about/",
-      "first_seen": "2026-11-28T02:13:31.493291+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/cardaly/about/|Cardaly": {
-      "title": "Cardaly",
-      "link": "https://alternativeto.net/software/cardaly/about/",
-      "first_seen": "2026-11-28T02:13:31.493293+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/unimetype/about/|UnimeType": {
-      "title": "UnimeType",
-      "link": "https://alternativeto.net/software/unimetype/about/",
-      "first_seen": "2026-11-28T02:13:31.493295+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/leo/about/|Leo": {
-      "title": "Leo",
-      "link": "https://alternativeto.net/software/leo/about/",
-      "first_seen": "2026-11-28T02:13:31.493295+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/ultra-audio-description-maker/about/|Ultra Audio Description Maker": {
-      "title": "Ultra Audio Description Maker",
-      "link": "https://alternativeto.net/software/ultra-audio-description-maker/about/",
-      "first_seen": "2026-11-28T02:13:31.493297+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/rubii/about/|Rubii": {
-      "title": "Rubii",
-      "link": "https://alternativeto.net/software/rubii/about/",
-      "first_seen": "2026-11-28T02:13:31.493298+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/null-messenger/about/|Null Messenger": {
-      "title": "Null Messenger",
-      "link": "https://alternativeto.net/software/null-messenger/about/",
-      "first_seen": "2026-11-28T02:13:31.493299+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/mountain-visibility-forecast/about/|Mountain Visibility Forecast": {
-      "title": "Mountain Visibility Forecast",
-      "link": "https://alternativeto.net/software/mountain-visibility-forecast/about/",
-      "first_seen": "2026-11-28T02:13:31.493300+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/milecheck/about/|MileCheck": {
-      "title": "MileCheck",
-      "link": "https://alternativeto.net/software/milecheck/about/",
-      "first_seen": "2026-11-28T02:13:31.493301+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/kouiz-in/about/|Kouiz'in": {
-      "title": "Kouiz'in",
-      "link": "https://alternativeto.net/software/kouiz-in/about/",
-      "first_seen": "2026-11-28T02:13:31.493302+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/letterbrew/about/|Letterbrew": {
-      "title": "Letterbrew",
-      "link": "https://alternativeto.net/software/letterbrew/about/",
-      "first_seen": "2026-11-28T02:13:31.493304+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/predictmav/about/|PredictMAV": {
-      "title": "PredictMAV",
-      "link": "https://alternativeto.net/software/predictmav/about/",
-      "first_seen": "2026-11-28T02:13:31.493305+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/airies-app/about/|AIRIES APP": {
-      "title": "AIRIES APP",
-      "link": "https://alternativeto.net/software/airies-app/about/",
-      "first_seen": "2026-11-28T02:13:31.493306+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/lanchat-for-android/about/|LanChat for Android": {
-      "title": "LanChat for Android",
-      "link": "https://alternativeto.net/software/lanchat-for-android/about/",
-      "first_seen": "2026-11-28T02:13:31.493307+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/gfive-s-droiddeck/about/|GFive's DroidDeck": {
-      "title": "GFive's DroidDeck",
-      "link": "https://alternativeto.net/software/gfive-s-droiddeck/about/",
-      "first_seen": "2026-11-28T02:13:31.493308+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/innerascent/about/|InnerAscent": {
-      "title": "InnerAscent",
-      "link": "https://alternativeto.net/software/innerascent/about/",
-      "first_seen": "2026-11-28T02:13:31.493311+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/oniondrop/about/|OnionDrop": {
-      "title": "OnionDrop",
-      "link": "https://alternativeto.net/software/oniondrop/about/",
-      "first_seen": "2026-11-28T02:13:31.493313+00:00",
-      "source": "AlternativeTo"
-    },
     "https://alternativeto.net/software/bad-habit-tracker-freedom/about/|Bad Habit Tracker - Freedom": {
       "title": "Bad Habit Tracker - Freedom",
       "link": "https://alternativeto.net/software/bad-habit-tracker-freedom/about/",
@@ -2160,7 +2010,7 @@
       "title": "UMTUBA",
       "link": "https://alternativeto.net/software/umtuba/about/",
       "first_seen": "2026-12-25T21:30:07.880849+00:00",
-      "desc": "UMTUBA is a free learning platform: 66 step-by-step skill courses with certificates of completion, school lessons for the curricula of more than 20 countries, 14 languages to learn, Quran memorization and educational games. Web and Android.",
+      "desc": "UMTUBA is a free learning platform: 66 step-by-step skill courses with certificates of completion, school lessons for the curricula of more than 20 countries, 14 languages to learn, Quran memorization and educational games. Web, Android and iPhone.",
       "source": "AlternativeTo"
     },
     "https://alternativeto.net/software/earnfm/about/|EarnFM": {
@@ -2539,6 +2389,22 @@
       "source": "F-Droid",
       "first_seen": "2026-12-26T15:39:53.811000+00:00",
       "published": "2026-12-26T15:39:53.811000+00:00"
+    },
+    "https://alternativeto.net/software/leafpad-notebook/about/|Leafpad Notebook": {
+      "title": "Leafpad Notebook",
+      "link": "https://alternativeto.net/software/leafpad-notebook/about/",
+      "first_seen": "2026-12-28T02:19:41.554634+00:00",
+      "published": "2026-12-28T02:19:41.554657+00:00",
+      "desc": "Leafpad is a simple notebook. Write, edit and organize your notes – offline, without an account and without access to your personal data.",
+      "source": "AlternativeTo"
+    },
+    "https://alternativeto.net/software/amicula/about/|Amicula": {
+      "title": "Amicula",
+      "link": "https://alternativeto.net/software/amicula/about/",
+      "first_seen": "2026-12-28T02:19:45.466259+00:00",
+      "published": "2026-12-28T02:19:45.466273+00:00",
+      "desc": "A Material 3 Expressive contacts app for Android. It works on top of the system address book. Amicula Offline has no network access at all.",
+      "source": "AlternativeTo"
     }
   },
   "posted_ids": [
@@ -2594,6 +2460,7 @@
     "https://alternativeto.net/software/airies-app/about/|AIRIES APP",
     "https://alternativeto.net/software/aitradely/about/|AiTradely",
     "https://alternativeto.net/software/almondpass/about/|AlmondPass",
+    "https://alternativeto.net/software/amicula/about/|Amicula",
     "https://alternativeto.net/software/ampchor/about/|Ampchor",
     "https://alternativeto.net/software/anker-soundcore/about/|Anker Soundcore",
     "https://alternativeto.net/software/anonymous-simple-stats/about/|Anonymous Simple Stats",
@@ -2750,6 +2617,7 @@
     "https://alternativeto.net/software/languacards/about/|LanguaCards",
     "https://alternativeto.net/software/languagegems/about/|LanguageGems",
     "https://alternativeto.net/software/layvr/about/|Layvr",
+    "https://alternativeto.net/software/leafpad-notebook/about/|Leafpad Notebook",
     "https://alternativeto.net/software/leagueorbit-pool/about/|LeagueOrbit Pool",
     "https://alternativeto.net/software/learnchess/about/|LearnChess",
     "https://alternativeto.net/software/leo/about/|Leo",
