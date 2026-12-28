@@ -3,6 +3,13 @@ import re
 import sqlite3
 import json
 import hashlib
+import hmac
+import base64
+import io
+import subprocess
+import shutil
+import tempfile
+import zipfile
 from datetime import datetime, timezone, timedelta
 from html import escape
 from pathlib import Path
@@ -129,7 +136,7 @@ def prune_old_items(state: dict, days: int = 30) -> int:
             parsed = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
             if parsed.tzinfo is None:
                 parsed = parsed.replace(tzinfo=timezone.utc)
-            if parsed >= limit_date:
+            if parsed >= limit_date or info.get("notification_sent") is False:
                 kept[item_id] = info
         except (TypeError, ValueError):
             kept[item_id] = info
@@ -564,6 +571,16 @@ def build_direct_link_markup(link: str) -> dict:
     }
 
 
+def _telegram_response_ok(resp) -> bool:
+    if resp.status_code != 200:
+        return False
+    try:
+        payload = resp.json()
+    except Exception:
+        return False
+    return isinstance(payload, dict) and payload.get("ok") is True
+
+
 def telegram_send_photo(photo_url: str, caption: str, reply_markup: dict | None = None) -> None:
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         return
@@ -581,9 +598,9 @@ def telegram_send_photo(photo_url: str, caption: str, reply_markup: dict | None 
     if reply_markup:
         payload["reply_markup"] = reply_markup
     resp = session.post(url, json=payload, timeout=30)
-    if resp.status_code == 200:
+    if _telegram_response_ok(resp):
         return
-    print(f"sendPhoto by URL returned {resp.status_code}: {resp.text}")
+    print(f"sendPhoto by URL was not accepted ({resp.status_code}): {resp.text}")
 
     # 2. Fallback: download via curl_cffi and upload using CurlMime
     img_bytes, content_type, filename = download_image_bytes(photo_url)
@@ -607,6 +624,8 @@ def telegram_send_photo(photo_url: str, caption: str, reply_markup: dict | None 
             form_data["reply_markup"] = json.dumps(reply_markup)
         upload_resp = session.post(url, data=form_data, multipart=mp, timeout=30)
         upload_resp.raise_for_status()
+        if not _telegram_response_ok(upload_resp):
+            raise RuntimeError(f"Telegram sendPhoto upload was not accepted: {upload_resp.text}")
     finally:
         mp.close()
 
@@ -631,6 +650,8 @@ def telegram_send(
     session = requests.Session()
     resp = session.post(url, json=payload, timeout=30)
     resp.raise_for_status()
+    if not _telegram_response_ok(resp):
+        raise RuntimeError(f"Telegram sendMessage was not accepted: {resp.text}")
 
 
 
@@ -638,18 +659,25 @@ FDROID_REPOS = [
     {
         "key": "fdroid",
         "label": "F-Droid",
-        "entry_url": "https://f-droid.org/repo/entry.json",
+        "entry_jar_url": "https://f-droid.org/repo/entry.jar",
+        "entry_fingerprint": "43238d512c1e5eb2d6569f4a3afbf5523418b82e0a3ed1552770abb9a9c9ccab",
         "repo_base": "https://f-droid.org/repo",
         "page_url_template": "https://f-droid.org/en/packages/{pkg}/",
     },
     {
         "key": "izzyondroid",
         "label": "IzzyOnDroid",
-        "entry_url": "https://apt.izzysoft.de/fdroid/repo/entry.json",
+        "entry_jar_url": "https://apt.izzysoft.de/fdroid/repo/entry.jar",
+        "entry_fingerprint": "3bf0d6abfeae2f401707b6d966be743bf0eee49c2561b9ba39073711f628937a",
         "repo_base": "https://apt.izzysoft.de/fdroid/repo",
         "page_url_template": "https://apt.izzysoft.de/fdroid/index/apk/{pkg}",
     },
 ]
+
+MAX_FDROID_ENTRY_JAR_BYTES = 1_000_000
+MAX_FDROID_DIFF_BYTES = 15_000_000
+MAX_FDROID_INDEX_BYTES = 150_000_000
+MAX_PENDING_NOTIFICATIONS_PER_RUN = 20
 
 
 def _pick_localized(val) -> str:
@@ -671,10 +699,13 @@ def _fetch_json(
     url: str,
     timeout: int = 25,
     expected_sha256: str | None = None,
+    max_bytes: int | None = None,
 ) -> dict:
     session = requests.Session()
     resp = session.get(url, timeout=timeout)
     resp.raise_for_status()
+    if max_bytes is not None and len(resp.content) > max_bytes:
+        raise ValueError(f"Response exceeds {max_bytes} byte limit: {url}")
     if expected_sha256:
         expected = str(expected_sha256).lower().removeprefix("sha256:")
         actual = hashlib.sha256(resp.content).hexdigest()
@@ -683,15 +714,221 @@ def _fetch_json(
     return resp.json()
 
 
+def _manifest_sections(raw: bytes) -> list[dict[str, str]]:
+    """Parse JAR manifest sections, including RFC-style continuation lines."""
+    text = raw.decode("utf-8")
+    unfolded = []
+    for line in text.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        if line.startswith(" ") and unfolded:
+            unfolded[-1] += line[1:]
+        else:
+            unfolded.append(line)
 
-def _next_fdroid_watermark(
-    last_added_ms: int,
-    max_added_seen: int,
-    failed_added_ms: list[int],
-) -> int:
-    if failed_added_ms:
-        return max(last_added_ms, min(failed_added_ms) - 1)
-    return max(last_added_ms, max_added_seen)
+    sections = []
+    current = {}
+    for line in unfolded:
+        if not line:
+            if current:
+                sections.append(current)
+                current = {}
+            continue
+        if ": " in line:
+            key, value = line.split(": ", 1)
+            current[key] = value
+    if current:
+        sections.append(current)
+    return sections
+
+
+def _verify_signed_entry_jar(jar_bytes: bytes, expected_fingerprint: str) -> dict:
+    """Verify the JAR CMS signature, pinned certificate, and signed manifest digest chain."""
+    with zipfile.ZipFile(io.BytesIO(jar_bytes)) as jar:
+        names = jar.namelist()
+        signature_blocks = [
+            name for name in names
+            if re.fullmatch(r"META-INF/[^/]+\.(?:RSA|DSA|EC)", name, re.IGNORECASE)
+        ]
+        signature_files = [
+            name for name in names
+            if re.fullmatch(r"META-INF/[^/]+\.SF", name, re.IGNORECASE)
+        ]
+        payload_files = [
+            name for name in names
+            if not name.upper().startswith("META-INF/") and not name.endswith("/")
+        ]
+        if len(signature_blocks) != 1 or len(signature_files) != 1:
+            raise ValueError("entry.jar must contain exactly one JAR signer")
+        if len(payload_files) != 1:
+            raise ValueError("entry.jar must contain exactly one signed payload")
+        if Path(signature_blocks[0]).stem.lower() != Path(signature_files[0]).stem.lower():
+            raise ValueError("entry.jar signature block and signature file do not match")
+        if "META-INF/MANIFEST.MF" not in names:
+            raise ValueError("entry.jar is missing its manifest")
+
+        signature_bytes = jar.read(signature_blocks[0])
+        signature_file_bytes = jar.read(signature_files[0])
+        manifest_bytes = jar.read("META-INF/MANIFEST.MF")
+        payload_name = payload_files[0]
+        payload_bytes = jar.read(payload_name)
+
+    sf_sections = _manifest_sections(signature_file_bytes)
+    manifest_sections = _manifest_sections(manifest_bytes)
+    if not sf_sections or not manifest_sections:
+        raise ValueError("entry.jar has an invalid manifest structure")
+
+    expected_manifest_digest = sf_sections[0].get("SHA-256-Digest-Manifest")
+    actual_manifest_digest = base64.b64encode(
+        hashlib.sha256(manifest_bytes).digest()
+    ).decode("ascii")
+    if not expected_manifest_digest or not hmac.compare_digest(
+        expected_manifest_digest, actual_manifest_digest
+    ):
+        raise ValueError("entry.jar signed manifest digest does not match")
+
+    payload_sections = [
+        section for section in manifest_sections
+        if section.get("Name") == payload_name
+    ]
+    if len(payload_sections) != 1:
+        raise ValueError("entry.jar manifest does not uniquely describe its payload")
+    expected_payload_digest = payload_sections[0].get("SHA-256-Digest")
+    actual_payload_digest = base64.b64encode(
+        hashlib.sha256(payload_bytes).digest()
+    ).decode("ascii")
+    if not expected_payload_digest or not hmac.compare_digest(
+        expected_payload_digest, actual_payload_digest
+    ):
+        raise ValueError("entry.jar payload digest does not match its signed manifest")
+
+    openssl = shutil.which("openssl")
+    if not openssl:
+        raise RuntimeError("OpenSSL is required to verify F-Droid repository signatures")
+
+    with tempfile.TemporaryDirectory() as temp_dir:
+        root = Path(temp_dir)
+        block_path = root / "entry.RSA"
+        sf_path = root / "entry.SF"
+        verified_path = root / "verified.sf"
+        cert_path = root / "signer.pem"
+        block_path.write_bytes(signature_bytes)
+        sf_path.write_bytes(signature_file_bytes)
+
+        cms_result = subprocess.run(
+            [
+                openssl, "cms", "-verify", "-binary", "-inform", "DER",
+                "-in", str(block_path), "-content", str(sf_path),
+                "-noverify", "-out", str(verified_path),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        if cms_result.returncode != 0:
+            raise ValueError(
+                "entry.jar CMS signature is invalid: "
+                + (cms_result.stderr or cms_result.stdout).strip()[:500]
+            )
+
+        cert_result = subprocess.run(
+            [
+                openssl, "pkcs7", "-inform", "DER", "-in", str(block_path),
+                "-print_certs", "-out", str(cert_path),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        if cert_result.returncode != 0:
+            raise ValueError("Could not extract the entry.jar signer certificate")
+        cert_pem = cert_path.read_bytes()
+        if cert_pem.count(b"-----BEGIN CERTIFICATE-----") != 1:
+            raise ValueError("entry.jar must have exactly one signer certificate")
+
+        der_result = subprocess.run(
+            [
+                openssl, "x509", "-in", str(cert_path), "-outform", "DER",
+            ],
+            capture_output=True,
+            timeout=30,
+        )
+        if der_result.returncode != 0 or not der_result.stdout:
+            raise ValueError("Could not decode the entry.jar signer certificate")
+        actual_fingerprint = hashlib.sha256(der_result.stdout).hexdigest()
+        expected = re.sub(r"[^0-9a-f]", "", expected_fingerprint.lower())
+        if not expected or not hmac.compare_digest(
+            actual_fingerprint, expected
+        ):
+            raise ValueError("Repository signing fingerprint mismatch")
+
+    data = json.loads(payload_bytes.decode("utf-8"))
+    if not isinstance(data, dict) or not isinstance(data.get("index"), dict):
+        raise ValueError("Signed entry.json has an unexpected structure")
+    return data
+
+
+def _fetch_fdroid_entry(repo_cfg: dict) -> dict:
+    response = requests.Session().get(repo_cfg["entry_jar_url"], timeout=20)
+    response.raise_for_status()
+    if len(response.content) > MAX_FDROID_ENTRY_JAR_BYTES:
+        raise ValueError("F-Droid entry.jar exceeds the allowed size")
+    return _verify_signed_entry_jar(
+        response.content, repo_cfg["entry_fingerprint"]
+    )
+
+
+def _select_fdroid_index_source(entry: dict, saved_timestamp: int | None) -> dict:
+    """Select the closest available diff after the saved cursor, or use the full index."""
+    diffs = entry.get("diffs") or {}
+    parsed_diffs = []
+    for raw_timestamp, info in diffs.items():
+        try:
+            timestamp = int(raw_timestamp)
+        except (TypeError, ValueError):
+            continue
+        if isinstance(info, dict):
+            parsed_diffs.append((timestamp, info))
+
+    if saved_timestamp is None:
+        eligible = parsed_diffs
+    else:
+        eligible = [
+            (timestamp, info) for timestamp, info in parsed_diffs
+            if timestamp <= saved_timestamp
+        ]
+
+    if eligible:
+        base_timestamp, diff_info = max(eligible, key=lambda pair: pair[0])
+        size = int(diff_info.get("size") or 0)
+        digest = str(diff_info.get("sha256") or "").lower().removeprefix("sha256:")
+        if (
+            diff_info.get("name")
+            and 0 < size <= MAX_FDROID_DIFF_BYTES
+            and re.fullmatch(r"[0-9a-f]{64}", digest)
+        ):
+            return {
+                "name": diff_info["name"],
+                "sha256": digest,
+                "size": size,
+                "base_timestamp": base_timestamp,
+                "is_full_index": False,
+            }
+
+    index_info = entry.get("index") or {}
+    index_size = int(index_info.get("size") or 0)
+    index_digest = str(index_info.get("sha256") or "").lower().removeprefix("sha256:")
+    if (
+        not index_info.get("name")
+        or not 0 < index_size <= MAX_FDROID_INDEX_BYTES
+        or not re.fullmatch(r"[0-9a-f]{64}", index_digest)
+    ):
+        raise ValueError("No usable signed F-Droid diff or SHA-256-verified full index is available")
+    return {
+        "name": index_info["name"],
+        "sha256": index_digest,
+        "size": index_size,
+        "base_timestamp": None,
+        "is_full_index": True,
+    }
 
 
 def _store_fdroid_rss_item(
@@ -701,6 +938,7 @@ def _store_fdroid_rss_item(
     pkg: str,
     meta: dict,
     added_ms: int,
+    notification_sent: bool = True,
 ) -> None:
     title = _pick_localized(meta.get("name")) or pkg
     summary = _pick_localized(meta.get("summary"))
@@ -713,58 +951,79 @@ def _store_fdroid_rss_item(
          for cfg in FDROID_REPOS if cfg["key"] == key),
         f"https://f-droid.org/packages/{pkg}/",
     )
-    state["seen"][f"rss:{key}:{pkg}"] = {
+    item_id = f"rss:{key}:{pkg}"
+    record = state["seen"].setdefault(item_id, {})
+    record.update({
         "title": title,
         "link": link,
         "desc": desc,
         "source": label,
         "first_seen": published,
         "published": published,
-    }
+    })
+    record.setdefault("notification_sent", notification_sent)
 
-def process_fdroid_repo(repo_cfg: dict, state: dict, posted_set: set[str]) -> tuple[int, int]:
-    """Fetches strictly newly added Android free apps from an F-Droid v2 repo via incremental diff JSON.
-    Returns (new_count, sent_count). Never re-sends already-posted apps.
-    """
+
+def process_fdroid_repo(
+    repo_cfg: dict, state: dict, posted_set: set[str]
+) -> tuple[int, int]:
+    """Ingest new app additions from a verified diff, falling back to the full index."""
     key = repo_cfg["key"]
     label = repo_cfg["label"]
     fd_state = state.setdefault("fdroid_state", {})
-    repo_state = fd_state.setdefault(key, {"last_added_ms": None, "seen_pkgs": []})
-    last_added_ms = repo_state.get("last_added_ms")
+    repo_state = fd_state.setdefault(
+        key, {"last_added_ms": None, "last_index_timestamp": None, "seen_pkgs": []}
+    )
+    raw_last_added = repo_state.get("last_added_ms")
+    last_added_ms = int(raw_last_added) if raw_last_added is not None else None
+    raw_index_timestamp = repo_state.get("last_index_timestamp")
+    saved_index_timestamp = (
+        int(raw_index_timestamp)
+        if raw_index_timestamp is not None
+        else last_added_ms
+    )
     seen_pkgs = set(repo_state.get("seen_pkgs", []))
 
     try:
-        entry = _fetch_json(repo_cfg["entry_url"], timeout=20)
+        entry = _fetch_fdroid_entry(repo_cfg)
+        index_timestamp = int(entry["timestamp"])
+        source = _select_fdroid_index_source(entry, saved_index_timestamp)
+        source_url = (
+            f"{repo_cfg['repo_base'].rstrip('/')}/"
+            f"{source['name'].lstrip('/')}"
+        )
+        data = _fetch_json(
+            source_url,
+            timeout=60 if source["is_full_index"] else 30,
+            expected_sha256=source.get("sha256"),
+            max_bytes=(
+                MAX_FDROID_INDEX_BYTES
+                if source["is_full_index"]
+                else MAX_FDROID_DIFF_BYTES
+            ),
+        )
     except Exception as e:
-        print(f"[{label}] Failed to fetch entry.json: {e}")
+        print(f"[{label}] Failed to fetch or verify repository index: {e}")
         return 0, 0
 
-    diffs = entry.get("diffs") or {}
-    if not diffs:
-        print(f"[{label}] No incremental diffs available in entry.json.")
+    packages = data.get("packages") or {}
+    if not isinstance(packages, dict):
+        print(f"[{label}] Repository index contains an invalid packages section.")
         return 0, 0
 
-    # Pick the newest (smallest) diff file relative to current index timestamp
-    diff_items = sorted(diffs.items(), key=lambda kv: int(kv[0]))
-    base_ts_str, diff_info = diff_items[-1]
-    base_ts = int(base_ts_str)
-    diff_name = diff_info.get("name", "")
-    diff_size = int(diff_info.get("size") or 0)
-    if not diff_name or diff_size > 15_000_000:
-        print(f"[{label}] Skipping diff {diff_name} (size={diff_size}).")
-        return 0, 0
+    # On a first run, avoid alerting for existing apps. If a full index is needed,
+    # use a 30-day baseline rather than enqueueing the entire historical catalogue.
+    if last_added_ms is None:
+        baseline = (
+            source["base_timestamp"]
+            if source["base_timestamp"] is not None
+            else index_timestamp - 30 * 24 * 60 * 60 * 1000
+        )
+    else:
+        baseline = last_added_ms
 
-    diff_url = f"{repo_cfg['repo_base'].rstrip('/')}/{diff_name.lstrip('/')}"
-    try:
-        diff = _fetch_json(diff_url, timeout=30, expected_sha256=diff_info.get("sha256"))
-    except Exception as e:
-        print(f"[{label}] Failed to fetch diff {diff_url}: {e}")
-        return 0, 0
-
-    packages = diff.get("packages") or {}
     candidates = []
     max_added_seen = last_added_ms or 0
-
     for pkg, pdata in packages.items():
         if not isinstance(pdata, dict):
             continue
@@ -775,67 +1034,126 @@ def process_fdroid_repo(repo_cfg: dict, state: dict, posted_set: set[str]) -> tu
         if not isinstance(added, (int, float)):
             continue
         added_ms = int(added)
-        if added_ms > max_added_seen:
-            max_added_seen = added_ms
-        # Only truly newly added apps (not updates to older apps)
-        if added_ms < base_ts:
+        max_added_seen = max(max_added_seen, added_ms)
+        if added_ms <= baseline:
             continue
         candidates.append((added_ms, pkg, meta))
 
-    candidates.sort(key=lambda x: x[0])
-
-    # Backfill RSS metadata for recent additions already tracked by the previous watcher.
-    # This does not send alerts or change the notification deduplication state.
+    candidates.sort(key=lambda item: (item[0], item[1]))
+    new_count = 0
     for added_ms, pkg, meta in candidates:
-        if pkg in seen_pkgs or f"{key}:{pkg}" in posted_set:
-            _store_fdroid_rss_item(state, key, label, pkg, meta, added_ms)
+        item_id = f"rss:{key}:{pkg}"
+        already_tracked = (
+            pkg in seen_pkgs
+            or f"{key}:{pkg}" in posted_set
+            or item_id in state["seen"]
+        )
+        should_notify = last_added_ms is not None and not already_tracked
+        _store_fdroid_rss_item(
+            state,
+            key,
+            label,
+            pkg,
+            meta,
+            added_ms,
+            notification_sent=not should_notify,
+        )
+        seen_pkgs.add(pkg)
+        posted_set.add(f"{key}:{pkg}")
+        if should_notify:
+            new_count += 1
 
-    # Cold start: record watermark and mark existing recent apps seen without spamming Telegram
-    if last_added_ms is None:
-        for added_ms, pkg, meta in candidates:
-            seen_pkgs.add(pkg)
-            posted_set.add(f"{key}:{pkg}")
-            _store_fdroid_rss_item(state, key, label, pkg, meta, added_ms)
-        repo_state["last_added_ms"] = max_added_seen if max_added_seen > 0 else base_ts
-        repo_state["seen_pkgs"] = sorted(seen_pkgs)[-5000:]
-        print(f"[{label}] Cold start: initialized watermark at {repo_state['last_added_ms']} ({len(candidates)} baseline apps skipped).")
-        return 0, 0
+    # The repository cursor advances after the signed index/diff is ingested.
+    # Failed Telegram sends remain durable pending records in state["seen"].
+    repo_state["last_added_ms"] = max_added_seen if max_added_seen > 0 else last_added_ms
+    repo_state["last_index_timestamp"] = index_timestamp
+    repo_state["seen_pkgs"] = sorted(seen_pkgs)[-5000:]
 
-    new_apps = [
-        (added_ms, pkg, meta)
-        for added_ms, pkg, meta in candidates
-        if added_ms > last_added_ms and pkg not in seen_pkgs and f"{key}:{pkg}" not in posted_set
-    ]
+    print(
+        f"[{label}] {'full index' if source['is_full_index'] else 'diff'} "
+        f"at {index_timestamp}: {len(candidates)} additions, {new_count} new."
+    )
+    return new_count, 0
+
+
+def send_pending_notifications(
+    state: dict,
+    posted_set: set[str],
+    limit: int = MAX_PENDING_NOTIFICATIONS_PER_RUN,
+) -> int:
+    """Deliver queued alerts independently of RSS ingestion and retain failures."""
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+        pending = sum(
+            1 for info in state.get("seen", {}).values()
+            if info.get("notification_sent") is False
+        )
+        if pending:
+            print(f"Telegram is not configured; {pending} notifications remain pending.")
+        return 0
 
     sent_count = 0
-    failed_added_ms = []
-    for added_ms, pkg, meta in new_apps:
-        _store_fdroid_rss_item(state, key, label, pkg, meta, added_ms)
-        title = _pick_localized(meta.get("name")) or pkg
-        summary = _pick_localized(meta.get("summary"))
-        description = _pick_localized(meta.get("description"))
-        desc = summary or re.sub(r"<[^>]+>", " ", description)
-        desc = re.sub(r"\s+", " ", desc).strip()
-        link = repo_cfg["page_url_template"].format(pkg=pkg)
-
-        message = f"{format_telegram_message(title, link, desc)}\n\n<i>{escape(label)}</i>"
-        reply_markup = build_direct_link_markup(link)
+    pending = [
+        (item_id, info)
+        for item_id, info in state.get("seen", {}).items()
+        if info.get("notification_sent") is False
+    ]
+    for item_id, info in pending[:limit]:
+        source = info.get("source", "AlternativeTo")
+        title = info.get("title") or "New Android app"
+        link = info.get("link") or BASE_URL
+        desc = info.get("desc") or ""
         try:
-            # Clean and minimal for F-Droid / IzzyOnDroid (no zoomed square icons)
-            telegram_send(message, reply_markup=reply_markup, disable_web_page_preview=False)
-            seen_pkgs.add(pkg)
-            posted_set.add(f"{key}:{pkg}")
-            sent_count += 1
+            reply_markup = build_direct_link_markup(link)
+            if source == "AlternativeTo":
+                photo_url, page_desc = fetch_page_preview_and_description(link)
+                if page_desc and (
+                    not desc or desc.endswith(("...", "…")) or len(page_desc) > len(desc)
+                ):
+                    desc = page_desc
+                message = format_telegram_message(title, link, desc)
+                if photo_url:
+                    try:
+                        telegram_send_photo(photo_url, message, reply_markup=reply_markup)
+                    except Exception as e:
+                        print(f"sendPhoto failed for {title} ({e}); falling back to sendMessage")
+                        telegram_send(message, reply_markup=reply_markup)
+                else:
+                    telegram_send(message, reply_markup=reply_markup)
+            elif source in ("F-Droid", "IzzyOnDroid"):
+                message = (
+                    f"{format_telegram_message(title, link, desc)}"
+                    f"\n\n<i>{escape(source)}</i>"
+                )
+                telegram_send(
+                    message,
+                    reply_markup=reply_markup,
+                    disable_web_page_preview=False,
+                )
+            else:
+                continue
         except Exception as e:
-            failed_added_ms.append(added_ms)
-            print(f"[{label}] Failed to send Telegram alert for {title} ({pkg}): {e}")
+            print(f"Failed to send pending Telegram alert for {title}: {e}")
+            break
 
-    repo_state["last_added_ms"] = _next_fdroid_watermark(
-        int(last_added_ms), int(max_added_seen), failed_added_ms
-    )
-    repo_state["seen_pkgs"] = sorted(seen_pkgs)[-5000:]
-    print(f"[{label}] checked {len(candidates)} recent adds, {len(new_apps)} new, {sent_count} sent.")
-    return len(new_apps), sent_count
+        info["notification_sent"] = True
+        if source == "AlternativeTo":
+            posted_set.add(item_id)
+        elif item_id.startswith("rss:"):
+            parts = item_id.split(":", 2)
+            if len(parts) == 3:
+                repo_key, pkg = parts[1], parts[2]
+                posted_set.add(f"{repo_key}:{pkg}")
+                repo_state = state.setdefault("fdroid_state", {}).setdefault(
+                    repo_key, {"seen_pkgs": []}
+                )
+                seen = set(repo_state.get("seen_pkgs", []))
+                seen.add(pkg)
+                repo_state["seen_pkgs"] = sorted(seen)[-5000:]
+        sent_count += 1
+
+    if sent_count:
+        print(f"Telegram delivered {sent_count} pending notification(s).")
+    return sent_count
 
 
 def send_test_alert() -> None:
@@ -931,58 +1249,22 @@ def main() -> None:
         if item["id"] not in state["seen"] and item["id"] not in posted_set
     ]
 
-    # Send alerts if there are new items and it's not a cold start
-    sent_count = 0
+    # Persist feed entries first; Telegram delivery is an independent retryable queue.
     if new_items:
+        now_iso = datetime.now(timezone.utc).isoformat()
+        for item in new_items:
+            state["seen"][item["id"]] = {
+                "title": item["title"],
+                "link": item["link"],
+                "first_seen": now_iso,
+                "published": now_iso,
+                "desc": item.get("desc", ""),
+                "source": "AlternativeTo",
+                "notification_sent": is_cold_start,
+            }
+            posted_set.add(item["id"])
         if is_cold_start:
-            now_iso = datetime.now(timezone.utc).isoformat()
-            for item in new_items:
-                state["seen"][item["id"]] = {
-                    "title": item["title"],
-                    "link": item["link"],
-                    "first_seen": now_iso,
-                    "published": now_iso,
-                    "desc": item.get("desc", ""),
-                    "source": "AlternativeTo",
-                }
-                posted_set.add(item["id"])
-            print("Cold start detected. Saved items to JSON without sending Telegram alerts.")
-        else:
-            for item in new_items:
-                link = item["link"]
-                photo_url, page_desc = fetch_page_preview_and_description(link)
-                card_desc = (item.get("desc") or "").strip()
-                if page_desc and (
-                    not card_desc
-                    or card_desc.endswith(("...", "…"))
-                    or len(page_desc) > len(card_desc)
-                ):
-                    desc = page_desc
-                else:
-                    desc = card_desc
-                message = format_telegram_message(item["title"], link, desc)
-                try:
-                    reply_markup = build_direct_link_markup(link)
-                    if photo_url:
-                        try:
-                            telegram_send_photo(photo_url, message, reply_markup=reply_markup)
-                        except Exception as e:
-                            print(f"sendPhoto failed for {item['title']} ({e}), falling back to sendMessage")
-                            telegram_send(message, reply_markup=reply_markup)
-                    else:
-                        telegram_send(message, reply_markup=reply_markup)
-                    state["seen"][item["id"]] = {
-                        "title": item["title"],
-                        "link": item["link"],
-                        "first_seen": datetime.now(timezone.utc).isoformat(),
-                        "published": datetime.now(timezone.utc).isoformat(),
-                        "desc": item.get("desc", ""),
-                        "source": "AlternativeTo",
-                    }
-                    posted_set.add(item["id"])
-                    sent_count += 1
-                except Exception as e:
-                    print(f"Failed to send Telegram alert for {item['title']}: {e}")
+            print("Cold start detected. Saved baseline items without Telegram alerts.")
 
     # Also check F-Droid & IzzyOnDroid for newly added free Android apps
     extra_new = 0
@@ -994,6 +1276,9 @@ def main() -> None:
             extra_sent += n_sent
         except Exception as e:
             print(f"[{repo_cfg['label']}] Unexpected error: {e}")
+
+    # Telegram delivery must never decide whether an item is published in RSS.
+    sent_count = send_pending_notifications(state, posted_set)
 
     # Persist permanent dedup IDs (cap at last 10,000 entries to keep JSON compact)
     state["posted_ids"] = sorted(posted_set)[-10000:]
@@ -1011,7 +1296,7 @@ def main() -> None:
         state["last_checked"] = datetime.now(timezone.utc).isoformat()
     save_data(state)
 
-    print(f"done: AlternativeTo={len(items)} free ({len(new_items)} new, {sent_count} sent) | F-Droid/IzzyOnDroid=({extra_new} new, {extra_sent} sent)")
+    print(f"done: AlternativeTo={len(items)} free ({len(new_items)} new) | F-Droid/IzzyOnDroid=({extra_new} new) | Telegram={sent_count} sent")
 
 
 if __name__ == "__main__":

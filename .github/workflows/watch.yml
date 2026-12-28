@@ -30,6 +30,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -58,7 +60,28 @@ jobs:
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add watcher.json
           git rm -f --ignore-unmatch watcher.db watcher.db.bak
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update watcher state [skip ci]" && git push)
+
+          if ! git diff --quiet || ! git diff --staged --quiet; then
+            git commit -m "chore: update watcher state [skip ci]"
+            for attempt in 1 2 3 4 5; do
+              git fetch --prune origin main
+              git rebase origin/main
+
+              if git push origin HEAD:main; then
+                echo "Watcher state commit pushed."
+                break
+              fi
+
+              if [ "$attempt" -eq 5 ]; then
+                echo "::error::Unable to push watcher state after five fast-forward attempts." >&2
+                exit 1
+              fi
+              echo "Remote main advanced; retrying watcher state push (attempt $attempt/5)."
+              sleep "$((attempt * 2))"
+            done
+          else
+            echo "Watcher state unchanged."
+          fi
 
       - name: Configure Pages
         if: inputs.test_send != true
