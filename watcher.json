@@ -1,114 +1,6 @@
 {
-  "last_checked": "2026-12-28T22:46:28.012886+00:00",
+  "last_checked": "2026-12-29T08:59:33.730149+00:00",
   "seen": {
-    "https://alternativeto.net/software/bad-habit-tracker-freedom/about/|Bad Habit Tracker - Freedom": {
-      "title": "Bad Habit Tracker - Freedom",
-      "link": "https://alternativeto.net/software/bad-habit-tracker-freedom/about/",
-      "first_seen": "2026-11-29T06:21:36.453232+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/paperpilot-by-krushnavardhanreddy/about/|PaperPilot by KrushnaVardhanReddy": {
-      "title": "PaperPilot by KrushnaVardhanReddy",
-      "link": "https://alternativeto.net/software/paperpilot-by-krushnavardhanreddy/about/",
-      "first_seen": "2026-11-29T06:21:36.453249+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/upi-payment-alert/about/|UPI Payment Alert": {
-      "title": "UPI Payment Alert",
-      "link": "https://alternativeto.net/software/upi-payment-alert/about/",
-      "first_seen": "2026-11-29T06:21:36.453252+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/litefin/about/|Litefin": {
-      "title": "Litefin",
-      "link": "https://alternativeto.net/software/litefin/about/",
-      "first_seen": "2026-11-29T06:21:36.453254+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/bkey/about/|bkey": {
-      "title": "bkey",
-      "link": "https://alternativeto.net/software/bkey/about/",
-      "first_seen": "2026-11-29T06:21:36.453256+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/one-player/about/|One Player": {
-      "title": "One Player",
-      "link": "https://alternativeto.net/software/one-player/about/",
-      "first_seen": "2026-11-29T06:21:36.453258+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/devswitch/about/|DevSwitch": {
-      "title": "DevSwitch",
-      "link": "https://alternativeto.net/software/devswitch/about/",
-      "first_seen": "2026-11-29T06:21:36.453260+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/blurto/about/|Blurto": {
-      "title": "Blurto",
-      "link": "https://alternativeto.net/software/blurto/about/",
-      "first_seen": "2026-11-29T06:21:36.453264+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/calana/about/|Calana": {
-      "title": "Calana",
-      "link": "https://alternativeto.net/software/calana/about/",
-      "first_seen": "2026-11-29T06:21:36.453267+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/shift-app/about/|Shift App": {
-      "title": "Shift App",
-      "link": "https://alternativeto.net/software/shift-app/about/",
-      "first_seen": "2026-11-29T06:21:36.453269+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/prosto-browser/about/|Prosto Browser": {
-      "title": "Prosto Browser",
-      "link": "https://alternativeto.net/software/prosto-browser/about/",
-      "first_seen": "2026-11-29T06:21:36.453270+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/kurocat/about/|KuroCat": {
-      "title": "KuroCat",
-      "link": "https://alternativeto.net/software/kurocat/about/",
-      "first_seen": "2026-11-29T06:21:36.453272+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/notes-by-webforgelabs/about/|Notes by Webforgelabs": {
-      "title": "Notes by Webforgelabs",
-      "link": "https://alternativeto.net/software/notes-by-webforgelabs/about/",
-      "first_seen": "2026-11-29T06:21:36.453274+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/trydesk/about/|TryDesk": {
-      "title": "TryDesk",
-      "link": "https://alternativeto.net/software/trydesk/about/",
-      "first_seen": "2026-11-29T06:21:36.453275+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/office-werkstatt/about/|Office Werkstatt": {
-      "title": "Office Werkstatt",
-      "link": "https://alternativeto.net/software/office-werkstatt/about/",
-      "first_seen": "2026-11-29T06:21:36.453277+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/inkvoice-invoicing/about/|Inkvoice Invoicing": {
-      "title": "Inkvoice Invoicing",
-      "link": "https://alternativeto.net/software/inkvoice-invoicing/about/",
-      "first_seen": "2026-11-29T06:21:36.453279+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/cera/about/|Cera": {
-      "title": "Cera",
-      "link": "https://alternativeto.net/software/cera/about/",
-      "first_seen": "2026-11-29T06:21:36.453280+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/nova-ai/about/|Nova AI": {
-      "title": "Nova AI",
-      "link": "https://alternativeto.net/software/nova-ai/about/",
-      "first_seen": "2026-11-29T06:21:36.453282+00:00",
-      "source": "AlternativeTo"
-    },
     "https://alternativeto.net/software/specsy/about/|Specsy": {
       "title": "Specsy",
       "link": "https://alternativeto.net/software/specsy/about/",
@@ -2773,7 +2665,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:26:44+00:00",
       "published": "2026-12-27T16:26:44+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:com.gooseberrydevelopment.pinepods": {
       "title": "com.gooseberrydevelopment.pinepods",
@@ -2782,7 +2674,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:27:04+00:00",
       "published": "2026-12-27T16:27:04+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:com.hjiangsu.thunder": {
       "title": "com.hjiangsu.thunder",
@@ -2791,7 +2683,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:27:06+00:00",
       "published": "2026-12-27T16:27:06+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:com.iiordanov.freeaRDP": {
       "title": "com.iiordanov.freeaRDP",
@@ -2800,7 +2692,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:27:10+00:00",
       "published": "2026-12-27T16:27:10+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:com.likhithpraveenk.storii": {
       "title": "com.likhithpraveenk.storii",
@@ -2809,7 +2701,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:27:21+00:00",
       "published": "2026-12-27T16:27:21+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:com.maelchiotti.localmaterialnotes": {
       "title": "com.maelchiotti.localmaterialnotes",
@@ -2818,7 +2710,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:27:24+00:00",
       "published": "2026-12-27T16:27:24+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:com.maxrave.simpmusic": {
       "title": "com.maxrave.simpmusic",
@@ -2827,7 +2719,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:27:27+00:00",
       "published": "2026-12-27T16:27:27+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:com.oksigenia.oksigenia_sos": {
       "title": "com.oksigenia.oksigenia_sos",
@@ -2836,7 +2728,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:27:29+00:00",
       "published": "2026-12-27T16:27:29+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:com.phoebesoftware.xrooster": {
       "title": "com.phoebesoftware.xrooster",
@@ -2845,7 +2737,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:27:33+00:00",
       "published": "2026-12-27T16:27:33+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:com.serranoie.app.minus": {
       "title": "com.serranoie.app.minus",
@@ -2854,7 +2746,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:27:42+00:00",
       "published": "2026-12-27T16:27:42+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:com.shub39.dharmik.online": {
       "title": "com.shub39.dharmik.online",
@@ -2863,7 +2755,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:27:43+00:00",
       "published": "2026-12-27T16:27:43+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:com.vivi.vivimusic": {
       "title": "com.vivi.vivimusic",
@@ -2872,7 +2764,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:27:55+00:00",
       "published": "2026-12-27T16:27:55+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:com.vpnhood.client.android.web": {
       "title": "com.vpnhood.client.android.web",
@@ -2881,7 +2773,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:27:56+00:00",
       "published": "2026-12-27T16:27:56+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:dev.djara.wafrn_rn": {
       "title": "dev.djara.wafrn_rn",
@@ -2890,7 +2782,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:28:13+00:00",
       "published": "2026-12-27T16:28:13+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:dev.zwander.peertuberedirect": {
       "title": "dev.zwander.peertuberedirect",
@@ -2899,7 +2791,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:28:22+00:00",
       "published": "2026-12-27T16:28:22+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:eu.faircode.email": {
       "title": "eu.faircode.email",
@@ -2908,7 +2800,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:28:28+00:00",
       "published": "2026-12-27T16:28:28+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:io.github.friesi23.mhabit": {
       "title": "io.github.friesi23.mhabit",
@@ -2917,7 +2809,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:28:34+00:00",
       "published": "2026-12-27T16:28:34+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:it.fast4x.riplay": {
       "title": "it.fast4x.riplay",
@@ -2926,7 +2818,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:28:41+00:00",
       "published": "2026-12-27T16:28:41+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:net.rpdev.opentodolist": {
       "title": "net.rpdev.opentodolist",
@@ -2935,7 +2827,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:28:48+00:00",
       "published": "2026-12-27T16:28:48+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:org.fossify.documents": {
       "title": "Fossify Documents",
@@ -2944,7 +2836,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:28:52+00:00",
       "published": "2026-12-27T16:28:52+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:org.kiwix.kiwixmobile.standalone": {
       "title": "org.kiwix.kiwixmobile.standalone",
@@ -3025,6 +2917,69 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:29:19+00:00",
       "published": "2026-12-27T16:29:19+00:00",
+      "notification_sent": false
+    },
+    "https://alternativeto.net/software/cuebot/about/|Cuebot": {
+      "title": "Cuebot",
+      "link": "https://alternativeto.net/software/cuebot/about/",
+      "first_seen": "2026-12-29T08:58:38.892970+00:00",
+      "published": "2026-12-29T08:58:38.892970+00:00",
+      "desc": "Open-source stream automation for Twitch, YouTube, Kick and Rumble, with actions and triggers, text-to-speech, chat moderation and OBS control on Windows, macOS and Linux.",
+      "source": "AlternativeTo",
+      "notification_sent": false
+    },
+    "https://alternativeto.net/software/walletstack/about/|WalletStack": {
+      "title": "WalletStack",
+      "link": "https://alternativeto.net/software/walletstack/about/",
+      "first_seen": "2026-12-29T08:58:38.892970+00:00",
+      "published": "2026-12-29T08:58:38.892970+00:00",
+      "desc": "WalletStack shows what all your self-custody crypto wallets hold in one place: a grand total, a total for each wallet and a total for each coin, in US dollars, UAE dirhams or nine other currencies.",
+      "source": "AlternativeTo",
+      "notification_sent": false
+    },
+    "https://alternativeto.net/software/yourplace/about/|YourPlace": {
+      "title": "YourPlace",
+      "link": "https://alternativeto.net/software/yourplace/about/",
+      "first_seen": "2026-12-29T08:58:38.892970+00:00",
+      "published": "2026-12-29T08:58:38.892970+00:00",
+      "desc": "Share photo carousels with mutual friends in a chronological feed that updates every Monday, without ads, likes, comments, or messaging.",
+      "source": "AlternativeTo",
+      "notification_sent": false
+    },
+    "https://alternativeto.net/software/inling-browser/about/|Inling Browser": {
+      "title": "Inling Browser",
+      "link": "https://alternativeto.net/software/inling-browser/about/",
+      "first_seen": "2026-12-29T08:58:38.892970+00:00",
+      "published": "2026-12-29T08:58:38.892970+00:00",
+      "desc": "Ad-free mobile browser with Chrome & Firefox extensions, userscripts, encrypted sync, and optional bring-your-own-key AI.",
+      "source": "AlternativeTo",
+      "notification_sent": false
+    },
+    "https://alternativeto.net/software/duetrace/about/|DueTrace": {
+      "title": "DueTrace",
+      "link": "https://alternativeto.net/software/duetrace/about/",
+      "first_seen": "2026-12-29T08:58:38.892970+00:00",
+      "published": "2026-12-29T08:58:38.892970+00:00",
+      "desc": "DueTrace is a shared ledger for two people. One person records an entry, and the other accepts or rejects it. An entry counts in the balance after it is accepted, and then neither side can change it.",
+      "source": "AlternativeTo",
+      "notification_sent": false
+    },
+    "https://alternativeto.net/software/fenek-launcher/about/|Fenek Launcher": {
+      "title": "Fenek Launcher",
+      "link": "https://alternativeto.net/software/fenek-launcher/about/",
+      "first_seen": "2026-12-29T08:58:38.892970+00:00",
+      "published": "2026-12-29T08:58:38.892970+00:00",
+      "desc": "Launch Minecraft Java releases and snapshots with automatic Java setup, a mod catalog, and code-based world sharing across desktop and Android.",
+      "source": "AlternativeTo",
+      "notification_sent": false
+    },
+    "https://alternativeto.net/software/universos/about/|Universos": {
+      "title": "Universos",
+      "link": "https://alternativeto.net/software/universos/about/",
+      "first_seen": "2026-12-29T08:58:38.892970+00:00",
+      "published": "2026-12-29T08:58:38.892970+00:00",
+      "desc": "Universos is a writing app for novelists and game masters that keeps the manuscript and the world wiki in the same place.",
+      "source": "AlternativeTo",
       "notification_sent": false
     }
   },
@@ -3173,6 +3128,7 @@
     "https://alternativeto.net/software/coreel/about/|coReel",
     "https://alternativeto.net/software/coucou/about/|Coucou",
     "https://alternativeto.net/software/craterwd/about/|CrateRWD",
+    "https://alternativeto.net/software/cuebot/about/|Cuebot",
     "https://alternativeto.net/software/cueverse/about/|CueVerse",
     "https://alternativeto.net/software/cyberstream/about/|Cyberstream",
     "https://alternativeto.net/software/datalyst/about/|Datalyst",
@@ -3193,6 +3149,7 @@
     "https://alternativeto.net/software/dosetrace/about/|DoseTrace",
     "https://alternativeto.net/software/dosya-cloud-storage/about/|Dosya Cloud Storage",
     "https://alternativeto.net/software/dozumo/about/|Dozumo",
+    "https://alternativeto.net/software/duetrace/about/|DueTrace",
     "https://alternativeto.net/software/dynageocoder/about/|DynaGeocoder",
     "https://alternativeto.net/software/earnfm/about/|EarnFM",
     "https://alternativeto.net/software/emberslate/about/|emberslate",
@@ -3201,6 +3158,7 @@
     "https://alternativeto.net/software/expiria/about/|Expiria",
     "https://alternativeto.net/software/exxpanse-player/about/|exXpanse Player",
     "https://alternativeto.net/software/familygoal/about/|FamilyGoal",
+    "https://alternativeto.net/software/fenek-launcher/about/|Fenek Launcher",
     "https://alternativeto.net/software/flica/about/|Flica",
     "https://alternativeto.net/software/flightdex/about/|FlightDex",
     "https://alternativeto.net/software/flippy-ai-pdf-and-epub-reader/about/|Flippy: AI PDF & EPUB Reader",
@@ -3247,6 +3205,7 @@
     "https://alternativeto.net/software/industrial-kiosk-browser/about/|Industrial Kiosk Browser",
     "https://alternativeto.net/software/indyx/about/|Indyx",
     "https://alternativeto.net/software/inkvoice-invoicing/about/|Inkvoice Invoicing",
+    "https://alternativeto.net/software/inling-browser/about/|Inling Browser",
     "https://alternativeto.net/software/innerascent/about/|InnerAscent",
     "https://alternativeto.net/software/interviewprepnotes/about/|InterviewPrepNotes",
     "https://alternativeto.net/software/intimate-sync/about/|Intimate Sync",
@@ -3462,6 +3421,7 @@
     "https://alternativeto.net/software/umpub/about/|umpub",
     "https://alternativeto.net/software/umtuba/about/|UMTUBA",
     "https://alternativeto.net/software/unimetype/about/|UnimeType",
+    "https://alternativeto.net/software/universos/about/|Universos",
     "https://alternativeto.net/software/uooda/about/|Uooda",
     "https://alternativeto.net/software/upi-payment-alert/about/|UPI Payment Alert",
     "https://alternativeto.net/software/upnext-brief/about/|UpNext Brief",
@@ -3483,6 +3443,7 @@
     "https://alternativeto.net/software/vprava-gym-workout-tracker/about/|VPRAVA",
     "https://alternativeto.net/software/wabi/about/|Wabi",
     "https://alternativeto.net/software/wagbook/about/|Wagbook",
+    "https://alternativeto.net/software/walletstack/about/|WalletStack",
     "https://alternativeto.net/software/wardterm/about/|Wardterm",
     "https://alternativeto.net/software/watermarkly/about/|Watermarkly",
     "https://alternativeto.net/software/wavvy-tv-plus/about/|Wavvy TV Plus",
@@ -3498,6 +3459,7 @@
     "https://alternativeto.net/software/xpdf-sign-convert-ocr-fax/about/|xPDF: Sign, Convert, OCR, Fax",
     "https://alternativeto.net/software/xuyan-voice-memos/about/|Xuyan",
     "https://alternativeto.net/software/y2k-chat/about/|Y2K Chat",
+    "https://alternativeto.net/software/yourplace/about/|YourPlace",
     "https://alternativeto.net/software/yzbb-your-zero-based-budget/about/|YZBB",
     "https://alternativeto.net/software/zenvy/about/|Zenvy",
     "https://alternativeto.net/software/zeus-field-service/about/|Zeus Field Service",
