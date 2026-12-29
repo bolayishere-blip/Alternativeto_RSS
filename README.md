@@ -13,7 +13,7 @@ A scheduled Python watcher that collects newly listed Android apps from Alternat
 - Retries failed Telegram notifications from persisted state without removing their RSS entries.
 - Publishes up to 100 recent entries from all three sources in dist/feed.xml.
 - Publishes a landing page at dist/index.html.
-- Sends every pending Telegram notification in each run when both bot secrets are configured, with no fixed per-run item cap; RSS publishing does not depend on Telegram availability.
+- Sends every pending Telegram notification in each run when both bot secrets are configured, with no fixed per-run item cap and a 3.1-second pause between messages to stay below Telegram per-chat rate limits; RSS publishing does not depend on Telegram availability.
 
 ## Deploy with GitHub Actions
 

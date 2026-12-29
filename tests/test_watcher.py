@@ -221,10 +221,14 @@ class WatcherTests(unittest.TestCase):
         with patch.object(app, "TELEGRAM_BOT_TOKEN", "test-token"), \
              patch.object(app, "TELEGRAM_CHAT_ID", "test-chat"), \
              patch.object(app, "fetch_page_preview_and_description", return_value=("", "")), \
-             patch.object(app, "telegram_send") as send_message:
+             patch.object(app, "telegram_send") as send_message, \
+             patch.object(app.time, "sleep") as sleep_mock:
             sent = app.send_pending_notifications(state, posted)
 
         self.assertEqual(sent, 25)
+        self.assertEqual(app.TELEGRAM_SEND_INTERVAL_SECONDS, 3.1)
+        self.assertEqual(sleep_mock.call_count, 24)
+        sleep_mock.assert_called_with(app.TELEGRAM_SEND_INTERVAL_SECONDS)
         self.assertEqual(send_message.call_count, 25)
         self.assertTrue(all(info["notification_sent"] for info in state["seen"].values()))
         self.assertEqual(posted, set(state["seen"]))

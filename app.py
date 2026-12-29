@@ -9,6 +9,7 @@ import io
 import subprocess
 import shutil
 import tempfile
+import time
 import zipfile
 from datetime import datetime, timezone, timedelta
 from html import escape
@@ -34,6 +35,7 @@ RSS_DESCRIPTION = os.getenv(
 )
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+TELEGRAM_SEND_INTERVAL_SECONDS = 3.1
 
 ROOT = Path(__file__).resolve().parent
 DIST_DIR = ROOT / "dist"
@@ -1095,7 +1097,10 @@ def send_pending_notifications(
         for item_id, info in state.get("seen", {}).items()
         if info.get("notification_sent") is False
     ]
-    for item_id, info in pending:
+    for index, (item_id, info) in enumerate(pending):
+        if index:
+            time.sleep(TELEGRAM_SEND_INTERVAL_SECONDS)
+
         source = info.get("source", "AlternativeTo")
         title = info.get("title") or "New Android app"
         link = info.get("link") or BASE_URL
