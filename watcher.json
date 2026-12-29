@@ -2593,7 +2593,7 @@
       "source": "F-Droid",
       "first_seen": "2026-12-28T18:31:54.008000+00:00",
       "published": "2026-12-28T18:31:54.008000+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:fdroid:io.github.iamandelib.cyberjuke": {
       "title": "CyberJuke",
@@ -2602,7 +2602,7 @@
       "source": "F-Droid",
       "first_seen": "2026-12-28T18:31:54.008000+00:00",
       "published": "2026-12-28T18:31:54.008000+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:fdroid:io.github.mohamedref.pdfcraft": {
       "title": "PdfCraft X",
@@ -2611,7 +2611,7 @@
       "source": "F-Droid",
       "first_seen": "2026-12-28T18:31:54.008000+00:00",
       "published": "2026-12-28T18:31:54.008000+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:fdroid:io.github.schmidt1024.mahjongpur": {
       "title": "Mahjong Pur",
@@ -2620,7 +2620,7 @@
       "source": "F-Droid",
       "first_seen": "2026-12-28T18:31:54.008000+00:00",
       "published": "2026-12-28T18:31:54.008000+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:fdroid:io.luftaquila.hometty": {
       "title": "hometty - CLI Shell Launcher",
@@ -2629,7 +2629,7 @@
       "source": "F-Droid",
       "first_seen": "2026-12-28T18:31:54.008000+00:00",
       "published": "2026-12-28T18:31:54.008000+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:fdroid:li.mercury.adblocker": {
       "title": "ADBlocker",
@@ -2638,7 +2638,7 @@
       "source": "F-Droid",
       "first_seen": "2026-12-28T18:31:54.008000+00:00",
       "published": "2026-12-28T18:31:54.008000+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:fdroid:lt.oranges.orangtask": {
       "title": "OrangTask",
@@ -2647,7 +2647,7 @@
       "source": "F-Droid",
       "first_seen": "2026-12-28T18:31:54.008000+00:00",
       "published": "2026-12-28T18:31:54.008000+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:fdroid:net.zathu.majestictab": {
       "title": "MajesticTab",
@@ -2656,7 +2656,7 @@
       "source": "F-Droid",
       "first_seen": "2026-12-28T18:31:54.008000+00:00",
       "published": "2026-12-28T18:31:54.008000+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:fdroid:one.whatcoloristhis.offline": {
       "title": "What Color Is This?",
@@ -2665,7 +2665,7 @@
       "source": "F-Droid",
       "first_seen": "2026-12-28T18:31:54.008000+00:00",
       "published": "2026-12-28T18:31:54.008000+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:fdroid:org.schabi.bettertype": {
       "title": "Better Type",
@@ -2674,7 +2674,7 @@
       "source": "F-Droid",
       "first_seen": "2026-12-28T18:31:54.008000+00:00",
       "published": "2026-12-28T18:31:54.008000+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:fdroid:org.vahak.syncme": {
       "title": "SyncMe - WebDAV Cloud Sync",
@@ -2683,7 +2683,7 @@
       "source": "F-Droid",
       "first_seen": "2026-12-28T18:31:54.008000+00:00",
       "published": "2026-12-28T18:31:54.008000+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:fdroid:org.vanbest.zon2": {
       "title": "Zon2",
@@ -2692,7 +2692,7 @@
       "source": "F-Droid",
       "first_seen": "2026-12-28T18:31:54.008000+00:00",
       "published": "2026-12-28T18:31:54.008000+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:fdroid:org.woheller69.medassist": {
       "title": "medAssist",
@@ -2701,7 +2701,7 @@
       "source": "F-Droid",
       "first_seen": "2026-12-28T18:31:54.008000+00:00",
       "published": "2026-12-28T18:31:54.008000+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:fdroid:ru.lavafrai.maiapp": {
       "title": "MAI App",
@@ -2710,7 +2710,7 @@
       "source": "F-Droid",
       "first_seen": "2026-12-28T18:31:54.008000+00:00",
       "published": "2026-12-28T18:31:54.008000+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:fdroid:sh.paseo": {
       "title": "Paseo",
@@ -2719,7 +2719,7 @@
       "source": "F-Droid",
       "first_seen": "2026-12-28T18:31:54.008000+00:00",
       "published": "2026-12-28T18:31:54.008000+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:fdroid:social.aloha.android": {
       "title": "Aloha Social",
@@ -2728,7 +2728,7 @@
       "source": "F-Droid",
       "first_seen": "2026-12-28T18:31:54.008000+00:00",
       "published": "2026-12-28T18:31:54.008000+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:fdroid:su.myt.home": {
       "title": "Home",
@@ -2737,7 +2737,7 @@
       "source": "F-Droid",
       "first_seen": "2026-12-28T18:31:54.008000+00:00",
       "published": "2026-12-28T18:31:54.008000+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:app.comaps": {
       "title": "app.comaps",
@@ -2746,7 +2746,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:26:10+00:00",
       "published": "2026-12-27T16:26:10+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:com.Colota": {
       "title": "com.Colota",
@@ -2755,7 +2755,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:26:18+00:00",
       "published": "2026-12-27T16:26:18+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:com.craxiom.networksurvey": {
       "title": "com.craxiom.networksurvey",
@@ -2764,7 +2764,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:26:38+00:00",
       "published": "2026-12-27T16:26:38+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:com.deniscerri.ytdl": {
       "title": "com.deniscerri.ytdl",
@@ -3533,44 +3533,113 @@
     "izzyondroid:us.materialio.app",
     "izzyondroid:xyz.malkki.neostumbler.fdroid",
     "izzyondroid:xyz.zood.george",
+    "rss:fdroid:app.bramble.mobile",
     "rss:fdroid:app.fourmytravels",
     "rss:fdroid:app.klipino",
+    "rss:fdroid:app.ledgedroid",
+    "rss:fdroid:app.pwhs.universalantisplit",
+    "rss:fdroid:app.splitaudio",
     "rss:fdroid:app.stringlings.fdroid",
     "rss:fdroid:app.texto.sms",
+    "rss:fdroid:app.tithi.pro",
     "rss:fdroid:cc.poppi.scripta",
     "rss:fdroid:com.aipos.chargewatt",
+    "rss:fdroid:com.babybuddypocket.app",
+    "rss:fdroid:com.bodysignal.app",
+    "rss:fdroid:com.cemcakmak.hydrotracker",
     "rss:fdroid:com.deelabs.untisplus",
+    "rss:fdroid:com.designlife.setwork",
     "rss:fdroid:com.devparadise.nook",
+    "rss:fdroid:com.fearmikey.camera",
     "rss:fdroid:com.feathertranskript.app",
     "rss:fdroid:com.flyboybyte.focusfence",
     "rss:fdroid:com.geotagcamera.geotagginglocationonphoto",
     "rss:fdroid:com.github.eylenburg.simpleymd",
     "rss:fdroid:com.imgedt.app",
+    "rss:fdroid:com.lcdcode.shardquorum",
     "rss:fdroid:com.lukestudio.fileencryptor2",
     "rss:fdroid:com.mpx.player",
     "rss:fdroid:com.mudlej.mjgallery",
+    "rss:fdroid:com.princeyadav.grayout",
     "rss:fdroid:com.robertplant.scottishtides",
     "rss:fdroid:com.sepidehmiller.drivetime",
     "rss:fdroid:com.sidhant.brixy",
     "rss:fdroid:com.sidhant.chequeen",
     "rss:fdroid:com.sidhant.dailyword",
     "rss:fdroid:com.sidhant.monohop",
+    "rss:fdroid:com.snooptiger9.bkey",
     "rss:fdroid:com.squishey.stoolsentry",
     "rss:fdroid:com.superdavelab.countersink",
+    "rss:fdroid:com.twkevinzhang.smsforwarder",
     "rss:fdroid:com.webuntis.dashboard",
+    "rss:fdroid:com.zengtao.travelspendplus",
+    "rss:fdroid:de.joeld.partyspiele",
+    "rss:fdroid:de.k3b.android.csvviewer",
     "rss:fdroid:de.thenfold.android",
     "rss:fdroid:dev.daniel.jigsaw",
     "rss:fdroid:dev.sumanth.spd",
+    "rss:fdroid:eu.darken.butler",
+    "rss:fdroid:fr.cooplib.util",
+    "rss:fdroid:fr.lulu.unison",
+    "rss:fdroid:io.github.bonfiglioalessio.openlauncher",
+    "rss:fdroid:io.github.iamandelib.cyberjuke",
     "rss:fdroid:io.github.marvinbaudach.reprise",
+    "rss:fdroid:io.github.mohamedref.pdfcraft",
+    "rss:fdroid:io.github.schmidt1024.mahjongpur",
+    "rss:fdroid:io.luftaquila.hometty",
+    "rss:fdroid:li.mercury.adblocker",
+    "rss:fdroid:lt.oranges.orangtask",
+    "rss:fdroid:net.zathu.majestictab",
     "rss:fdroid:nl.pe1mew.zangbundel.app",
     "rss:fdroid:no.navi.app",
+    "rss:fdroid:one.whatcoloristhis.offline",
     "rss:fdroid:org.chromium.chrome.fdroid",
     "rss:fdroid:org.mensaplan.app",
     "rss:fdroid:org.muslimtechnician.muajjin",
     "rss:fdroid:org.pasteque.client",
+    "rss:fdroid:org.schabi.bettertype",
+    "rss:fdroid:org.vahak.syncme",
+    "rss:fdroid:org.vanbest.zon2",
+    "rss:fdroid:org.woheller69.medassist",
     "rss:fdroid:rocks.pkb.plektra",
+    "rss:fdroid:ru.lavafrai.maiapp",
     "rss:fdroid:run.txtshr.txtshr",
-    "rss:fdroid:xyz.waozi.shovey"
+    "rss:fdroid:sh.paseo",
+    "rss:fdroid:social.aloha.android",
+    "rss:fdroid:su.myt.home",
+    "rss:fdroid:xyz.waozi.shovey",
+    "rss:izzyondroid:app.comaps",
+    "rss:izzyondroid:com.Colota",
+    "rss:izzyondroid:com.craxiom.networksurvey",
+    "rss:izzyondroid:com.deniscerri.ytdl",
+    "rss:izzyondroid:com.gooseberrydevelopment.pinepods",
+    "rss:izzyondroid:com.hjiangsu.thunder",
+    "rss:izzyondroid:com.iiordanov.freeaRDP",
+    "rss:izzyondroid:com.likhithpraveenk.storii",
+    "rss:izzyondroid:com.maelchiotti.localmaterialnotes",
+    "rss:izzyondroid:com.maxrave.simpmusic",
+    "rss:izzyondroid:com.oksigenia.oksigenia_sos",
+    "rss:izzyondroid:com.phoebesoftware.xrooster",
+    "rss:izzyondroid:com.serranoie.app.minus",
+    "rss:izzyondroid:com.shub39.dharmik.online",
+    "rss:izzyondroid:com.vivi.vivimusic",
+    "rss:izzyondroid:com.vpnhood.client.android.web",
+    "rss:izzyondroid:dev.djara.wafrn_rn",
+    "rss:izzyondroid:dev.zwander.peertuberedirect",
+    "rss:izzyondroid:eu.faircode.email",
+    "rss:izzyondroid:io.github.friesi23.mhabit",
+    "rss:izzyondroid:it.fast4x.riplay",
+    "rss:izzyondroid:net.rpdev.opentodolist",
+    "rss:izzyondroid:org.fossify.documents",
+    "rss:izzyondroid:org.kiwix.kiwixmobile.standalone",
+    "rss:izzyondroid:org.tagspaces.mobileapp",
+    "rss:izzyondroid:org.thegandabherunda.openjot",
+    "rss:izzyondroid:pan.alexander.tordnscrypt",
+    "rss:izzyondroid:shub39.momentum",
+    "rss:izzyondroid:tech.dongdongbh.mindwtr",
+    "rss:izzyondroid:us.materialio.app",
+    "rss:izzyondroid:xyz.malkki.neostumbler.fdroid",
+    "rss:izzyondroid:xyz.zood.george"
   ],
   "fdroid_state": {
     "fdroid": {
