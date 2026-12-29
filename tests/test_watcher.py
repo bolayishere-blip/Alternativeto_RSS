@@ -203,6 +203,32 @@ class WatcherTests(unittest.TestCase):
         self.assertIn("alt-id", posted)
         send_message.assert_called_once()
 
+    def test_pending_telegram_notifications_have_no_per_run_item_cap(self):
+        state = {
+            "seen": {
+                f"alt-{index}": {
+                    "title": f"Queued App {index}",
+                    "link": f"https://example.com/app/{index}",
+                    "desc": "A description",
+                    "source": "AlternativeTo",
+                    "notification_sent": False,
+                }
+                for index in range(25)
+            },
+            "fdroid_state": {},
+        }
+        posted = set()
+        with patch.object(app, "TELEGRAM_BOT_TOKEN", "test-token"), \
+             patch.object(app, "TELEGRAM_CHAT_ID", "test-chat"), \
+             patch.object(app, "fetch_page_preview_and_description", return_value=("", "")), \
+             patch.object(app, "telegram_send") as send_message:
+            sent = app.send_pending_notifications(state, posted)
+
+        self.assertEqual(sent, 25)
+        self.assertEqual(send_message.call_count, 25)
+        self.assertTrue(all(info["notification_sent"] for info in state["seen"].values()))
+        self.assertEqual(posted, set(state["seen"]))
+
     def test_missing_telegram_credentials_leave_notifications_pending(self):
         state = {"seen": {"queued": {"notification_sent": False, "source": "AlternativeTo"}}}
         with patch.object(app, "TELEGRAM_BOT_TOKEN", None), \

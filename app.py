@@ -677,7 +677,6 @@ FDROID_REPOS = [
 MAX_FDROID_ENTRY_JAR_BYTES = 1_000_000
 MAX_FDROID_DIFF_BYTES = 15_000_000
 MAX_FDROID_INDEX_BYTES = 150_000_000
-MAX_PENDING_NOTIFICATIONS_PER_RUN = 20
 
 
 def _pick_localized(val) -> str:
@@ -1079,7 +1078,6 @@ def process_fdroid_repo(
 def send_pending_notifications(
     state: dict,
     posted_set: set[str],
-    limit: int = MAX_PENDING_NOTIFICATIONS_PER_RUN,
 ) -> int:
     """Deliver queued alerts independently of RSS ingestion and retain failures."""
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
@@ -1097,7 +1095,7 @@ def send_pending_notifications(
         for item_id, info in state.get("seen", {}).items()
         if info.get("notification_sent") is False
     ]
-    for item_id, info in pending[:limit]:
+    for item_id, info in pending:
         source = info.get("source", "AlternativeTo")
         title = info.get("title") or "New Android app"
         link = info.get("link") or BASE_URL
