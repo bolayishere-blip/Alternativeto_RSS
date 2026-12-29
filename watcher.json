@@ -2845,7 +2845,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:28:56+00:00",
       "published": "2026-12-27T16:28:56+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:org.tagspaces.mobileapp": {
       "title": "org.tagspaces.mobileapp",
@@ -2854,7 +2854,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:29:02+00:00",
       "published": "2026-12-27T16:29:02+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:org.thegandabherunda.openjot": {
       "title": "org.thegandabherunda.openjot",
@@ -2863,7 +2863,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:29:03+00:00",
       "published": "2026-12-27T16:29:03+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:pan.alexander.tordnscrypt": {
       "title": "pan.alexander.tordnscrypt",
@@ -2872,7 +2872,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:29:08+00:00",
       "published": "2026-12-27T16:29:08+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:shub39.momentum": {
       "title": "shub39.momentum",
@@ -2881,7 +2881,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:29:13+00:00",
       "published": "2026-12-27T16:29:13+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:tech.dongdongbh.mindwtr": {
       "title": "tech.dongdongbh.mindwtr",
@@ -2890,7 +2890,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:29:14+00:00",
       "published": "2026-12-27T16:29:14+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:us.materialio.app": {
       "title": "us.materialio.app",
@@ -2899,7 +2899,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:29:16+00:00",
       "published": "2026-12-27T16:29:16+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:xyz.malkki.neostumbler.fdroid": {
       "title": "xyz.malkki.neostumbler.fdroid",
@@ -2908,7 +2908,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:29:18+00:00",
       "published": "2026-12-27T16:29:18+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "rss:izzyondroid:xyz.zood.george": {
       "title": "xyz.zood.george",
@@ -2917,7 +2917,7 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-27T16:29:19+00:00",
       "published": "2026-12-27T16:29:19+00:00",
-      "notification_sent": false
+      "notification_sent": true
     },
     "https://alternativeto.net/software/cuebot/about/|Cuebot": {
       "title": "Cuebot",
@@ -2926,7 +2926,7 @@
       "published": "2026-12-29T08:58:38.892970+00:00",
       "desc": "Open-source stream automation for Twitch, YouTube, Kick and Rumble, with actions and triggers, text-to-speech, chat moderation and OBS control on Windows, macOS and Linux.",
       "source": "AlternativeTo",
-      "notification_sent": false
+      "notification_sent": true
     },
     "https://alternativeto.net/software/walletstack/about/|WalletStack": {
       "title": "WalletStack",
@@ -2935,7 +2935,7 @@
       "published": "2026-12-29T08:58:38.892970+00:00",
       "desc": "WalletStack shows what all your self-custody crypto wallets hold in one place: a grand total, a total for each wallet and a total for each coin, in US dollars, UAE dirhams or nine other currencies.",
       "source": "AlternativeTo",
-      "notification_sent": false
+      "notification_sent": true
     },
     "https://alternativeto.net/software/yourplace/about/|YourPlace": {
       "title": "YourPlace",
@@ -2944,7 +2944,7 @@
       "published": "2026-12-29T08:58:38.892970+00:00",
       "desc": "Share photo carousels with mutual friends in a chronological feed that updates every Monday, without ads, likes, comments, or messaging.",
       "source": "AlternativeTo",
-      "notification_sent": false
+      "notification_sent": true
     },
     "https://alternativeto.net/software/inling-browser/about/|Inling Browser": {
       "title": "Inling Browser",
@@ -2953,7 +2953,7 @@
       "published": "2026-12-29T08:58:38.892970+00:00",
       "desc": "Ad-free mobile browser with Chrome & Firefox extensions, userscripts, encrypted sync, and optional bring-your-own-key AI.",
       "source": "AlternativeTo",
-      "notification_sent": false
+      "notification_sent": true
     },
     "https://alternativeto.net/software/duetrace/about/|DueTrace": {
       "title": "DueTrace",
@@ -2962,7 +2962,7 @@
       "published": "2026-12-29T08:58:38.892970+00:00",
       "desc": "DueTrace is a shared ledger for two people. One person records an entry, and the other accepts or rejects it. An entry counts in the balance after it is accepted, and then neither side can change it.",
       "source": "AlternativeTo",
-      "notification_sent": false
+      "notification_sent": true
     },
     "https://alternativeto.net/software/fenek-launcher/about/|Fenek Launcher": {
       "title": "Fenek Launcher",
@@ -2971,7 +2971,7 @@
       "published": "2026-12-29T08:58:38.892970+00:00",
       "desc": "Launch Minecraft Java releases and snapshots with automatic Java setup, a mod catalog, and code-based world sharing across desktop and Android.",
       "source": "AlternativeTo",
-      "notification_sent": false
+      "notification_sent": true
     },
     "https://alternativeto.net/software/universos/about/|Universos": {
       "title": "Universos",
@@ -2980,7 +2980,7 @@
       "published": "2026-12-29T08:58:38.892970+00:00",
       "desc": "Universos is a writing app for novelists and game masters that keeps the manuscript and the world wiki in the same place.",
       "source": "AlternativeTo",
-      "notification_sent": false
+      "notification_sent": true
     }
   },
   "posted_ids": [
