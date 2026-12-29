@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-29T08:59:33.730149+00:00",
+  "last_checked": "2026-12-29T20:22:19.883939+00:00",
   "seen": {
     "https://alternativeto.net/software/specsy/about/|Specsy": {
       "title": "Specsy",
@@ -2699,8 +2699,8 @@
       "link": "https://apt.izzysoft.de/fdroid/index/apk/com.likhithpraveenk.storii",
       "desc": "",
       "source": "IzzyOnDroid",
-      "first_seen": "2026-12-27T16:27:21+00:00",
-      "published": "2026-12-27T16:27:21+00:00",
+      "first_seen": "2026-12-28T18:59:50+00:00",
+      "published": "2026-12-28T18:59:50+00:00",
       "notification_sent": true
     },
     "rss:izzyondroid:com.maelchiotti.localmaterialnotes": {
@@ -2753,8 +2753,8 @@
       "link": "https://apt.izzysoft.de/fdroid/index/apk/com.shub39.dharmik.online",
       "desc": "",
       "source": "IzzyOnDroid",
-      "first_seen": "2026-12-27T16:27:43+00:00",
-      "published": "2026-12-27T16:27:43+00:00",
+      "first_seen": "2026-12-28T18:59:59+00:00",
+      "published": "2026-12-28T18:59:59+00:00",
       "notification_sent": true
     },
     "rss:izzyondroid:com.vivi.vivimusic": {
@@ -2780,8 +2780,8 @@
       "link": "https://apt.izzysoft.de/fdroid/index/apk/dev.djara.wafrn_rn",
       "desc": "",
       "source": "IzzyOnDroid",
-      "first_seen": "2026-12-27T16:28:13+00:00",
-      "published": "2026-12-27T16:28:13+00:00",
+      "first_seen": "2026-12-28T19:00:16+00:00",
+      "published": "2026-12-28T19:00:16+00:00",
       "notification_sent": true
     },
     "rss:izzyondroid:dev.zwander.peertuberedirect": {
@@ -2789,8 +2789,8 @@
       "link": "https://apt.izzysoft.de/fdroid/index/apk/dev.zwander.peertuberedirect",
       "desc": "",
       "source": "IzzyOnDroid",
-      "first_seen": "2026-12-27T16:28:22+00:00",
-      "published": "2026-12-27T16:28:22+00:00",
+      "first_seen": "2026-12-28T19:00:23+00:00",
+      "published": "2026-12-28T19:00:23+00:00",
       "notification_sent": true
     },
     "rss:izzyondroid:eu.faircode.email": {
@@ -2980,6 +2980,24 @@
       "published": "2026-12-29T08:58:38.892970+00:00",
       "desc": "Universos is a writing app for novelists and game masters that keeps the manuscript and the world wiki in the same place.",
       "source": "AlternativeTo",
+      "notification_sent": true
+    },
+    "rss:izzyondroid:io.github.giuig.auraninja": {
+      "title": "io.github.giuig.auraninja",
+      "link": "https://apt.izzysoft.de/fdroid/index/apk/io.github.giuig.auraninja",
+      "desc": "",
+      "source": "IzzyOnDroid",
+      "first_seen": "2026-12-28T19:00:29+00:00",
+      "published": "2026-12-28T19:00:29+00:00",
+      "notification_sent": true
+    },
+    "rss:izzyondroid:moe.sable.client": {
+      "title": "moe.sable.client",
+      "link": "https://apt.izzysoft.de/fdroid/index/apk/moe.sable.client",
+      "desc": "",
+      "source": "IzzyOnDroid",
+      "first_seen": "2026-12-28T19:00:34+00:00",
+      "published": "2026-12-28T19:00:34+00:00",
       "notification_sent": true
     }
   },
@@ -3483,7 +3501,9 @@
     "izzyondroid:dev.zwander.peertuberedirect",
     "izzyondroid:eu.faircode.email",
     "izzyondroid:io.github.friesi23.mhabit",
+    "izzyondroid:io.github.giuig.auraninja",
     "izzyondroid:it.fast4x.riplay",
+    "izzyondroid:moe.sable.client",
     "izzyondroid:net.rpdev.opentodolist",
     "izzyondroid:org.fossify.documents",
     "izzyondroid:org.kiwix.kiwixmobile.standalone",
@@ -3686,7 +3706,7 @@
       "last_index_timestamp": 1798487695544
     },
     "izzyondroid": {
-      "last_added_ms": 1798388959000,
+      "last_added_ms": 1798484434000,
       "seen_pkgs": [
         "app.comaps",
         "com.Colota",
@@ -3708,7 +3728,9 @@
         "dev.zwander.peertuberedirect",
         "eu.faircode.email",
         "io.github.friesi23.mhabit",
+        "io.github.giuig.auraninja",
         "it.fast4x.riplay",
+        "moe.sable.client",
         "net.rpdev.opentodolist",
         "org.fossify.documents",
         "org.kiwix.kiwixmobile.standalone",
@@ -3721,7 +3743,7 @@
         "xyz.malkki.neostumbler.fdroid",
         "xyz.zood.george"
       ],
-      "last_index_timestamp": 1798484474000
+      "last_index_timestamp": 1798570220000
     }
   }
 }
