@@ -2423,8 +2423,8 @@
       "link": "https://apt.izzysoft.de/fdroid/index/apk/com.vpnhood.client.android.web",
       "desc": "",
       "source": "IzzyOnDroid",
-      "first_seen": "2026-12-27T16:27:56+00:00",
-      "published": "2026-12-27T16:27:56+00:00",
+      "first_seen": "2026-12-30T19:16:30+00:00",
+      "published": "2026-12-30T19:16:30+00:00",
       "notification_sent": true
     },
     "rss:izzyondroid:dev.djara.wafrn_rn": {
@@ -3116,8 +3116,8 @@
       "link": "https://apt.izzysoft.de/fdroid/index/apk/ac.mdiq.Podcini.A",
       "desc": "",
       "source": "IzzyOnDroid",
-      "first_seen": "2026-12-29T18:48:52+00:00",
-      "published": "2026-12-29T18:48:52+00:00",
+      "first_seen": "2026-12-30T19:15:49+00:00",
+      "published": "2026-12-30T19:15:49+00:00",
       "notification_sent": true
     },
     "rss:izzyondroid:com.dmouayad.my_quran": {
@@ -3136,6 +3136,33 @@
       "source": "IzzyOnDroid",
       "first_seen": "2026-12-29T18:49:38+00:00",
       "published": "2026-12-29T18:49:38+00:00",
+      "notification_sent": true
+    },
+    "rss:izzyondroid:org.wisso.newpipematerial": {
+      "title": "org.wisso.newpipematerial",
+      "link": "https://apt.izzysoft.de/fdroid/index/apk/org.wisso.newpipematerial",
+      "desc": "",
+      "source": "IzzyOnDroid",
+      "first_seen": "2026-12-29T18:49:53+00:00",
+      "published": "2026-12-29T18:49:53+00:00",
+      "notification_sent": true
+    },
+    "rss:izzyondroid:app.pachli": {
+      "title": "app.pachli",
+      "link": "https://apt.izzysoft.de/fdroid/index/apk/app.pachli",
+      "desc": "",
+      "source": "IzzyOnDroid",
+      "first_seen": "2026-12-30T19:15:53+00:00",
+      "published": "2026-12-30T19:15:53+00:00",
+      "notification_sent": true
+    },
+    "rss:izzyondroid:app.simple.inure": {
+      "title": "app.simple.inure",
+      "link": "https://apt.izzysoft.de/fdroid/index/apk/app.simple.inure",
+      "desc": "",
+      "source": "IzzyOnDroid",
+      "first_seen": "2026-12-30T19:15:57+00:00",
+      "published": "2026-12-30T19:15:57+00:00",
       "notification_sent": true
     }
   },
@@ -3672,6 +3699,8 @@
     "https://alternativeto.net/software/zeus-field-service/about/|Zeus Field Service",
     "izzyondroid:ac.mdiq.Podcini.A",
     "izzyondroid:app.comaps",
+    "izzyondroid:app.pachli",
+    "izzyondroid:app.simple.inure",
     "izzyondroid:com.Colota",
     "izzyondroid:com.craxiom.networksurvey",
     "izzyondroid:com.deniscerri.ytdl",
@@ -3701,6 +3730,7 @@
     "izzyondroid:org.kiwix.kiwixmobile.standalone",
     "izzyondroid:org.tagspaces.mobileapp",
     "izzyondroid:org.thegandabherunda.openjot",
+    "izzyondroid:org.wisso.newpipematerial",
     "izzyondroid:pan.alexander.tordnscrypt",
     "izzyondroid:shub39.momentum",
     "izzyondroid:tech.dongdongbh.mindwtr",
@@ -3997,10 +4027,12 @@
       "last_index_timestamp": 1798641694915
     },
     "izzyondroid": {
-      "last_added_ms": 1798570178000,
+      "last_added_ms": 1798658190000,
       "seen_pkgs": [
         "ac.mdiq.Podcini.A",
         "app.comaps",
+        "app.pachli",
+        "app.simple.inure",
         "com.Colota",
         "com.craxiom.networksurvey",
         "com.deniscerri.ytdl",
@@ -4030,6 +4062,7 @@
         "org.kiwix.kiwixmobile.standalone",
         "org.tagspaces.mobileapp",
         "org.thegandabherunda.openjot",
+        "org.wisso.newpipematerial",
         "pan.alexander.tordnscrypt",
         "shub39.momentum",
         "tech.dongdongbh.mindwtr",
@@ -4037,7 +4070,7 @@
         "xyz.malkki.neostumbler.fdroid",
         "xyz.zood.george"
       ],
-      "last_index_timestamp": 1798658239000
+      "last_index_timestamp": 1798742693000
     }
   }
 }
