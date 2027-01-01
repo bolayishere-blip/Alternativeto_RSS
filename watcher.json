@@ -1,5 +1,5 @@
 {
-  "last_checked": "2027-01-01T01:35:30.803114+00:00",
+  "last_checked": "2027-01-01T09:36:02.569252+00:00",
   "seen": {
     "https://alternativeto.net/software/sifter-finance/about/|Sifter Finance": {
       "title": "Sifter Finance",
@@ -2408,8 +2408,8 @@
       "link": "https://apt.izzysoft.de/fdroid/index/apk/xyz.malkki.neostumbler.fdroid",
       "desc": "",
       "source": "IzzyOnDroid",
-      "first_seen": "2026-12-27T16:29:18+00:00",
-      "published": "2026-12-27T16:29:18+00:00",
+      "first_seen": "2026-12-31T18:44:31+00:00",
+      "published": "2026-12-31T18:44:31+00:00",
       "notification_sent": true
     },
     "rss:izzyondroid:xyz.zood.george": {
@@ -2966,8 +2966,8 @@
       "link": "https://apt.izzysoft.de/fdroid/index/apk/ac.mdiq.Podcini.A",
       "desc": "",
       "source": "IzzyOnDroid",
-      "first_seen": "2026-12-30T19:15:49+00:00",
-      "published": "2026-12-30T19:15:49+00:00",
+      "first_seen": "2026-12-31T18:43:16+00:00",
+      "published": "2026-12-31T18:43:16+00:00",
       "notification_sent": true
     },
     "rss:izzyondroid:com.dmouayad.my_quran": {
@@ -2993,8 +2993,8 @@
       "link": "https://apt.izzysoft.de/fdroid/index/apk/org.wisso.newpipematerial",
       "desc": "",
       "source": "IzzyOnDroid",
-      "first_seen": "2026-12-29T18:49:53+00:00",
-      "published": "2026-12-29T18:49:53+00:00",
+      "first_seen": "2026-12-30T19:16:54+00:00",
+      "published": "2026-12-30T19:16:54+00:00",
       "notification_sent": true
     },
     "rss:izzyondroid:app.pachli": {
@@ -3094,6 +3094,15 @@
       "published": "2027-01-01T01:34:44.447140+00:00",
       "desc": "TruckerMaster reads your tachograph driver card and compares it to your payslip to spot, to the cent, missing overtime, night premiums, Sunday work and allowances — then generates a ready-to-send claim letter (PDF).",
       "source": "AlternativeTo",
+      "notification_sent": true
+    },
+    "rss:izzyondroid:dev.bg.jetbird": {
+      "title": "dev.bg.jetbird",
+      "link": "https://apt.izzysoft.de/fdroid/index/apk/dev.bg.jetbird",
+      "desc": "",
+      "source": "IzzyOnDroid",
+      "first_seen": "2026-12-31T18:44:01+00:00",
+      "published": "2026-12-31T18:44:01+00:00",
       "notification_sent": true
     }
   },
@@ -3657,6 +3666,7 @@
     "izzyondroid:com.shub39.dharmik.online",
     "izzyondroid:com.vivi.vivimusic",
     "izzyondroid:com.vpnhood.client.android.web",
+    "izzyondroid:dev.bg.jetbird",
     "izzyondroid:dev.djara.wafrn_rn",
     "izzyondroid:dev.zwander.peertuberedirect",
     "izzyondroid:eu.faircode.email",
@@ -3970,7 +3980,7 @@
       "last_index_timestamp": 1798641694915
     },
     "izzyondroid": {
-      "last_added_ms": 1798658190000,
+      "last_added_ms": 1798742671000,
       "seen_pkgs": [
         "ac.mdiq.Podcini.A",
         "app.comaps",
@@ -3992,6 +4002,7 @@
         "com.shub39.dharmik.online",
         "com.vivi.vivimusic",
         "com.vpnhood.client.android.web",
+        "dev.bg.jetbird",
         "dev.djara.wafrn_rn",
         "dev.zwander.peertuberedirect",
         "eu.faircode.email",
@@ -4013,7 +4024,7 @@
         "xyz.malkki.neostumbler.fdroid",
         "xyz.zood.george"
       ],
-      "last_index_timestamp": 1798742693000
+      "last_index_timestamp": 1798770750000
     }
   }
 }
