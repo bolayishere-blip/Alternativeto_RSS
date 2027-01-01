@@ -1,156 +1,6 @@
 {
-  "last_checked": "2026-12-31T12:05:46.833914+00:00",
+  "last_checked": "2027-01-01T01:35:30.803114+00:00",
   "seen": {
-    "https://alternativeto.net/software/polymarket-alerts/about/|Polymarket Alerts": {
-      "title": "Polymarket Alerts",
-      "link": "https://alternativeto.net/software/polymarket-alerts/about/",
-      "first_seen": "2026-12-01T23:32:09.587744+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/poker-manager/about/|Poker Manager": {
-      "title": "Poker Manager",
-      "link": "https://alternativeto.net/software/poker-manager/about/",
-      "first_seen": "2026-12-01T23:32:09.587762+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/lovon/about/|Lovon": {
-      "title": "Lovon",
-      "link": "https://alternativeto.net/software/lovon/about/",
-      "first_seen": "2026-12-01T23:32:09.587765+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/date-to-marry/about/|Date to Marry": {
-      "title": "Date to Marry",
-      "link": "https://alternativeto.net/software/date-to-marry/about/",
-      "first_seen": "2026-12-01T23:32:09.587767+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/interviewprepnotes/about/|InterviewPrepNotes": {
-      "title": "InterviewPrepNotes",
-      "link": "https://alternativeto.net/software/interviewprepnotes/about/",
-      "first_seen": "2026-12-01T23:32:09.587769+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/shadow-flow/about/|Shadow Flow": {
-      "title": "Shadow Flow",
-      "link": "https://alternativeto.net/software/shadow-flow/about/",
-      "first_seen": "2026-12-01T23:32:09.587771+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/stayproof/about/|StayProof": {
-      "title": "StayProof",
-      "link": "https://alternativeto.net/software/stayproof/about/",
-      "first_seen": "2026-12-01T23:32:09.587773+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/wortando/about/|Wortando": {
-      "title": "Wortando",
-      "link": "https://alternativeto.net/software/wortando/about/",
-      "first_seen": "2026-12-01T23:32:09.587778+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/deedsworn/about/|DeedSworn": {
-      "title": "DeedSworn",
-      "link": "https://alternativeto.net/software/deedsworn/about/",
-      "first_seen": "2026-12-01T23:32:09.587780+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/scanlead/about/|Scanlead": {
-      "title": "Scanlead",
-      "link": "https://alternativeto.net/software/scanlead/about/",
-      "first_seen": "2026-12-01T23:32:09.587782+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/opentune-1/about/|OpenTune": {
-      "title": "OpenTune",
-      "link": "https://alternativeto.net/software/opentune-1/about/",
-      "first_seen": "2026-12-01T23:32:09.587784+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/talk2pc/about/|Talk2PC": {
-      "title": "Talk2PC",
-      "link": "https://alternativeto.net/software/talk2pc/about/",
-      "first_seen": "2026-12-01T23:32:09.587785+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/arca-file-manager/about/|ARCA File Manager": {
-      "title": "ARCA File Manager",
-      "link": "https://alternativeto.net/software/arca-file-manager/about/",
-      "first_seen": "2026-12-01T23:32:09.587787+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/phonebox/about/|Phonebox": {
-      "title": "Phonebox",
-      "link": "https://alternativeto.net/software/phonebox/about/",
-      "first_seen": "2026-12-01T23:32:09.587789+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/granger/about/|Granger": {
-      "title": "Granger",
-      "link": "https://alternativeto.net/software/granger/about/",
-      "first_seen": "2026-12-01T23:32:09.587791+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/kustdesk/about/|Kustdesk": {
-      "title": "Kustdesk",
-      "link": "https://alternativeto.net/software/kustdesk/about/",
-      "first_seen": "2026-12-01T23:32:09.587793+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/sennit/about/|Sennit": {
-      "title": "Sennit",
-      "link": "https://alternativeto.net/software/sennit/about/",
-      "first_seen": "2026-12-01T23:32:09.587794+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/keyrook-authenticator/about/|Keyrook Authenticator": {
-      "title": "Keyrook Authenticator",
-      "link": "https://alternativeto.net/software/keyrook-authenticator/about/",
-      "first_seen": "2026-12-01T23:32:09.587796+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/omniscreen/about/|OmniScreen": {
-      "title": "OmniScreen",
-      "link": "https://alternativeto.net/software/omniscreen/about/",
-      "first_seen": "2026-12-01T23:32:09.587798+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/abxylute/about/|Abxylute": {
-      "title": "Abxylute",
-      "link": "https://alternativeto.net/software/abxylute/about/",
-      "first_seen": "2026-12-01T23:32:09.587800+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/passhold/about/|Passhold": {
-      "title": "Passhold",
-      "link": "https://alternativeto.net/software/passhold/about/",
-      "first_seen": "2026-12-01T23:32:09.587802+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/pocketllm-lite/about/|PocketLLM Lite": {
-      "title": "PocketLLM Lite",
-      "link": "https://alternativeto.net/software/pocketllm-lite/about/",
-      "first_seen": "2026-12-01T23:32:09.587804+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/gearslip/about/|Gearslip": {
-      "title": "Gearslip",
-      "link": "https://alternativeto.net/software/gearslip/about/",
-      "first_seen": "2026-12-01T23:32:09.587805+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/hushos/about/|HushOS": {
-      "title": "HushOS",
-      "link": "https://alternativeto.net/software/hushos/about/",
-      "first_seen": "2026-12-01T23:32:09.587807+00:00",
-      "source": "AlternativeTo"
-    },
-    "https://alternativeto.net/software/chess-genie/about/|Chess Genie": {
-      "title": "Chess Genie",
-      "link": "https://alternativeto.net/software/chess-genie/about/",
-      "first_seen": "2026-12-01T23:32:09.587808+00:00",
-      "source": "AlternativeTo"
-    },
     "https://alternativeto.net/software/sifter-finance/about/|Sifter Finance": {
       "title": "Sifter Finance",
       "link": "https://alternativeto.net/software/sifter-finance/about/",
@@ -3164,6 +3014,87 @@
       "first_seen": "2026-12-30T19:15:57+00:00",
       "published": "2026-12-30T19:15:57+00:00",
       "notification_sent": true
+    },
+    "https://alternativeto.net/software/valid-vault/about/|Valid Vault": {
+      "title": "Valid Vault",
+      "link": "https://alternativeto.net/software/valid-vault/about/",
+      "first_seen": "2027-01-01T01:34:44.447140+00:00",
+      "published": "2027-01-01T01:34:44.447140+00:00",
+      "desc": "Valid Vault is an offline password manager. Your vault is encrypted on your own device, with no account, no subscription and no company server holding a copy. Move the vault between your Android phone and your computer by scanning an animated QR code or carrying an encrypted...",
+      "source": "AlternativeTo",
+      "notification_sent": true
+    },
+    "https://alternativeto.net/software/rustudio/about/|rustudio": {
+      "title": "rustudio",
+      "link": "https://alternativeto.net/software/rustudio/about/",
+      "first_seen": "2027-01-01T01:34:44.447140+00:00",
+      "published": "2027-01-01T01:34:44.447140+00:00",
+      "desc": "A native Linux, Windows, macOS, Android, iOS & Web Roblox Studio, written in Rust. Open, edit and save Roblox places, press Play and run them with real Luau, physics, characters and GUIs, without Wine.",
+      "source": "AlternativeTo",
+      "notification_sent": true
+    },
+    "https://alternativeto.net/software/spora/about/|Spora": {
+      "title": "Spora",
+      "link": "https://alternativeto.net/software/spora/about/",
+      "first_seen": "2027-01-01T01:34:44.447140+00:00",
+      "published": "2027-01-01T01:34:44.447140+00:00",
+      "desc": "Free VPN against geo-blocks and censorship through a friend's connection. Someone you trust shares their Internet connection with a link, and you browse through their home IP address. Open source, with no server to set up and no account.",
+      "source": "AlternativeTo",
+      "notification_sent": true
+    },
+    "https://alternativeto.net/software/plinglist/about/|Plinglist": {
+      "title": "Plinglist",
+      "link": "https://alternativeto.net/software/plinglist/about/",
+      "first_seen": "2027-01-01T01:34:44.447140+00:00",
+      "published": "2027-01-01T01:34:44.447140+00:00",
+      "desc": "Fast, local-first, open-source to-do list & Wunderlist/Microsoft To Do successor with zero-auth sync, instant link-sharing, and optional Docker self-hosting.",
+      "source": "AlternativeTo",
+      "notification_sent": true
+    },
+    "https://alternativeto.net/software/caltrak/about/|CalTrak": {
+      "title": "CalTrak",
+      "link": "https://alternativeto.net/software/caltrak/about/",
+      "first_seen": "2027-01-01T01:34:44.447140+00:00",
+      "published": "2027-01-01T01:34:44.447140+00:00",
+      "desc": "Free calorie and macro tracker with barcode scanning, food search and editable AI estimates from photos or text. No account required.",
+      "source": "AlternativeTo",
+      "notification_sent": true
+    },
+    "https://alternativeto.net/software/entowire/about/|EntoWire": {
+      "title": "EntoWire",
+      "link": "https://alternativeto.net/software/entowire/about/",
+      "first_seen": "2027-01-01T01:34:44.447140+00:00",
+      "published": "2027-01-01T01:34:44.447140+00:00",
+      "desc": "EntoWire is an open-source, self-hosted WireGuard mesh VPN. Devices connect directly to each other, while administrators sign changes to a ledger that devices verify instead of relying on a vendor coordination server. Linux, Windows and Android clients are available.",
+      "source": "AlternativeTo",
+      "notification_sent": true
+    },
+    "https://alternativeto.net/software/caddis-cad/about/|Caddis CAD": {
+      "title": "Caddis CAD",
+      "link": "https://alternativeto.net/software/caddis-cad/about/",
+      "first_seen": "2027-01-01T01:34:44.447140+00:00",
+      "published": "2027-01-01T01:34:44.447140+00:00",
+      "desc": "Free DWG viewer and editor for the web, iPhone, iPad and Android: open, measure, mark up and edit DWG and DXF drawings, and view STEP and STL models, without uploading them.",
+      "source": "AlternativeTo",
+      "notification_sent": true
+    },
+    "https://alternativeto.net/software/screencontrol-remote-mouse/about/|ScreenControl Remote Mouse": {
+      "title": "ScreenControl Remote Mouse",
+      "link": "https://alternativeto.net/software/screencontrol-remote-mouse/about/",
+      "first_seen": "2027-01-01T01:34:44.447140+00:00",
+      "published": "2027-01-01T01:34:44.447140+00:00",
+      "desc": "ScreenControl Remote Mouse turns an Android phone into a responsive remote mouse, keyboard, media controller and presentation remote for Windows 10 and 11. Pair the phone with the Windows companion using a time-limited QR code, then control the computer over the local Wi-Fi...",
+      "source": "AlternativeTo",
+      "notification_sent": true
+    },
+    "https://alternativeto.net/software/truckermaster/about/|TruckerMaster": {
+      "title": "TruckerMaster",
+      "link": "https://alternativeto.net/software/truckermaster/about/",
+      "first_seen": "2027-01-01T01:34:44.447140+00:00",
+      "published": "2027-01-01T01:34:44.447140+00:00",
+      "desc": "TruckerMaster reads your tachograph driver card and compares it to your payslip to spot, to the cent, missing overtime, night premiums, Sunday work and allowances — then generates a ready-to-send claim letter (PDF).",
+      "source": "AlternativeTo",
+      "notification_sent": true
     }
   },
   "posted_ids": [
@@ -3337,10 +3268,12 @@
     "https://alternativeto.net/software/breez-ac-remote/about/|Breez (AC Remote)",
     "https://alternativeto.net/software/breeze-amp-mp3-and-flac-player/about/|Breeze Amp: MP3 & FLAC Player",
     "https://alternativeto.net/software/buck-coin-identifier/about/|Buck Coin Identifier",
+    "https://alternativeto.net/software/caddis-cad/about/|Caddis CAD",
     "https://alternativeto.net/software/cadence-family-activity-hub/about/|Cadence Family Hub",
     "https://alternativeto.net/software/caducify/about/|Caducify",
     "https://alternativeto.net/software/calana/about/|Calana",
     "https://alternativeto.net/software/calendar0/about/|calendar0",
+    "https://alternativeto.net/software/caltrak/about/|CalTrak",
     "https://alternativeto.net/software/capcraft-forge/about/|CapCraft Forge",
     "https://alternativeto.net/software/cardaly/about/|Cardaly",
     "https://alternativeto.net/software/cashzilla/about/|Cashzilla",
@@ -3385,6 +3318,7 @@
     "https://alternativeto.net/software/earnfm/about/|EarnFM",
     "https://alternativeto.net/software/emberslate/about/|emberslate",
     "https://alternativeto.net/software/english-notion--vocabulary-ai/about/|English Notion",
+    "https://alternativeto.net/software/entowire/about/|EntoWire",
     "https://alternativeto.net/software/exora-health/about/|exora health",
     "https://alternativeto.net/software/expiria/about/|Expiria",
     "https://alternativeto.net/software/exxpanse-player/about/|exXpanse Player",
@@ -3562,6 +3496,7 @@
     "https://alternativeto.net/software/plainkit-audit/about/|plainkit audit",
     "https://alternativeto.net/software/planlo/about/|Planlo",
     "https://alternativeto.net/software/plastinka/about/|Plastinka",
+    "https://alternativeto.net/software/plinglist/about/|Plinglist",
     "https://alternativeto.net/software/pocketchomp/about/|PocketChomp",
     "https://alternativeto.net/software/pocketllm-lite/about/|PocketLLM Lite",
     "https://alternativeto.net/software/point-point/about/|Point + Point",
@@ -3586,12 +3521,14 @@
     "https://alternativeto.net/software/rill-phone/about/|Rill Phone",
     "https://alternativeto.net/software/rpm/about/|rpm",
     "https://alternativeto.net/software/rubii/about/|Rubii",
+    "https://alternativeto.net/software/rustudio/about/|rustudio",
     "https://alternativeto.net/software/rytekey/about/|RyteKey",
     "https://alternativeto.net/software/sarilo/about/|Sarilo",
     "https://alternativeto.net/software/savinz/about/|SavinZ",
     "https://alternativeto.net/software/saymoney/about/|SayMoney",
     "https://alternativeto.net/software/saytotype/about/|SayToType",
     "https://alternativeto.net/software/scanlead/about/|Scanlead",
+    "https://alternativeto.net/software/screencontrol-remote-mouse/about/|ScreenControl Remote Mouse",
     "https://alternativeto.net/software/scriptum-private-diary/about/|Scriptum Private Diary",
     "https://alternativeto.net/software/sea-messages/about/|Sea Messages",
     "https://alternativeto.net/software/sendya/about/|Sendya",
@@ -3613,6 +3550,7 @@
     "https://alternativeto.net/software/speaktick/about/|SpeakTick",
     "https://alternativeto.net/software/specsy/about/|Specsy",
     "https://alternativeto.net/software/splixa-split-bills-and-tracker/about/|Splixa",
+    "https://alternativeto.net/software/spora/about/|Spora",
     "https://alternativeto.net/software/spreesync/about/|SpreeSync",
     "https://alternativeto.net/software/stackeddd/about/|Stackeddd",
     "https://alternativeto.net/software/staffrunner/about/|StaffRunner",
@@ -3647,6 +3585,7 @@
     "https://alternativeto.net/software/topik-prep/about/|TOPIK Prep",
     "https://alternativeto.net/software/tovoicy/about/|ToVoicy",
     "https://alternativeto.net/software/trenah/about/|Trenah",
+    "https://alternativeto.net/software/truckermaster/about/|TruckerMaster",
     "https://alternativeto.net/software/trydesk/about/|TryDesk",
     "https://alternativeto.net/software/tyni-t9-keyboard/about/|Tyni T9 Keyboard",
     "https://alternativeto.net/software/tyranor-next/about/|Tyranor-Next",
@@ -3660,6 +3599,7 @@
     "https://alternativeto.net/software/upi-payment-alert/about/|UPI Payment Alert",
     "https://alternativeto.net/software/upnext-brief/about/|UpNext Brief",
     "https://alternativeto.net/software/usbcd/about/|USBCD",
+    "https://alternativeto.net/software/valid-vault/about/|Valid Vault",
     "https://alternativeto.net/software/vanza-invoice-and-estimate-maker/about/|Vanza Docs",
     "https://alternativeto.net/software/vault-hollandia/about/|Vault Hollandia",
     "https://alternativeto.net/software/vedalia/about/|Vedalia",
@@ -3861,6 +3801,8 @@
     "rss:fdroid:xyz.waozi.shovey",
     "rss:izzyondroid:ac.mdiq.Podcini.A",
     "rss:izzyondroid:app.comaps",
+    "rss:izzyondroid:app.pachli",
+    "rss:izzyondroid:app.simple.inure",
     "rss:izzyondroid:com.Colota",
     "rss:izzyondroid:com.craxiom.networksurvey",
     "rss:izzyondroid:com.deniscerri.ytdl",
@@ -3890,6 +3832,7 @@
     "rss:izzyondroid:org.kiwix.kiwixmobile.standalone",
     "rss:izzyondroid:org.tagspaces.mobileapp",
     "rss:izzyondroid:org.thegandabherunda.openjot",
+    "rss:izzyondroid:org.wisso.newpipematerial",
     "rss:izzyondroid:pan.alexander.tordnscrypt",
     "rss:izzyondroid:shub39.momentum",
     "rss:izzyondroid:tech.dongdongbh.mindwtr",
