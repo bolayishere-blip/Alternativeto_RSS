@@ -1,5 +1,5 @@
 {
-  "last_checked": "2027-01-02T05:55:29.604931+00:00",
+  "last_checked": "2027-01-02T19:05:24.695045+00:00",
   "seen": {
     "https://alternativeto.net/software/sifter-finance/about/|Sifter Finance": {
       "title": "Sifter Finance",
@@ -3518,6 +3518,24 @@
       "desc": "Android character sheet for any tabletop RPG, with custom counters, inventory, quick dice rolls and a full session log. Works offline with no account.",
       "source": "AlternativeTo",
       "notification_sent": true
+    },
+    "https://alternativeto.net/software/iptv-player/about/|#IPTV Player": {
+      "title": "#IPTV Player",
+      "link": "https://alternativeto.net/software/iptv-player/about/",
+      "first_seen": "2027-01-02T19:05:15.139618+00:00",
+      "published": "2027-01-02T19:05:15.139618+00:00",
+      "desc": "Free IPTV player with premium features. Play your own M3U, Xtream and Stalker playlists with a TV guide, favorites, multiview and recording.",
+      "source": "AlternativeTo",
+      "notification_sent": true
+    },
+    "rss:izzyondroid:io.github.tiefseetauchner.tiefprompt": {
+      "title": "io.github.tiefseetauchner.tiefprompt",
+      "link": "https://apt.izzysoft.de/fdroid/index/apk/io.github.tiefseetauchner.tiefprompt",
+      "desc": "",
+      "source": "IzzyOnDroid",
+      "first_seen": "2027-01-01T18:42:29+00:00",
+      "published": "2027-01-01T18:42:29+00:00",
+      "notification_sent": true
     }
   },
   "posted_ids": [
@@ -3837,6 +3855,7 @@
     "https://alternativeto.net/software/innerascent/about/|InnerAscent",
     "https://alternativeto.net/software/interviewprepnotes/about/|InterviewPrepNotes",
     "https://alternativeto.net/software/intimate-sync/about/|Intimate Sync",
+    "https://alternativeto.net/software/iptv-player/about/|#IPTV Player",
     "https://alternativeto.net/software/jabwise/about/|Jabwise",
     "https://alternativeto.net/software/jadoo-dsp/about/|JadOO DSP",
     "https://alternativeto.net/software/jayaos/about/|JayaOS",
@@ -4133,6 +4152,7 @@
     "izzyondroid:io.github.alessioc42.sph",
     "izzyondroid:io.github.friesi23.mhabit",
     "izzyondroid:io.github.giuig.auraninja",
+    "izzyondroid:io.github.tiefseetauchner.tiefprompt",
     "izzyondroid:it.fast4x.riplay",
     "izzyondroid:moe.sable.client",
     "izzyondroid:net.rpdev.opentodolist",
@@ -4511,7 +4531,7 @@
       "last_index_timestamp": 1798779729419
     },
     "izzyondroid": {
-      "last_added_ms": 1798742671000,
+      "last_added_ms": 1798828949000,
       "seen_pkgs": [
         "ac.mdiq.Podcini.A",
         "app.comaps",
@@ -4540,6 +4560,7 @@
         "io.github.alessioc42.sph",
         "io.github.friesi23.mhabit",
         "io.github.giuig.auraninja",
+        "io.github.tiefseetauchner.tiefprompt",
         "it.fast4x.riplay",
         "moe.sable.client",
         "net.rpdev.opentodolist",
@@ -4555,7 +4576,7 @@
         "xyz.malkki.neostumbler.fdroid",
         "xyz.zood.george"
       ],
-      "last_index_timestamp": 1798828985000
+      "last_index_timestamp": 1798915497000
     }
   }
 }
